@@ -2,16 +2,51 @@ import { Link } from "@tanstack/react-router";
 import { projectIds, type ProjectId } from "@/lib/seo";
 import { projects } from "@/lib/projects";
 
+import profile from "@/assets/portfolio/perfil-768.webp";
+import portrait from "@/assets/portfolio/perfil-480.webp";
+import flowers from "@/assets/portfolio/coleccion-960.webp";
+import bouquets from "@/assets/portfolio/coleccion-480.webp";
+
+import flowersMedium from "@/assets/portfolio/coleccion-768.webp";
+import rtjMedium from "@/assets/portfolio/rtj-768.webp";
+
+const covers = {
+  vadillo: {
+    image: profile,
+    small: portrait,
+    width: 768,
+    height: 673,
+    alt: "Retrato de Fabio en su perfil de Vadillo Broker",
+    caption: "Detalle del perfil · Vadillo Broker",
+  },
+  miraflores: {
+    image: flowers,
+    small: bouquets,
+    width: 960,
+    height: 540,
+    alt: "Dos arreglos florales en tonos azules y lilas del catálogo de Miraflores",
+    caption: "Lanzamientos especiales · Catálogo de Miraflores",
+  },
+};
 export function ProjectArt({
   id,
   detail = false,
   priority = false,
+  directory = false,
 }: {
   id: ProjectId;
   detail?: boolean;
   priority?: boolean;
+  directory?: boolean;
 }) {
-  const p = projects[id];
+  const p =
+    (directory || detail) && (id === "miraflores" || id === "vadillo") ? covers[id] : projects[id];
+  const medium =
+    (detail || directory) && (id === "miraflores" || id === "rtj-maquinarias")
+      ? id === "miraflores"
+        ? flowersMedium
+        : rtjMedium
+      : undefined;
   const diagram = id === "max-global";
   return (
     <figure className="min-w-0">
@@ -32,13 +67,23 @@ export function ProjectArt({
           alt={p.alt}
           width={p.width}
           height={p.height}
+          decoding={directory || detail ? "async" : undefined}
+          fetchPriority={priority ? "high" : undefined}
           loading={priority ? "eager" : "lazy"}
-          srcSet={p.small ? p.small + " 480w, " + p.image + " 960w" : undefined}
+          srcSet={
+            p.small
+              ? [p.small + " 480w", medium && medium + " 768w", p.image + " " + p.width + "w"]
+                  .filter(Boolean)
+                  .join(", ")
+              : undefined
+          }
           sizes={
             p.small
               ? detail
-                ? "(max-width: 1024px) 94vw, 944px"
-                : "(max-width: 767px) 94vw, (max-width: 1279px) 48vw, 580px"
+                ? "(max-width: 767px) calc(100vw - 40px), (max-width: 1023px) calc(100vw - 80px), (max-width: 1279px) calc(55vw - 70px), 634px"
+                : directory
+                  ? "(max-width: 767px) calc(100vw - 48px), (max-width: 1279px) calc(50vw - 58px), 582px"
+                  : "(max-width: 767px) 94vw, (max-width: 1279px) 48vw, 580px"
               : undefined
           }
           className={
@@ -76,13 +121,7 @@ export function ProjectArt({
   );
 }
 
-export function Portfolio({
-  only,
-  firstVisible = false,
-}: {
-  only?: ProjectId;
-  firstVisible?: boolean;
-}) {
+export function Portfolio({ only }: { only?: ProjectId }) {
   const ids = only ? [only] : projectIds;
   return (
     <div className="grid grid-cols-1 md:grid-cols-6 gap-x-7 gap-y-12">
@@ -102,7 +141,7 @@ export function Portfolio({
                   : "md:col-span-3 lg:col-span-2")
             }
           >
-            <ProjectArt id={id} priority={firstVisible && i === 0} />
+            <ProjectArt id={id} />
             <div className={only ? "" : "mt-5"}>
               <p className="text-xs font-semibold uppercase tracking-wider text-[#885409]">
                 {p.headline}

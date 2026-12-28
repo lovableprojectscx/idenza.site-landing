@@ -58,7 +58,7 @@ export const projects: Record<ProjectId, Project> = {
     height: 446,
     alt: "Vista móvil del catálogo de arreglos de Miraflores",
     caption: "Tienda online · Vista móvil",
-    url: "https://florer-a-miraflores.vercel.app/",
+    url: "https://floreriamiraflores.com/",
   },
   gerenciaglobal: {
     name: "Grupo Gerencia Global",
@@ -66,6 +66,7 @@ export const projects: Record<ProjectId, Project> = {
     headline: "Contenido y asesoría de redes",
     summary:
       "Banners para presentar cursos y asesoría en curso para la comunicación del grupo en redes sociales.",
+    url: "https://www.grupogerenciaglobal.com/",
     image: gerencia,
     small: gerenciaSmall,
     width: 960,

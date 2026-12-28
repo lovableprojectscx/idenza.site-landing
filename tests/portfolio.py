@@ -6,7 +6,7 @@ root="http://127.0.0.1:5293"
 out=Path(sys.argv[1])
 out.mkdir(exist_ok=True,parents=True)
 work={"rtj-maquinarias":"RTJ Maquinarias S.A.C.","max-global":"Max Global","miraflores":"Miraflores Boutique Floral","gerenciaglobal":"Grupo Gerencia Global","vadillo":"Fabio Vadillo"}
-links={"miraflores":"https://florer-a-miraflores.vercel.app/","vadillo":"https://www.vadillobroker.com/"}
+links={"gerenciaglobal":"https://www.grupogerenciaglobal.com/","miraflores":"https://floreriamiraflores.com/","vadillo":"https://www.vadillobroker.com/"}
 retired=['bocafest','velorio','sorpresas']
 records=[]
 with sync_playwright() as pw:
@@ -20,7 +20,7 @@ with sync_playwright() as pw:
     ctx.route('**/*',gate)
     p=ctx.new_page()
     p.set_default_timeout(8000)
-    for width in [390,1280,320,640,768,851,1024]:
+    for width in [390,1280,320,640,768,851,1024,1715]:
         p.set_viewport_size({'width':width,'height':844})
         for slug in ['inicio','proyectos',*work]:
             path='/' if slug=='inicio' else '/proyectos' if slug=='proyectos' else '/proyectos/'+slug
@@ -37,6 +37,12 @@ with sync_playwright() as pw:
             else:
                 hrefs=p.locator('main a[href^="/proyectos/"]').evaluate_all('els=>els.map(e=>e.pathname)')
                 assert hrefs==['/proyectos/'+s for s in work],hrefs
+            if slug in work:
+                gallery=p.locator("main section figure")
+                assert gallery.count()==(2 if slug=="rtj-maquinarias" else 1)
+                for figure in gallery.all():
+                    figure.evaluate("el=>el.scrollIntoView({block:'center',behavior:'instant'})")
+                    expect(figure.locator("img")).to_be_visible()
             for image in p.locator('main figure img,main img[alt^="RTJ"]').all():
                 image.evaluate("async el=>{el.scrollIntoView({block:'center',behavior:'instant'});await el.decode()}")
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(slug,width)
@@ -63,6 +69,6 @@ with sync_playwright() as pw:
         p.locator('main a[href="/proyectos"]').first.click()
         expect(p).to_have_url(root+'/proyectos')
     assert not blocked,blocked
-    print('49 route/viewports, 3 withdrawn and 5 internal links OK; no external requests or POST')
+    print('56 route/viewports, 3 withdrawn and 5 internal links OK; no external requests or POST')
     (out/'checks.json').write_text(json.dumps(records,indent=2))
     b.close()
