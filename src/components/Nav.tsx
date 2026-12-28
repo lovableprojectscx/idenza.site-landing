@@ -1,0 +1,78 @@
+import { Link } from "@tanstack/react-router";
+import { useState, useEffect } from "react";
+import { Logo } from "./Logo";
+import { MobileMenu } from "./MobileMenu";
+export function Nav() {
+  const [open, setOpen] = useState(false);
+  const [solid, setSolid] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setSolid(window.scrollY > 50);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  const links = [
+    { href: "/#metodo", label: "Método" },
+    { href: "/proyectos", label: "Proyectos" },
+    { href: "/#planes", label: "Planes" },
+    { href: "/fundador", label: "El fundador" },
+    { href: "/blog", label: "Blog" },
+  ];
+  return (
+    <header
+      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
+        solid || open
+          ? "bg-background/80 backdrop-blur-md border-b border-border/40 h-16"
+          : "bg-transparent h-20"
+      }`}
+    >
+      <div className="mx-auto max-w-7xl px-6 md:px-10 h-full flex items-center justify-between">
+        <Link to="/" aria-label="IDENZA — Inicio">
+          <Logo light={!(solid || open)} />
+        </Link>
+        <nav aria-label="Principal" className="hidden lg:flex items-center gap-9 text-sm">
+          {links.map((l) =>
+            l.href.startsWith("/#") ? (
+              <a
+                key={l.href}
+                href={l.href}
+                className={`transition-colors duration-300 ${
+                  solid || open
+                    ? "text-foreground/75 hover:text-foreground"
+                    : "text-white/75 hover:text-white"
+                }`}
+              >
+                {l.label}
+              </a>
+            ) : (
+              <Link
+                key={l.href}
+                to={l.href}
+                className={`transition-colors duration-300 ${
+                  solid || open
+                    ? "text-foreground/75 hover:text-foreground"
+                    : "text-white/75 hover:text-white"
+                }`}
+              >
+                {l.label}
+              </Link>
+            ),
+          )}
+        </nav>
+        <Link
+          to="/diagnostico"
+          className={`hidden lg:inline-flex text-sm border-b pb-0.5 transition-colors duration-300 ${
+            solid || open
+              ? "text-foreground/80 hover:text-foreground border-foreground/30 hover:border-foreground"
+              : "text-white/80 hover:text-white border-white/30 hover:border-white"
+          }`}
+        >
+          Formulario de diagnóstico
+        </Link>
+        <MobileMenu open={open} setOpen={setOpen} links={links} light={!(solid || open)} />
+      </div>
+    </header>
+  );
+}

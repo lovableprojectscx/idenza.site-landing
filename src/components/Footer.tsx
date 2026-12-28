@@ -1,7 +1,8 @@
 import { Link } from "@tanstack/react-router";
 import { Logo } from "./Logo";
 
-const WHATSAPP = "https://wa.me/51921585977?text=Hola,%20solicito%20diagnostico%20gratis%20para%20mi%20negocio";
+const WHATSAPP =
+  "https://wa.me/51921585977?text=Hola,%20solicito%20diagnostico%20gratis%20para%20mi%20negocio";
 
 export function Footer() {
   return (
@@ -62,8 +63,9 @@ export function Footer() {
             href="/#planes"
             className="text-[color:var(--bone)]/75 hover:text-white transition-colors"
           >
-            Planes
+            Planes anuales
           </a>
+          <Link to="/catalogo-whatsapp">Catálogo a medida</Link>
           <Link
             to="/fundador"
             className="text-[color:var(--bone)]/75 hover:text-white transition-colors"

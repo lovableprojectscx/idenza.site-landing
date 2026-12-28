@@ -1,3 +1,4 @@
+import { pageHead, origin } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect, useId } from "react";
 import { Globe, LayoutGrid, MessageCircle, ArrowUpRight, Instagram, Facebook } from "lucide-react";
@@ -7,7 +8,7 @@ import {
   captureAndStoreUtms,
   trackButtonClick,
   trackSocialClick,
-  trackFormSubmit,
+  trackFormIntent,
   validateWhatsAppNumber,
   validateBusinessName,
   validateConsent,
@@ -15,8 +16,8 @@ import {
 } from "@/config/bio";
 
 export const Route = createFileRoute("/bio")({
-  head: () => ({
-    links: [{ rel: "canonical", href: "https://idenza.site/bio" }],
+  head: pageHead({
+    links: [{ rel: "canonical", href: `${origin}/bio` }],
     meta: [
       { title: "IDENZA · Sistemas web que venden" },
       {
@@ -31,10 +32,10 @@ export const Route = createFileRoute("/bio")({
           "Sistemas web que venden por tu negocio. Consultoría de crecimiento digital y diseño web en Ayacucho y Perú. Escríbenos directo por WhatsApp.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://idenza.site/bio" },
+      { property: "og:url", content: `${origin}/bio` },
       { property: "og:site_name", content: "IDENZA" },
       { property: "og:locale", content: "es_PE" },
-      { property: "og:image", content: "https://idenza.site/og-bio.jpg" },
+      { property: "og:image", content: `${origin}/og-bio.jpg` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { property: "og:image:alt", content: "IDENZA — Sistemas web que venden" },
@@ -45,7 +46,7 @@ export const Route = createFileRoute("/bio")({
         content:
           "Sistemas web que venden por tu negocio. Consultoría de crecimiento digital y diseño web en Ayacucho y Perú. Escríbenos directo por WhatsApp.",
       },
-      { name: "twitter:image", content: "https://idenza.site/og-bio.jpg" },
+      { name: "twitter:image", content: `${origin}/og-bio.jpg` },
       { name: "theme-color", content: "#0E1420" },
     ],
   }),
@@ -122,17 +123,6 @@ function BioPage() {
     };
   }, []);
 
-  const handleButtonClick = (buttonName: string, destinationUrl: string) => {
-    trackButtonClick(buttonName, destinationUrl);
-  };
-
-  const handleSocialClick = (
-    platform: "instagram" | "facebook" | "tiktok",
-    destinationUrl: string,
-  ) => {
-    trackSocialClick(platform, destinationUrl);
-  };
-
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -165,8 +155,8 @@ function BioPage() {
 
     if (hasError) return;
 
-    // Track submission event
-    trackFormSubmit(businessName, whatsapp);
+    // Record only intent to open WhatsApp
+    trackFormIntent();
 
     // Build and open WhatsApp target URL
     const targetUrl = buildBioWhatsAppUrl(businessName, whatsapp);
@@ -258,7 +248,7 @@ function BioPage() {
           {/* Botón 1 — fondo ámbar #E2A63D sólido, contenido en navy #0E1420 */}
           <a
             href={BIO_CONFIG.buttons.web}
-            onClick={() => handleButtonClick("Nuestra web", BIO_CONFIG.buttons.web)}
+            onClick={() => trackButtonClick("Nuestra web")}
             className="group relative flex h-14 w-full items-center justify-between px-5 bg-[#E2A63D] text-[#0E1420] rounded-[2px] transition-colors focus:outline-none focus:ring-2 focus:ring-[#E2A63D]/40"
           >
             <div className="flex items-center min-w-0">
@@ -277,7 +267,7 @@ function BioPage() {
           {/* Botón 2 — fondo transparente, borde 1px ámbar, contenido bone white */}
           <a
             href={BIO_CONFIG.buttons.portafolio}
-            onClick={() => handleButtonClick("Portafolio", BIO_CONFIG.buttons.portafolio)}
+            onClick={() => trackButtonClick("Portafolio")}
             className="group relative flex h-14 w-full items-center justify-between px-5 bg-transparent border border-[#E2A63D] text-[#F4F2ED] rounded-[2px] transition-colors focus:outline-none focus:ring-2 focus:ring-[#E2A63D]/40"
           >
             <div className="flex items-center min-w-0">
@@ -297,7 +287,7 @@ function BioPage() {
             href={BIO_CONFIG.buttons.whatsapp}
             target="_blank"
             rel="noopener noreferrer"
-            onClick={() => handleButtonClick("Escríbeme por WhatsApp", BIO_CONFIG.buttons.whatsapp)}
+            onClick={() => trackButtonClick("Escríbeme por WhatsApp")}
             className="group relative flex h-14 w-full items-center justify-between px-5 bg-transparent border border-[#F4F2ED]/20 text-[#F4F2ED] rounded-[2px] transition-colors focus:outline-none focus:ring-2 focus:ring-[#E2A63D]/40"
           >
             <div className="flex items-center min-w-0">
@@ -321,7 +311,7 @@ function BioPage() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Instagram de IDENZA"
-            onClick={() => handleSocialClick("instagram", BIO_CONFIG.socials.instagram)}
+            onClick={() => trackSocialClick("instagram")}
             className="flex items-center justify-center min-w-[48px] min-h-[48px] text-[#F4F2ED]/55 hover:text-[#E2A63D] active:text-[#E2A63D] transition-colors duration-[180ms] focus:outline-none"
           >
             <Instagram className="w-5 h-5" strokeWidth={1.5} />
@@ -333,7 +323,7 @@ function BioPage() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="Facebook de IDENZA"
-            onClick={() => handleSocialClick("facebook", BIO_CONFIG.socials.facebook)}
+            onClick={() => trackSocialClick("facebook")}
             className="flex items-center justify-center min-w-[48px] min-h-[48px] text-[#F4F2ED]/55 hover:text-[#E2A63D] active:text-[#E2A63D] transition-colors duration-[180ms] focus:outline-none"
           >
             <Facebook className="w-5 h-5" strokeWidth={1.5} />
@@ -345,7 +335,7 @@ function BioPage() {
             target="_blank"
             rel="noopener noreferrer"
             aria-label="TikTok de IDENZA"
-            onClick={() => handleSocialClick("tiktok", BIO_CONFIG.socials.tiktok)}
+            onClick={() => trackSocialClick("tiktok")}
             className="flex items-center justify-center min-w-[48px] min-h-[48px] text-[#F4F2ED]/55 hover:text-[#E2A63D] active:text-[#E2A63D] transition-colors duration-[180ms] focus:outline-none"
           >
             <TikTokIcon className="w-5 h-5" />

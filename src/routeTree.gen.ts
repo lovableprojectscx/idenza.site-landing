@@ -17,6 +17,7 @@ import { Route as FloreriasRouteImport } from './routes/florerias'
 import { Route as DisenoWebAyacuchoRouteImport } from './routes/diseno-web-ayacucho'
 import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
 import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as CatalogoWhatsappRouteImport } from './routes/catalogo-whatsapp'
 import { Route as BlogRouteImport } from './routes/blog'
 import { Route as BioRouteImport } from './routes/bio'
 import { Route as AyacuchoRouteImport } from './routes/ayacucho'
@@ -66,6 +67,11 @@ const ContactoRoute = ContactoRouteImport.update({
   path: '/contacto',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CatalogoWhatsappRoute = CatalogoWhatsappRouteImport.update({
+  id: '/catalogo-whatsapp',
+  path: '/catalogo-whatsapp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const BlogRoute = BlogRouteImport.update({
   id: '/blog',
   path: '/blog',
@@ -113,6 +119,7 @@ export interface FileRoutesByFullPath {
   '/ayacucho': typeof AyacuchoRoute
   '/bio': typeof BioRoute
   '/blog': typeof BlogRouteWithChildren
+  '/catalogo-whatsapp': typeof CatalogoWhatsappRoute
   '/contacto': typeof ContactoRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/diseno-web-ayacucho': typeof DisenoWebAyacuchoRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ayacucho': typeof AyacuchoRoute
   '/bio': typeof BioRoute
+  '/catalogo-whatsapp': typeof CatalogoWhatsappRoute
   '/contacto': typeof ContactoRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/diseno-web-ayacucho': typeof DisenoWebAyacuchoRoute
@@ -148,6 +156,7 @@ export interface FileRoutesById {
   '/ayacucho': typeof AyacuchoRoute
   '/bio': typeof BioRoute
   '/blog': typeof BlogRouteWithChildren
+  '/catalogo-whatsapp': typeof CatalogoWhatsappRoute
   '/contacto': typeof ContactoRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/diseno-web-ayacucho': typeof DisenoWebAyacuchoRoute
@@ -168,6 +177,7 @@ export interface FileRouteTypes {
     | '/ayacucho'
     | '/bio'
     | '/blog'
+    | '/catalogo-whatsapp'
     | '/contacto'
     | '/diagnostico'
     | '/diseno-web-ayacucho'
@@ -185,6 +195,7 @@ export interface FileRouteTypes {
     | '/'
     | '/ayacucho'
     | '/bio'
+    | '/catalogo-whatsapp'
     | '/contacto'
     | '/diagnostico'
     | '/diseno-web-ayacucho'
@@ -202,6 +213,7 @@ export interface FileRouteTypes {
     | '/ayacucho'
     | '/bio'
     | '/blog'
+    | '/catalogo-whatsapp'
     | '/contacto'
     | '/diagnostico'
     | '/diseno-web-ayacucho'
@@ -221,6 +233,7 @@ export interface RootRouteChildren {
   AyacuchoRoute: typeof AyacuchoRoute
   BioRoute: typeof BioRoute
   BlogRoute: typeof BlogRouteWithChildren
+  CatalogoWhatsappRoute: typeof CatalogoWhatsappRoute
   ContactoRoute: typeof ContactoRoute
   DiagnosticoRoute: typeof DiagnosticoRoute
   DisenoWebAyacuchoRoute: typeof DisenoWebAyacuchoRoute
@@ -287,6 +300,13 @@ declare module '@tanstack/react-router' {
       path: '/contacto'
       fullPath: '/contacto'
       preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalogo-whatsapp': {
+      id: '/catalogo-whatsapp'
+      path: '/catalogo-whatsapp'
+      fullPath: '/catalogo-whatsapp'
+      preLoaderRoute: typeof CatalogoWhatsappRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog': {
@@ -379,6 +399,7 @@ const rootRouteChildren: RootRouteChildren = {
   AyacuchoRoute: AyacuchoRoute,
   BioRoute: BioRoute,
   BlogRoute: BlogRouteWithChildren,
+  CatalogoWhatsappRoute: CatalogoWhatsappRoute,
   ContactoRoute: ContactoRoute,
   DiagnosticoRoute: DiagnosticoRoute,
   DisenoWebAyacuchoRoute: DisenoWebAyacuchoRoute,

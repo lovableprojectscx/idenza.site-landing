@@ -8,17 +8,19 @@ export default defineConfig({
   },
   vite: {
     plugins: [
-      nitro({
-        preset: "vercel", // Build for Vercel Serverless
-        routeRules: {
-          "/assets/**": {
-            headers: { "cache-control": "public, max-age=31536000, immutable" },
+      // Unit tests need Vite transforms but do not start a deployment server.
+      !process.env.VITEST &&
+        nitro({
+          preset: "vercel", // Build for Vercel Serverless
+          routeRules: {
+            "/assets/**": {
+              headers: { "cache-control": "public, max-age=31536000, immutable" },
+            },
+            "/fonts/**": {
+              headers: { "cache-control": "public, max-age=31536000, immutable" },
+            },
           },
-          "/fonts/**": {
-            headers: { "cache-control": "public, max-age=31536000, immutable" },
-          },
-        },
-      }),
+        }),
     ],
     build: {
       target: "esnext",

@@ -1,59 +1,45 @@
+import { pageHead, origin, jsonLd } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { Logo } from "@/components/Logo";
 import { Footer } from "@/components/Footer";
-import { Reveal } from "./index"; // reuse Reveal animation wrapper
+import { Reveal } from "@/components/Reveal";
 import jackPhoto from "@/assets/jack.webp";
 import { Facebook, Instagram } from "lucide-react";
 
 export const Route = createFileRoute("/fundador")({
-  head: () => ({
-    links: [
-      { rel: "canonical", href: "https://idenza.site/fundador" }
-    ],
+  head: pageHead({
+    links: [{ rel: "canonical", href: `${origin}/fundador` }],
     meta: [
       { title: "Jack Lujan, Fundador de IDENZA · Diseño Web Perú" },
-      { name: "description", content: "Conoce a Jack Lujan, fundador de IDENZA. Diseño y desarrollo web con datos para negocios en Perú. Sin plantillas, sin humo, con la cara de por medio." },
+      {
+        name: "description",
+        content:
+          "Conoce a Jack Lujan, fundador de IDENZA. Diseño y desarrollo web con datos para negocios en Perú. Sin plantillas, sin humo, con la cara de por medio.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "IDENZA" },
       { property: "og:locale", content: "es_PE" },
-      { property: "og:url", content: "https://idenza.site/fundador" },
+      { property: "og:url", content: `${origin}/fundador` },
       { property: "og:title", content: "Jack Lujan, Fundador de IDENZA · Diseño Web Perú" },
-      { property: "og:description", content: "Conoce a Jack Lujan, fundador de IDENZA. Diseño y desarrollo web con datos para negocios en Perú. Sin plantillas, sin humo, con la cara de por medio." },
-      { property: "og:image", content: "https://idenza.site/og-home.jpg" },
+      {
+        property: "og:description",
+        content:
+          "Conoce a Jack Lujan, fundador de IDENZA. Diseño y desarrollo web con datos para negocios en Perú. Sin plantillas, sin humo, con la cara de por medio.",
+      },
+      { property: "og:image", content: `${origin}/og-home.jpg` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Jack Lujan, Fundador de IDENZA · Diseño Web Perú" },
-      { name: "twitter:description", content: "Conoce a Jack Lujan, fundador de IDENZA. Diseño y desarrollo web con datos para negocios en Perú. Sin plantillas, sin humo, con la cara de por medio." },
-      { name: "twitter:image", content: "https://idenza.site/og-home.jpg" },
       {
-        script: [
-          {
-            type: "application/ld+json",
-            children: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "AboutPage",
-              "mainEntity": {
-                "@type": "Person",
-                "name": "Jack Lujan",
-                "jobTitle": "Fundador y Consultor de Crecimiento Digital",
-                "worksFor": {
-                  "@type": "Organization",
-                  "name": "IDENZA",
-                  "url": "https://idenza.site"
-                },
-                "sameAs": [
-                  "https://www.facebook.com/jack.quispe.313",
-                  "https://www.instagram.com/jacklujanm/",
-                  "https://www.tiktok.com/@jackfql"
-                ]
-              }
-            }),
-          },
-        ],
+        name: "twitter:description",
+        content:
+          "Conoce a Jack Lujan, fundador de IDENZA. Diseño y desarrollo web con datos para negocios en Perú. Sin plantillas, sin humo, con la cara de por medio.",
       },
+      { name: "twitter:image", content: `${origin}/og-home.jpg` },
     ],
+    scripts: [jsonLd("founder")],
   }),
   component: FounderPage,
 });
@@ -89,25 +75,33 @@ function FounderPage() {
                 <h1 className="text-4xl md:text-5xl font-display font-medium text-foreground tracking-tight mb-8">
                   Jack Lujan, fundador de IDENZA.
                 </h1>
-                
+
                 <div className="space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
                   <p>
-                    De Ayacucho, apasionado por la tecnología. Dirijo IDENZA bajo una idea simple. La mayoría de negocios no necesita una página más bonita, necesita una que venda.
+                    De Ayacucho, apasionado por la tecnología. Dirijo IDENZA bajo una idea simple.
+                    La mayoría de negocios no necesita una página más bonita, necesita una que
+                    venda.
                   </p>
                   <p>
-                    Hay tres fallas que se repiten siempre. Se construye sin saber si alguien está buscando. Se diseña para lucir bien y no para cerrar. Y nadie mide si funcionó.
+                    Hay tres fallas que se repiten siempre. Se construye sin saber si alguien está
+                    buscando. Se diseña para lucir bien y no para cerrar. Y nadie mide si funcionó.
                   </p>
                   <p>
-                    IDENZA resuelve las tres. Verifico si te conviene antes de cobrarte, construyo con estrategia de venta adentro, y medimos el resultado. Si tu negocio todavía no necesita una web, te lo digo.
+                    IDENZA resuelve las tres. Verifico si te conviene antes de cobrarte, construyo
+                    con estrategia de venta adentro, y medimos el resultado. Si tu negocio todavía
+                    no necesita una web, te lo digo.
                   </p>
                   <p>
-                    Código propio, sin plantillas. No una agencia impersonal, sino una consultora donde el fundador te atiende de frente.
+                    Código propio, sin plantillas. No una agencia impersonal, sino una consultora
+                    donde el fundador te atiende de frente.
                   </p>
                 </div>
 
                 {/* Sígueme Social Section */}
                 <div className="mt-12 pt-8 border-t border-border/40 space-y-4">
-                  <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">Sígueme</h3>
+                  <h3 className="text-sm font-bold uppercase tracking-wider text-foreground">
+                    Sígueme
+                  </h3>
                   <p className="text-sm text-muted-foreground">
                     Comparto lo que aprendo construyendo negocios digitales.
                   </p>
@@ -156,7 +150,7 @@ function FounderPage() {
                 <div className="relative w-full h-full group">
                   {/* Decorative background frame offset (Clay Style) */}
                   <div className="absolute inset-0 bg-[#E2A63D]/10 rounded-[2rem] translate-x-3 translate-y-3 border border-[#E2A63D]/25 transition-transform duration-500 group-hover:translate-x-1.5 group-hover:translate-y-1.5" />
-                  
+
                   {/* Main image container */}
                   <div className="relative w-full h-full rounded-[2rem] overflow-hidden border-2 border-foreground/10 bg-card shadow-2xl transition-transform duration-500 hover:-translate-x-1 hover:-translate-y-1">
                     <img
@@ -169,7 +163,7 @@ function FounderPage() {
                     />
                     {/* Subtle inner shadow / overlay */}
                     <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-[2rem] pointer-events-none" />
-                    
+
                     {/* Floating Badge (Founder) */}
                     <div className="absolute bottom-4 left-4 bg-[#0E1420] text-[#F4F2ED] text-[10px] eyebrow px-3 py-1.5 rounded-full border border-white/10 shadow-lg select-none">
                       Founder
@@ -235,11 +229,7 @@ function Nav() {
         >
           Solicitar diagnóstico
         </Link>
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden p-2 -mr-2"
-          aria-label="Menú"
-        >
+        <button onClick={() => setOpen(!open)} className="md:hidden p-2 -mr-2" aria-label="Menú">
           <div className="w-6 h-px mb-1.5 bg-foreground" />
           <div className="w-6 h-px mb-1.5 bg-foreground" />
           <div className="w-6 h-px bg-foreground" />
@@ -265,5 +255,3 @@ function Nav() {
     </header>
   );
 }
-
-

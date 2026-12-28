@@ -129,13 +129,11 @@ export function getStoredUtms(): Record<string, string> {
 /**
  * Disparador unificado de analítica para botones, redes y formularios
  */
-export function trackBioEvent(eventName: string, params: Record<string, unknown> = {}) {
-  const utms = getStoredUtms();
+function trackBioEvent(eventName: string, params: Record<string, unknown> = {}) {
   const payload: BioEventPayload = {
     event: eventName,
     metadata: params,
     timestamp: new Date().toISOString(),
-    utms,
   };
 
   if (typeof window !== "undefined") {
@@ -144,7 +142,6 @@ export function trackBioEvent(eventName: string, params: Record<string, unknown>
       window.dataLayer.push({
         event: eventName,
         ...params,
-        ...utms,
       });
     }
 
@@ -152,7 +149,6 @@ export function trackBioEvent(eventName: string, params: Record<string, unknown>
     if (typeof window.gtag === "function") {
       window.gtag("event", eventName, {
         ...params,
-        ...utms,
       });
     }
 
@@ -160,13 +156,7 @@ export function trackBioEvent(eventName: string, params: Record<string, unknown>
     if (typeof window.fbq === "function") {
       window.fbq("trackCustom", eventName, {
         ...params,
-        ...utms,
       });
-    }
-
-    // 4. Debugging en consola para desarrollo
-    if (BIO_CONFIG.analytics.debug) {
-      console.log(`[IDENZA Analytics] ${eventName}:`, payload);
     }
   }
 
@@ -174,30 +164,24 @@ export function trackBioEvent(eventName: string, params: Record<string, unknown>
 }
 
 /** Evento al hacer clic en un botón principal */
-export function trackButtonClick(buttonName: string, destinationUrl: string) {
+export function trackButtonClick(
+  buttonName: "Nuestra web" | "Portafolio" | "Escríbeme por WhatsApp",
+) {
   return trackBioEvent("bio_button_click", {
     button_name: buttonName,
-    destination_url: destinationUrl,
   });
 }
 
 /** Evento al hacer clic en una red social */
-export function trackSocialClick(
-  platform: "instagram" | "facebook" | "tiktok",
-  destinationUrl: string,
-) {
+export function trackSocialClick(platform: "instagram" | "facebook" | "tiktok") {
   return trackBioEvent("bio_social_click", {
     platform,
-    destination_url: destinationUrl,
   });
 }
 
-/** Evento al enviar el formulario con datos válidos */
-export function trackFormSubmit(businessName: string, whatsapp: string) {
-  return trackBioEvent("bio_form_submit", {
-    business_name: businessName,
-    whatsapp_digits: cleanPhoneNumber(whatsapp),
-  });
+/** Intención de abrir WhatsApp, sin confirmación de recepción */
+export function trackFormIntent() {
+  return trackBioEvent("bio_form_intent");
 }
 
 /**
