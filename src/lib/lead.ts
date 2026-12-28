@@ -36,5 +36,4 @@ export function validate<T>(schema: z.ZodType<T, z.ZodTypeDef, unknown>, input: 
 }
 
 export type Delivery =
-  | { status: "accepted" | "unknown" }
-  | { status: "rejected" | "cooldown"; retryAfterMs: number };
+  { status: "accepted" | "unknown" } | { status: "rejected" | "cooldown"; retryAfterMs: number };

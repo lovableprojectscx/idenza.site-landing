@@ -3,6 +3,7 @@ import { origin } from "@/lib/seo";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
+  type ErrorComponentProps,
   createRootRouteWithContext,
   useRouter,
   useRouterState,
@@ -15,7 +16,7 @@ import appCss from "../styles.css?url";
 
 import { LeadCapturePopup, WhatsAppLink } from "../components/LeadCapturePopup";
 
-function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
+function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
 
