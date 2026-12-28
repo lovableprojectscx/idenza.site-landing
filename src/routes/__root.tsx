@@ -12,15 +12,12 @@ import {
 import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
-import { reportLovableError } from "../lib/lovable-error-reporting";
+
 import { LeadCapturePopup, WhatsAppLink } from "../components/LeadCapturePopup";
 
 function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportLovableError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">
@@ -118,6 +115,21 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 });
 
 function RootShell({ children }: { children: ReactNode }) {
+  useEffect(() => {
+    function block(event: Event) {
+      const link = event.target instanceof Element ? event.target.closest("a") : null;
+      if (event.type !== "submit" && (!link || link.origin === location.origin)) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      const notice = document.getElementById("preview-notice");
+      if (notice) notice.textContent = "Acción bloqueada · Vista previa sin envíos";
+    }
+    const events = ["submit", "click", "auxclick", "contextmenu", "dragstart"];
+    for (const name of events) window.addEventListener(name, block, true);
+    return () => {
+      for (const name of events) window.removeEventListener(name, block, true);
+    };
+  }, []);
   return (
     <html lang="es-PE" suppressHydrationWarning>
       <head suppressHydrationWarning>
@@ -125,6 +137,13 @@ function RootShell({ children }: { children: ReactNode }) {
       </head>
       <body suppressHydrationWarning>
         {children}
+        <div
+          id="preview-notice"
+          role="status"
+          className="pointer-events-none fixed bottom-0 left-0 z-[9999] bg-ink px-2 py-1 text-xs text-white"
+        >
+          Vista previa sin envíos
+        </div>
         <Scripts />
       </body>
     </html>

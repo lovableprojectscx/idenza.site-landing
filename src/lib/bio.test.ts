@@ -155,7 +155,7 @@ describe("Bio Link Unit Tests (/bio)", () => {
       expect(payload.metadata?.platform).toBe("instagram");
     });
 
-    it("creates valid event payloads for form submissions", () => {
+    it("does not dispatch analytics in preview", () => {
       const gtag = vi.fn();
       const fbq = vi.fn();
       const dataLayer: unknown[] = [];
@@ -165,14 +165,9 @@ describe("Bio Link Unit Tests (/bio)", () => {
         expect(trackFormIntent().metadata).toEqual({});
         trackButtonClick("Portafolio");
         trackSocialClick("instagram");
-        const events = [
-          ["bio_form_intent", {}],
-          ["bio_button_click", { button_name: "Portafolio" }],
-          ["bio_social_click", { platform: "instagram" }],
-        ] as const;
-        expect(gtag.mock.calls).toEqual(events.map((args) => ["event", ...args]));
-        expect(fbq.mock.calls).toEqual(events.map((args) => ["trackCustom", ...args]));
-        expect(dataLayer).toEqual(events.map(([event, fields]) => ({ event, ...fields })));
+        expect(gtag).not.toHaveBeenCalled();
+        expect(fbq).not.toHaveBeenCalled();
+        expect(dataLayer).toEqual([]);
       } finally {
         vi.unstubAllGlobals();
       }

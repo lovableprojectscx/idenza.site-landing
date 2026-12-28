@@ -46,6 +46,12 @@ function isH3SwallowedErrorBody(body: string): boolean {
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    if (request.method !== "GET" && request.method !== "HEAD") {
+      return new Response("Vista previa sin envíos", {
+        status: 405,
+        headers: { "Cache-Control": "no-store", "X-Robots-Tag": "noindex, nofollow" },
+      });
+    }
     try {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
@@ -56,6 +62,7 @@ export default {
       if (contentType.includes("text/html")) {
         const headers = new Headers(normalized.headers);
         headers.set("cache-control", "no-cache, no-store, must-revalidate");
+        headers.set("X-Robots-Tag", "noindex, nofollow");
         headers.set("pragma", "no-cache");
         headers.set("expires", "0");
         return new Response(normalized.body, {

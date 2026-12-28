@@ -1,6 +1,19 @@
 {
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow, noarchive"
+        },
+        {
+          "key": "Content-Security-Policy",
+          "value": "connect-src 'self'; form-action 'none'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; script-src 'self' 'unsafe-inline'"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
@@ -29,21 +42,6 @@
     }
   ],
   "redirects": [
-    {
-      "source": "/r/grupogerenci-t742",
-      "destination": "https://grupogerencia-cert.lovable.app/",
-      "permanent": false
-    },
-    {
-      "source": "/r/:slug*",
-      "destination": "https://grupogerencia-cert.lovable.app/",
-      "permanent": false
-    },
-    {
-      "source": "/tracker.js",
-      "destination": "https://hub.idenza.site/tracker.js",
-      "permanent": true
-    },
     {
       "source": "/portafolio",
       "destination": "/proyectos",

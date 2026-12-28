@@ -12,7 +12,6 @@ import {
   validateWhatsAppNumber,
   validateBusinessName,
   validateConsent,
-  buildBioWhatsAppUrl,
 } from "@/config/bio";
 
 export const Route = createFileRoute("/bio")({
@@ -158,9 +157,7 @@ function BioPage() {
     // Record only intent to open WhatsApp
     trackFormIntent();
 
-    // Build and open WhatsApp target URL
-    const targetUrl = buildBioWhatsAppUrl(businessName, whatsapp);
-    window.location.href = targetUrl;
+    setConsentError("Vista previa sin envíos");
   };
 
   return (

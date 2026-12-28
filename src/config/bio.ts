@@ -136,30 +136,7 @@ function trackBioEvent(eventName: string, params: Record<string, unknown> = {}) 
     timestamp: new Date().toISOString(),
   };
 
-  if (typeof window !== "undefined") {
-    // 1. Google Tag Manager / dataLayer
-    if (window.dataLayer) {
-      window.dataLayer.push({
-        event: eventName,
-        ...params,
-      });
-    }
-
-    // 2. Google Analytics 4 gtag
-    if (typeof window.gtag === "function") {
-      window.gtag("event", eventName, {
-        ...params,
-      });
-    }
-
-    // 3. Meta Pixel (Facebook)
-    if (typeof window.fbq === "function") {
-      window.fbq("trackCustom", eventName, {
-        ...params,
-      });
-    }
-  }
-
+  // Preview: keep the local payload without dispatching analytics.
   return payload;
 }
 

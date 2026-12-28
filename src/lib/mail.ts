@@ -1,15 +1,9 @@
-import { createServerFn } from "@tanstack/react-start";
-import { contact, diagnostic, popup, validate } from "./lead";
-import { deliver } from "./delivery.server";
+// Preview branch only. No server functions or provider imports, even with live env vars.
+import type { Delivery } from "./lead";
 
-export const sendDiagnosticEmail = createServerFn({ method: "POST" })
-  .validator((input: unknown) => validate(diagnostic, input))
-  .handler(async ({ data }) => deliver("diagnostic", data));
-
-export const sendContactEmail = createServerFn({ method: "POST" })
-  .validator((input: unknown) => validate(contact, input))
-  .handler(async ({ data }) => deliver("contact", data));
-
-export const sendPopupLeadEmail = createServerFn({ method: "POST" })
-  .validator((input: unknown) => validate(popup, input))
-  .handler(async ({ data }) => deliver("popup", data));
+export async function blockedPreview(_options: unknown): Promise<Delivery> {
+  return { status: "rejected", retryAfterMs: 0 };
+}
+export const sendDiagnosticEmail = blockedPreview;
+export const sendContactEmail = blockedPreview;
+export const sendPopupLeadEmail = blockedPreview;
