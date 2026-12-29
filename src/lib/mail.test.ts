@@ -1,18 +1,7 @@
-import { describe, it, expect, vi } from "vitest";
-
-// Helper function to validate Peru phone number format (9 digits starting with 9)
-function validatePeruPhone(raw: string): string | null {
-  const cleaned = raw.replace(/\D/g, "");
-  let digits = cleaned;
-  if (digits.startsWith("51") && digits.length === 11) {
-    digits = digits.slice(2);
-  }
-  if (digits.length === 9 && digits.startsWith("9")) {
-    return digits;
-  }
-  return null;
-}
-
+import { describe, it, expect } from "vitest";
+import { phone, popup } from "./lead";
+import { unlockDelay } from "../hooks/useLeadSubmit";
+const validatePeruPhone = (input: string) => phone.safeParse(input).data ?? null;
 describe("Lead Capture & Email Notification Tests", () => {
   it("should correctly validate valid 9-digit Peru WhatsApp numbers", () => {
     expect(validatePeruPhone("921585977")).toBe("921585977");
@@ -28,20 +17,17 @@ describe("Lead Capture & Email Notification Tests", () => {
     expect(validatePeruPhone("abc")).toBeNull();
   });
 
-  it("should format email payload with WhatsApp lead data", () => {
-    const rawPhone = "+51 921 585 977";
-    const validPhone = validatePeruPhone(rawPhone);
-
-    expect(validPhone).not.toBeNull();
-
-    const leadPayload = {
-      whatsapp: validPhone!,
+  it("validates normalized popup payload before delivery", () => {
+    const data = popup.parse({
+      whatsapp: "+51 900 000 000",
       origen: "popup",
-      subject: `🔥 Nuevo Lead desde Popup IDENZA - WhatsApp: ${validPhone}`,
-    };
-
-    expect(leadPayload.whatsapp).toBe("921585977");
-    expect(leadPayload.origen).toBe("popup");
-    expect(leadPayload.subject).toContain("921585977");
+      consent: true,
+      honeypot: "",
+    });
+    expect(data.whatsapp).toBe("900000000");
+  });
+  it("zero retry delay still schedules unlock", () => {
+    expect(unlockDelay(0)).toBe(1);
+    expect(unlockDelay(15000)).toBe(15000);
   });
 });

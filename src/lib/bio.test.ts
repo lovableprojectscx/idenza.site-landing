@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach } from "vitest";
 import {
   BIO_CONFIG,
   cleanPhoneNumber,
@@ -10,7 +10,7 @@ import {
   getStoredUtms,
   trackButtonClick,
   trackSocialClick,
-  trackFormSubmit,
+  trackFormIntent,
 } from "@/config/bio";
 
 // Mock sessionStorage in Node / vitest environment
@@ -143,23 +143,34 @@ describe("Bio Link Unit Tests (/bio)", () => {
 
   describe("Analytics event dispatching", () => {
     it("creates valid event payloads for button clicks", () => {
-      const payload = trackButtonClick("Nuestra web", "https://idenza.site/?utm_source=biolink");
+      const payload = trackButtonClick("Nuestra web");
       expect(payload.event).toBe("bio_button_click");
       expect(payload.metadata?.button_name).toBe("Nuestra web");
       expect(payload.timestamp).toBeDefined();
     });
 
     it("creates valid event payloads for social clicks", () => {
-      const payload = trackSocialClick("instagram", "https://instagram.com/jacklujanm");
+      const payload = trackSocialClick("instagram");
       expect(payload.event).toBe("bio_social_click");
       expect(payload.metadata?.platform).toBe("instagram");
     });
 
-    it("creates valid event payloads for form submissions", () => {
-      const payload = trackFormSubmit("Restaurante Andino", "921585977");
-      expect(payload.event).toBe("bio_form_submit");
-      expect(payload.metadata?.business_name).toBe("Restaurante Andino");
-      expect(payload.metadata?.whatsapp_digits).toBe("921585977");
+    it("does not dispatch analytics in preview", () => {
+      const gtag = vi.fn();
+      const fbq = vi.fn();
+      const dataLayer: unknown[] = [];
+      vi.stubGlobal("window", { sessionStorage: mockSessionStorage, gtag, fbq, dataLayer });
+      try {
+        captureAndStoreUtms("?utm_source=private%40example.invalid&utm_campaign=private-name");
+        expect(trackFormIntent().metadata).toEqual({});
+        trackButtonClick("Portafolio");
+        trackSocialClick("instagram");
+        expect(gtag).not.toHaveBeenCalled();
+        expect(fbq).not.toHaveBeenCalled();
+        expect(dataLayer).toEqual([]);
+      } finally {
+        vi.unstubAllGlobals();
+      }
     });
   });
 });

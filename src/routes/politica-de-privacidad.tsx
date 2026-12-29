@@ -1,25 +1,34 @@
+import { publicLink } from "@/lib/publicLink";
+import { pageHead, origin } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { Logo } from "@/components/Logo";
 import { Footer } from "@/components/Footer";
-import { Reveal } from "./index";
+import { Reveal } from "@/components/Reveal";
 import { ShieldCheck, Lock, FileText, Mail, Phone, CheckCircle2 } from "lucide-react";
 
 export const Route = createFileRoute("/politica-de-privacidad")({
-  head: () => ({
-    links: [
-      { rel: "canonical", href: "https://idenza.site/politica-de-privacidad" }
-    ],
+  head: pageHead({
+    links: [{ rel: "canonical", href: `${origin}/politica-de-privacidad` }],
     meta: [
       { title: "Política de Privacidad | IDENZA Perú" },
-      { name: "description", content: "Política de Privacidad y Protección de Datos Personales de IDENZA en cumplimiento con la Ley N° 29733 del Perú. Transparencia y seguridad para tu información." },
+      {
+        name: "description",
+        content:
+          "Política de Privacidad y Protección de Datos Personales de IDENZA en cumplimiento con la Ley N° 29733 del Perú. Transparencia y seguridad para tu información.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "IDENZA" },
       { property: "og:locale", content: "es_PE" },
-      { property: "og:url", content: "https://idenza.site/politica-de-privacidad" },
+      { property: "og:url", content: `${origin}/politica-de-privacidad` },
       { property: "og:title", content: "Política de Privacidad | IDENZA Perú" },
-      { property: "og:description", content: "Política de Privacidad y Protección de Datos Personales de IDENZA en cumplimiento con la Ley N° 29733 del Perú." },
-      { property: "og:image", content: "https://idenza.site/og-home.jpg" },
+      {
+        property: "og:description",
+        content:
+          "Política de Privacidad y Protección de Datos Personales de IDENZA en cumplimiento con la Ley N° 29733 del Perú.",
+      },
+      { property: "og:image", content: `${origin}/og-home.jpg` },
+      { name: "twitter:title", content: "Política de Privacidad | IDENZA Perú" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
@@ -55,10 +64,21 @@ function PrivacyPolicyPage() {
                   1. Titular del Tratamiento y Compromiso
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                  En <strong className="text-foreground">IDENZA</strong>, nos tomamos muy en serio la privacidad de tu información. La presente Política de Privacidad describe cómo recopilamos, utilizamos, almacenamos y protegemos los datos personales que nos proporcionas a través de nuestro sitio web oficial <a href="https://idenza.site" className="text-amber underline">https://idenza.site</a> y nuestros canales directos de WhatsApp y correo electrónico.
+                  En <strong className="text-foreground">IDENZA</strong>, nos tomamos muy en serio
+                  la privacidad de tu información. La presente Política de Privacidad describe cómo
+                  recopilamos, utilizamos, almacenamos y protegemos los datos personales que nos
+                  proporcionas a través de nuestro sitio web oficial{" "}
+                  <a href={publicLink("https://idenza.site")} className="text-amber underline">
+                    https://idenza.site
+                  </a>{" "}
+                  y nuestros canales directos de WhatsApp y correo electrónico.
                 </p>
                 <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                  Tratamos tus datos en estricto cumplimiento con la <strong className="text-foreground">Ley N° 29733 (Ley de Protección de Datos Personales del Perú)</strong> y su Reglamento aprobado por el Decreto Supremo N° 003-2013-JUS.
+                  Tratamos tus datos en estricto cumplimiento con la{" "}
+                  <strong className="text-foreground">
+                    Ley N° 29733 (Ley de Protección de Datos Personales del Perú)
+                  </strong>{" "}
+                  y su Reglamento aprobado por el Decreto Supremo N° 003-2013-JUS.
                 </p>
               </div>
             </Reveal>
@@ -71,20 +91,36 @@ function PrivacyPolicyPage() {
                   2. Datos Personales que Recopilamos
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                  Recopilamos únicamente los datos necesarios para brindarte diagnósticos de demanda digital y ponernos en contacto contigo:
+                  Recopilamos únicamente los datos necesarios para brindarte diagnósticos de demanda
+                  digital y ponernos en contacto contigo:
                 </p>
                 <ul className="space-y-2.5 pl-2 text-sm md:text-base text-muted-foreground">
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-amber mt-1 shrink-0" />
-                    <span><strong className="text-foreground">Datos de Contacto Directo:</strong> Número de teléfono / WhatsApp, nombre completo y correo electrónico proporcionados voluntariamente en nuestros formularios de contacto, formulario de diagnóstico y widgets de captación de leads.</span>
+                    <span>
+                      <strong className="text-foreground">Datos de Contacto Directo:</strong> Número
+                      de teléfono / WhatsApp, nombre completo y correo electrónico proporcionados
+                      voluntariamente en nuestros formularios de contacto, formulario de diagnóstico
+                      y widgets de captación de leads.
+                    </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-amber mt-1 shrink-0" />
-                    <span><strong className="text-foreground">Información Comercial del Negocio:</strong> Nombre de tu empresa o marca, rubro o sector económico, ciudad o región de operaciones y detalles sobre tus metas de venta.</span>
+                    <span>
+                      <strong className="text-foreground">
+                        Información Comercial del Negocio:
+                      </strong>{" "}
+                      Nombre de tu empresa o marca, rubro o sector económico, ciudad o región de
+                      operaciones y detalles sobre tus metas de venta.
+                    </span>
                   </li>
                   <li className="flex items-start gap-2.5">
                     <CheckCircle2 className="w-4 h-4 text-amber mt-1 shrink-0" />
-                    <span><strong className="text-foreground">Datos Técnicos de Navegación:</strong> Dirección IP, tipo de navegador, sistema operativo y eventos de sesión para asegurar el correcto funcionamiento técnico de la plataforma.</span>
+                    <span>
+                      <strong className="text-foreground">Datos Técnicos de Navegación:</strong>{" "}
+                      Dirección IP, tipo de navegador, sistema operativo y eventos de sesión para
+                      asegurar el correcto funcionamiento técnico de la plataforma.
+                    </span>
                   </li>
                 </ul>
               </div>
@@ -97,31 +133,40 @@ function PrivacyPolicyPage() {
                   3. Finalidad del Tratamiento de los Datos
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                  Tus datos personales serán utilizados exclusivamente para los siguientes fines expresos:
+                  Tus datos personales serán utilizados exclusivamente para los siguientes fines
+                  expresos:
                 </p>
                 <div className="grid md:grid-cols-2 gap-4 pt-2">
                   <div className="p-4 rounded-xl bg-card border border-border/50 space-y-2">
-                    <h3 className="text-sm font-bold text-foreground">Elaboración de Diagnósticos</h3>
+                    <h3 className="text-sm font-bold text-foreground">
+                      Elaboración de Diagnósticos
+                    </h3>
                     <p className="text-xs text-muted-foreground">
-                      Investigar el volumen real de búsquedas y demanda digital de tu rubro en tu ciudad para entregarte tu reporte personalizado.
+                      Investigar el volumen real de búsquedas y demanda digital de tu rubro en tu
+                      ciudad para entregarte tu reporte personalizado.
                     </p>
                   </div>
                   <div className="p-4 rounded-xl bg-card border border-border/50 space-y-2">
-                    <h3 className="text-sm font-bold text-foreground">Contacto Comercial Directo</h3>
+                    <h3 className="text-sm font-bold text-foreground">
+                      Contacto Comercial Directo
+                    </h3>
                     <p className="text-xs text-muted-foreground">
-                      Responder a tus consultas por WhatsApp o correo electrónico sin intermediarios ni bots impersonales.
+                      Responder a tus consultas por WhatsApp o correo electrónico sin intermediarios
+                      ni bots impersonales.
                     </p>
                   </div>
                   <div className="p-4 rounded-xl bg-card border border-border/50 space-y-2">
                     <h3 className="text-sm font-bold text-foreground">Cotización de Proyectos</h3>
                     <p className="text-xs text-muted-foreground">
-                      Elaborar propuestas de desarrollo web, catálogos interactivos y planes adaptados a las necesidades de tu negocio.
+                      Elaborar propuestas de desarrollo web, catálogos interactivos y planes
+                      adaptados a las necesidades de tu negocio.
                     </p>
                   </div>
                   <div className="p-4 rounded-xl bg-card border border-border/50 space-y-2">
                     <h3 className="text-sm font-bold text-foreground">Seguridad y Prevención</h3>
                     <p className="text-xs text-muted-foreground">
-                      Verificar envíos legítimos y evitar spam mediante mecanismos antispam técnicos (honeypots).
+                      Verificar envíos legítimos y evitar spam mediante mecanismos antispam técnicos
+                      (honeypots).
                     </p>
                   </div>
                 </div>
@@ -135,7 +180,12 @@ function PrivacyPolicyPage() {
                   4. Garantía de Confidencialidad (No Comercialización)
                 </h2>
                 <p className="text-sm text-foreground/90 leading-relaxed">
-                  <strong className="text-foreground">IDENZA no vende, no alquila, no cede ni comercializa</strong> bajo ningún concepto tus datos personales a terceras empresas para fines publicitarios. Toda la información enviada permanece en estricta confidencialidad entre tú y la consultoría.
+                  <strong className="text-foreground">
+                    IDENZA no vende, no alquila, no cede ni comercializa
+                  </strong>{" "}
+                  bajo ningún concepto tus datos personales a terceras empresas para fines
+                  publicitarios. Toda la información enviada permanece en estricta confidencialidad
+                  entre tú y la consultoría.
                 </p>
               </div>
             </Reveal>
@@ -147,21 +197,30 @@ function PrivacyPolicyPage() {
                   5. Ejercicio de Derechos ARCO
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                  Como titular de tus datos personales, tienes derecho a ejercer en cualquier momento tus derechos de <strong className="text-foreground">Acceso, Rectificación, Cancelación y Oposición (ARCO)</strong>, conforme a lo establecido en la Ley N° 29733.
+                  Como titular de tus datos personales, tienes derecho a ejercer en cualquier
+                  momento tus derechos de{" "}
+                  <strong className="text-foreground">
+                    Acceso, Rectificación, Cancelación y Oposición (ARCO)
+                  </strong>
+                  , conforme a lo establecido en la Ley N° 29733.
                 </p>
                 <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                  Para solicitar la actualización, modificación o eliminación definitiva de tus datos de nuestros registros, simplemente envíanos una comunicación formal por cualquiera de estos canales:
+                  Para solicitar la actualización, modificación o eliminación definitiva de tus
+                  datos de nuestros registros, simplemente envíanos una comunicación formal por
+                  cualquiera de estos canales:
                 </p>
                 <div className="flex flex-col sm:flex-row gap-4 pt-2">
                   <a
-                    href="mailto:jack.lujan@idenza.site"
+                    href={publicLink("mailto:jack.lujan@idenza.site")}
                     className="flex items-center gap-3 p-4 rounded-xl bg-card border border-border/60 hover:border-amber/50 transition-colors text-sm font-medium text-foreground"
                   >
                     <Mail className="w-5 h-5 text-amber shrink-0" />
                     <span>jack.lujan@idenza.site</span>
                   </a>
                   <a
-                    href="https://wa.me/51921585977?text=Hola%20Jack%2C%20quisiera%20consultar%20sobre%20mis%20datos%20personales"
+                    href={publicLink(
+                      "https://wa.me/51921585977?text=Hola%20Jack%2C%20quisiera%20consultar%20sobre%20mis%20datos%20personales",
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-3 p-4 rounded-xl bg-card border border-border/60 hover:border-amber/50 transition-colors text-sm font-medium text-foreground"
@@ -180,7 +239,17 @@ function PrivacyPolicyPage() {
                   6. Almacenamiento Local y Cookies
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                  Utilizamos almacenamiento local del navegador (<code className="text-xs bg-secondary px-1.5 py-0.5 rounded text-amber">sessionStorage</code> y <code className="text-xs bg-secondary px-1.5 py-0.5 rounded text-amber">localStorage</code>) con el único fin técnico de recordar tus preferencias de navegación, como evitar mostrarte nuevamente un widget o formulario una vez que ya lo has completado o cerrado en tu sesión actual.
+                  Utilizamos almacenamiento local del navegador (
+                  <code className="text-xs bg-secondary px-1.5 py-0.5 rounded text-amber">
+                    sessionStorage
+                  </code>{" "}
+                  y{" "}
+                  <code className="text-xs bg-secondary px-1.5 py-0.5 rounded text-amber">
+                    localStorage
+                  </code>
+                  ) con el único fin técnico de recordar tus preferencias de navegación, como evitar
+                  mostrarte nuevamente un widget o formulario una vez que ya lo has completado o
+                  cerrado en tu sesión actual.
                 </p>
               </div>
             </Reveal>
@@ -192,7 +261,9 @@ function PrivacyPolicyPage() {
                   7. Modificaciones a la Política de Privacidad
                 </h2>
                 <p className="text-sm text-muted-foreground leading-relaxed">
-                  IDENZA se reserva el derecho de actualizar esta Política de Privacidad para adaptarla a futuras modificaciones legislativas o prácticas operativas. Cualquier cambio será publicado oportunamente en esta misma dirección web.
+                  IDENZA se reserva el derecho de actualizar esta Política de Privacidad para
+                  adaptarla a futuras modificaciones legislativas o prácticas operativas. Cualquier
+                  cambio será publicado oportunamente en esta misma dirección web.
                 </p>
               </div>
             </Reveal>
@@ -241,7 +312,7 @@ function Nav() {
             l.href.startsWith("/#") ? (
               <a
                 key={l.href}
-                href={l.href}
+                href={publicLink(l.href)}
                 className="text-foreground/75 hover:text-foreground transition-colors duration-300 font-medium"
               >
                 {l.label}
@@ -254,7 +325,7 @@ function Nav() {
               >
                 {l.label}
               </Link>
-            )
+            ),
           )}
         </nav>
         <Link
@@ -263,11 +334,7 @@ function Nav() {
         >
           Solicitar diagnóstico
         </Link>
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden p-2 -mr-2"
-          aria-label="Menú"
-        >
+        <button onClick={() => setOpen(!open)} className="md:hidden p-2 -mr-2" aria-label="Menú">
           <div className="w-6 h-px mb-1.5 bg-foreground" />
           <div className="w-6 h-px mb-1.5 bg-foreground" />
           <div className="w-6 h-px bg-foreground" />
@@ -279,7 +346,7 @@ function Nav() {
             l.href.startsWith("/#") ? (
               <a
                 key={l.href}
-                href={l.href}
+                href={publicLink(l.href)}
                 onClick={() => setOpen(false)}
                 className="text-foreground/80 hover:text-foreground font-medium text-lg"
               >
@@ -294,9 +361,13 @@ function Nav() {
               >
                 {l.label}
               </Link>
-            )
+            ),
           )}
-          <Link to="/diagnostico" onClick={() => setOpen(false)} className="btn-amber mt-2 w-full text-center">
+          <Link
+            to="/diagnostico"
+            onClick={() => setOpen(false)}
+            className="btn-amber mt-2 w-full text-center"
+          >
             Solicitar diagnóstico
           </Link>
         </div>

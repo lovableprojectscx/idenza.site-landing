@@ -1,5 +1,7 @@
 @import "tailwindcss" source(none);
 @source "../src";
+/* Unused component library. Restore scanning before importing a UI primitive. */
+@source not "./components/ui";
 @import "tw-animate-css";
 
 @font-face {
@@ -193,4 +195,29 @@
 @utility rule {
   height: 1px;
   background: color-mix(in oklab, var(--ink) 12%, transparent);
+}
+
+@layer base {
+  html { scroll-padding-top: 5rem; }
+  :focus-visible { outline: 3px solid #b47c12; outline-offset: 3px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+  }
+}
+
+@keyframes demo-total-enter {
+  from {
+    transform: translateY(-6px);
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .demo-total {
+    animation: demo-total-enter 350ms ease-out;
+  }
+}
+
+/* Keep the poster example out of the way during playback without shifting the hero. */
+#top:has(video[data-playing="true"]) .example-board {
+  visibility: hidden;
 }

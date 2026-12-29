@@ -1,6 +1,4 @@
-import "./lib/error-capture";
-
-import { consumeLastCapturedError } from "./lib/error-capture";
+import { canSubmit, previewHeaders, releaseHeaders, trusted } from "./lib/release.server";
 import { renderErrorPage } from "./lib/error-page";
 
 type ServerEntry = {
@@ -18,61 +16,83 @@ async function getServerEntry(): Promise<ServerEntry> {
   return serverEntryPromise;
 }
 
-// h3 swallows in-handler throws into a normal 500 Response with body
-// {"unhandled":true,"message":"HTTPError"} — try/catch alone never fires for those.
-async function normalizeCatastrophicSsrResponse(response: Response): Promise<Response> {
-  if (response.status < 500) return response;
-  const contentType = response.headers.get("content-type") ?? "";
-  if (!contentType.includes("application/json")) return response;
-
-  const body = await response.clone().text();
-  if (!isH3SwallowedErrorBody(body)) return response;
-
-  console.error(consumeLastCapturedError() ?? new Error(`h3 swallowed SSR error: ${body}`));
-  return new Response(renderErrorPage(), {
-    status: 500,
-    headers: { "content-type": "text/html; charset=utf-8" },
+function blocked(status: number) {
+  return new Response(null, {
+    status,
+    headers: { ...previewHeaders, "cache-control": "no-store" },
   });
 }
-
-function isH3SwallowedErrorBody(body: string): boolean {
+async function invalidBodyStatus(r: Request) {
+  const reader = r.body?.getReader();
+  if (!reader) return 400;
+  const decoder = new TextDecoder();
+  let body = "";
+  let size = 0;
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    size += value.byteLength;
+    if (size > 16384) {
+      void reader.cancel();
+      return 413;
+    }
+    body += decoder.decode(value, { stream: true });
+  }
+  // Reject invalid JSON before the RPC parser can log fragments of the body.
   try {
-    const payload = JSON.parse(body) as { unhandled?: unknown; message?: unknown };
-    return payload.unhandled === true && payload.message === "HTTPError";
+    const envelope: unknown = JSON.parse(body + decoder.decode());
+    return envelope &&
+      typeof envelope === "object" &&
+      "t" in envelope &&
+      envelope.t &&
+      typeof envelope.t === "object"
+      ? 0
+      : 400;
   } catch {
-    return false;
+    return 400;
   }
 }
 
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
-      const handler = await getServerEntry();
-      const response = await handler.fetch(request, env, ctx);
-      const normalized = await normalizeCatastrophicSsrResponse(response);
-
-      // Prevent HTML document caching so visitors always see immediate changes
-      const contentType = normalized.headers.get("content-type") ?? "";
-      if (contentType.includes("text/html")) {
-        const headers = new Headers(normalized.headers);
-        headers.set("cache-control", "no-cache, no-store, must-revalidate");
-        headers.set("pragma", "no-cache");
-        headers.set("expires", "0");
-        return new Response(normalized.body, {
-          status: normalized.status,
-          statusText: normalized.statusText,
-          headers,
+      const release = trusted(request, __RELEASE_BUILD__, process.env);
+      const path = new URL(request.url).pathname;
+      const read = request.method === "GET" || request.method === "HEAD";
+      if (!read) {
+        if (!release || request.method !== "POST") return blocked(405);
+        if (!canSubmit(request)) return blocked(403);
+        const failure = await invalidBodyStatus(request.clone());
+        if (failure) return blocked(failure);
+      }
+      if (__RELEASE_BUILD__ && !release) return blocked(421);
+      if (path === "/tracker.js") return blocked(404);
+      if (path === "/r" || path.startsWith("/r/")) {
+        if (!release) return blocked(404);
+        return new Response(null, {
+          status: 307,
+          headers: {
+            ...releaseHeaders,
+            location: "https://grupogerencia-cert.lovable.app/",
+            "referrer-policy": "no-referrer",
+            "cache-control": "no-store",
+          },
         });
       }
-
-      return normalized;
-    } catch (error) {
-      console.error(error);
+      const response = await (await getServerEntry()).fetch(request, env, ctx);
+      if (response.status >= 500) throw new Error();
+      const headers = new Headers(response.headers);
+      for (const [key, value] of Object.entries(release ? releaseHeaders : previewHeaders))
+        headers.set(key, value);
+      headers.set("cache-control", "no-store");
+      return new Response(response.body, { status: response.status, headers });
+    } catch {
       return new Response(renderErrorPage(), {
         status: 500,
         headers: {
+          ...previewHeaders,
           "content-type": "text/html; charset=utf-8",
-          "cache-control": "no-cache, no-store, must-revalidate",
+          "cache-control": "no-store",
         },
       });
     }

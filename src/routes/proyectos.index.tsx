@@ -1,151 +1,118 @@
+import { publicLink } from "@/lib/publicLink";
+import { ProjectArt } from "@/components/Portfolio";
+import { projects } from "@/lib/projects";
+import { projectIds } from "@/lib/seo";
+import { pageHead, origin } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { Logo } from "@/components/Logo";
 import { Footer } from "@/components/Footer";
-import { Reveal } from "./index"; // reuse Reveal animation wrapper
-
-import projMiraflores from "@/assets/proj-miraflores.webp";
-import projVelorioMockup from "@/assets/proj-velorio-mockup.webp";
-import projBocafestMockup from "@/assets/proj-bocafest-mockup.webp";
-import projSorpresas from "@/assets/proj-sorpresas.webp";
-import projVadilloMockup from "@/assets/proj-vadillo-mockup.webp";
-import projGerenciaMockup from "@/assets/proj-gerenciaglobal-mockup.webp";
+import { Reveal } from "@/components/Reveal";
 
 export const Route = createFileRoute("/proyectos/")({
-  head: () => ({
-    links: [
-      { rel: "canonical", href: "https://idenza.site/proyectos" }
-    ],
+  head: pageHead({
+    links: [{ rel: "canonical", href: `${origin}/proyectos` }],
     meta: [
-      { title: "Proyectos y Casos de Diseño Web | IDENZA Perú" },
-      { name: "description", content: "Casos reales de páginas web y catálogos que venden: florerías, food box y más. Mira los sistemas que IDENZA construyó para negocios en Perú." },
+      { title: "Portafolio de sistemas web y branding | IDENZA Perú" },
+      {
+        name: "description",
+        content:
+          "Conoce proyectos de sistemas web, comercio electrónico, identidad visual y contenido digital para empresas de maquinaria, educación, servicios y comercio.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "IDENZA" },
       { property: "og:locale", content: "es_PE" },
-      { property: "og:url", content: "https://idenza.site/proyectos" },
-      { property: "og:title", content: "Proyectos y Casos de Diseño Web | IDENZA Perú" },
-      { property: "og:description", content: "Casos reales de páginas web y catálogos que venden: florerías, food box y más. Mira los sistemas que IDENZA construyó para negocios en Perú." },
-      { property: "og:image", content: "https://idenza.site/og-home.jpg" },
+      { property: "og:url", content: `${origin}/proyectos` },
+      { property: "og:title", content: "Portafolio de sistemas web y branding | IDENZA Perú" },
+      {
+        property: "og:description",
+        content:
+          "Conoce proyectos de sistemas web, comercio electrónico, identidad visual y contenido digital para empresas de maquinaria, educación, servicios y comercio.",
+      },
+      { property: "og:image", content: `${origin}/og-home.jpg` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Proyectos y Casos de Diseño Web | IDENZA Perú" },
-      { name: "twitter:description", content: "Casos reales de páginas web y catálogos que venden: florerías, food box y más. Mira los sistemas que IDENZA construyó para negocios en Perú." },
-      { name: "twitter:image", content: "https://idenza.site/og-home.jpg" },
+      { name: "twitter:title", content: "Portafolio de sistemas web y branding | IDENZA Perú" },
+      {
+        name: "twitter:description",
+        content:
+          "Conoce proyectos de sistemas web, comercio electrónico, identidad visual y contenido digital para empresas de maquinaria, educación, servicios y comercio.",
+      },
+      { name: "twitter:image", content: `${origin}/og-home.jpg` },
     ],
   }),
   component: ProjectsPage,
 });
 
-const WHATSAPP = "https://wa.me/51921585977?text=Hola,%20solicito%20diagnostico%20gratis%20para%20mi%20negocio";
+const WHATSAPP =
+  "https://wa.me/51921585977?text=Hola,%20solicito%20diagnostico%20gratis%20para%20mi%20negocio";
 
 function ProjectsPage() {
-  const items = [
-    {
-      id: "gerenciaglobal",
-      name: "Grupo Gerencia Global",
-      cat: "Educación & Certificaciones · Perú",
-      desc: "Plataforma educativa con 120+ cursos, 7 escuelas y verificación QR.",
-      img: projGerenciaMockup,
-    },
-    {
-      id: "vadillo",
-      name: "Vadillo Broker",
-      cat: "Seguros & Inmobiliaria · Lima / Perú",
-      desc: "Plataforma web de alta confianza. PageSpeed 99/100 y SEO 100/100.",
-      img: projVadilloMockup,
-    },
-    {
-      id: "miraflores",
-      name: "Miraflores Boutique Floral",
-      cat: "Florería · Lima",
-      desc: "Tienda online premium con catálogo y pedidos desde el celular.",
-      img: projMiraflores,
-    },
-    {
-      id: "bocafest",
-      name: "Bocafest",
-      cat: "Food box · Ayacucho",
-      desc: "Catálogo interactivo con extras y panel de administración.",
-      img: projBocafestMockup,
-    },
-    {
-      id: "velorio",
-      name: "Florería para Velorio",
-      cat: "Servicio funerario · Lima",
-      desc: "Pedidos urgentes de arreglos con entrega el mismo día.",
-      img: projVelorioMockup,
-    },
-    {
-      id: "sorpresas",
-      name: "Sorpresas Ayacucho",
-      cat: "Detalles · Ayacucho",
-      desc: "Catálogo web interactivo con pedidos directos a WhatsApp.",
-      img: projSorpresas,
-    },
-  ];
-
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">
       <Nav />
-      
-      <main className="pt-32 pb-24">
+
+      <main id="contenido" tabIndex={-1} className="pt-24 md:pt-32 pb-24">
         {/* Header Section */}
-        <section className="mx-auto max-w-7xl px-6 md:px-10 mb-16">
+        <section className="mx-auto max-w-7xl px-6 md:px-10 mb-8 md:mb-12">
           <Reveal>
             <p className="eyebrow mb-4">Portafolio</p>
             <h1 className="text-4xl md:text-6xl font-display font-medium text-foreground tracking-tight max-w-3xl">
-              Sistemas entregados, no promesas.
+              Sistemas web, marca y presencia digital.
             </h1>
-            <p className="mt-6 text-lg md:text-xl text-muted-foreground max-w-2xl leading-relaxed">
-              Cada proyecto empezó verificando la demanda. Estos son negocios reales vendiendo mejor.
+            <p className="mt-4 text-base md:text-xl text-[#505763] max-w-2xl leading-relaxed">
+              Cinco proyectos para empresas que necesitan gestionar su operación, presentar sus
+              servicios o recibir pedidos.
             </p>
           </Reveal>
         </section>
 
-        {/* Grid Section */}
-        <section className="mx-auto max-w-7xl px-6 md:px-10">
-          <div className="grid md:grid-cols-2 gap-8">
-            {items.map((p, i) => (
-              <Reveal key={p.id} delay={i * 0.1}>
-                <div className="group rounded-3xl bg-card border border-border/40 p-5 shadow-xl hover:shadow-2xl transition-all duration-300 flex flex-col md:flex-row gap-6 h-full">
-                  <div className="aspect-[4/3] md:w-2/5 overflow-hidden rounded-2xl bg-muted relative shrink-0">
-                    <img
-                      src={p.img}
-                      alt={`${p.name} — ${p.cat}`}
-                      loading="lazy"
-                      width={600}
-                      height={450}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="flex-1 flex flex-col justify-between py-2">
-                    <div>
-                      <div className="text-[10px] eyebrow text-muted-foreground mb-2">{p.cat}</div>
-                      <h3 className="font-display font-semibold text-2xl text-foreground mb-3 tracking-tight">
-                        {p.name}
-                      </h3>
-                      <p className="text-sm text-muted-foreground/80 leading-relaxed mb-6">
-                        {p.desc}
-                      </p>
-                    </div>
-                    <div>
-                      <Link
-                        to={`/proyectos/${p.id}`}
-                        className="btn-outline w-full text-center py-2.5 text-xs rounded-xl font-medium block"
+        <section aria-labelledby="projects-heading" className="mx-auto max-w-7xl px-6 md:px-10">
+          <h2 id="projects-heading" className="sr-only">
+            Proyectos seleccionados
+          </h2>
+          <div className="grid md:grid-cols-2 gap-x-9 gap-y-8 md:gap-y-12">
+            {projectIds.map((id, i) => {
+              const item = projects[id];
+              return (
+                <Link
+                  key={id}
+                  to="/proyectos/$id"
+                  params={{ id }}
+                  className={
+                    "group min-w-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 " +
+                    (i === projectIds.length - 1
+                      ? "md:col-span-2 md:grid md:grid-cols-2 gap-9 items-center"
+                      : "")
+                  }
+                >
+                  <ProjectArt id={id} directory priority={i === 0} />
+                  <div className="mt-4">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[#80500b]">
+                      0{i + 1} &nbsp; / &nbsp; {item.headline}
+                    </p>
+                    <h3 className="my-2 font-display text-2xl lg:text-3xl tracking-tight">
+                      {item.name}
+                    </h3>
+                    <p className="max-w-lg text-ink/80 leading-relaxed">{item.summary}</p>
+                    <span className="mt-1 min-h-11 inline-flex gap-2 items-center font-medium underline underline-offset-4">
+                      Ver proyecto{" "}
+                      <span
+                        aria-hidden="true"
+                        className="text-[#80500b] transition-transform motion-safe:group-hover:translate-x-1"
                       >
-                        Ver caso
-                      </Link>
-                    </div>
+                        →
+                      </span>
+                    </span>
                   </div>
-                </div>
-              </Reveal>
-            ))}
+                </Link>
+              );
+            })}
           </div>
         </section>
-
         {/* Closing CTA */}
-        <section className="mx-auto max-w-5xl px-6 md:px-10 pt-28 text-center">
+        <section className="mx-auto max-w-5xl px-6 md:px-10 pt-14 text-center">
           <Reveal>
             <h2 className="text-3xl md:text-5xl font-display font-medium text-foreground tracking-tight mb-8">
               ¿Quieres tu negocio aquí?
@@ -197,7 +164,7 @@ function Nav() {
           {links.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              href={publicLink(l.href)}
               className="text-foreground/75 hover:text-foreground transition-colors duration-300 font-medium"
             >
               {l.label}
@@ -210,11 +177,7 @@ function Nav() {
         >
           Solicitar diagnóstico
         </Link>
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden p-2 -mr-2"
-          aria-label="Menú"
-        >
+        <button onClick={() => setOpen(!open)} className="md:hidden p-2 -mr-2" aria-label="Menú">
           <div className="w-6 h-px mb-1.5 bg-foreground" />
           <div className="w-6 h-px mb-1.5 bg-foreground" />
           <div className="w-6 h-px bg-foreground" />
@@ -225,7 +188,7 @@ function Nav() {
           {links.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              href={publicLink(l.href)}
               onClick={() => setOpen(false)}
               className="text-foreground/80 hover:text-foreground font-medium text-lg"
             >

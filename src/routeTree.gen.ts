@@ -9,71 +9,27 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as ProyectosRouteImport } from './routes/proyectos'
-import { Route as PortafolioRouteImport } from './routes/portafolio'
-import { Route as PoliticaDePrivacidadRouteImport } from './routes/politica-de-privacidad'
-import { Route as FundadorRouteImport } from './routes/fundador'
-import { Route as FloreriasRouteImport } from './routes/florerias'
-import { Route as DisenoWebAyacuchoRouteImport } from './routes/diseno-web-ayacucho'
-import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
-import { Route as ContactoRouteImport } from './routes/contacto'
-import { Route as BlogRouteImport } from './routes/blog'
-import { Route as BioRouteImport } from './routes/bio'
-import { Route as AyacuchoRouteImport } from './routes/ayacucho'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as ProyectosIndexRouteImport } from './routes/proyectos.index'
+import { Route as AyacuchoRouteImport } from './routes/ayacucho'
+import { Route as BioRouteImport } from './routes/bio'
+import { Route as BlogRouteImport } from './routes/blog'
+import { Route as CatalogoWhatsappRouteImport } from './routes/catalogo-whatsapp'
+import { Route as ContactoRouteImport } from './routes/contacto'
+import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
+import { Route as DisenoWebAyacuchoRouteImport } from './routes/diseno-web-ayacucho'
+import { Route as FloreriasRouteImport } from './routes/florerias'
+import { Route as FundadorRouteImport } from './routes/fundador'
+import { Route as PoliticaDePrivacidadRouteImport } from './routes/politica-de-privacidad'
+import { Route as PortafolioRouteImport } from './routes/portafolio'
+import { Route as ProyectosRouteImport } from './routes/proyectos'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
-import { Route as ProyectosIdRouteImport } from './routes/proyectos.$id'
 import { Route as BlogPorQueMiPaginaWebNoVendeRouteImport } from './routes/blog.por-que-mi-pagina-web-no-vende'
+import { Route as ProyectosIndexRouteImport } from './routes/proyectos.index'
+import { Route as ProyectosIdRouteImport } from './routes/proyectos.$id'
 
-const ProyectosRoute = ProyectosRouteImport.update({
-  id: '/proyectos',
-  path: '/proyectos',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PortafolioRoute = PortafolioRouteImport.update({
-  id: '/portafolio',
-  path: '/portafolio',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const PoliticaDePrivacidadRoute = PoliticaDePrivacidadRouteImport.update({
-  id: '/politica-de-privacidad',
-  path: '/politica-de-privacidad',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FundadorRoute = FundadorRouteImport.update({
-  id: '/fundador',
-  path: '/fundador',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FloreriasRoute = FloreriasRouteImport.update({
-  id: '/florerias',
-  path: '/florerias',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DisenoWebAyacuchoRoute = DisenoWebAyacuchoRouteImport.update({
-  id: '/diseno-web-ayacucho',
-  path: '/diseno-web-ayacucho',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const DiagnosticoRoute = DiagnosticoRouteImport.update({
-  id: '/diagnostico',
-  path: '/diagnostico',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const ContactoRoute = ContactoRouteImport.update({
-  id: '/contacto',
-  path: '/contacto',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BlogRoute = BlogRouteImport.update({
-  id: '/blog',
-  path: '/blog',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const BioRoute = BioRouteImport.update({
-  id: '/bio',
-  path: '/bio',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AyacuchoRoute = AyacuchoRouteImport.update({
@@ -81,25 +37,65 @@ const AyacuchoRoute = AyacuchoRouteImport.update({
   path: '/ayacucho',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const BioRoute = BioRouteImport.update({
+  id: '/bio',
+  path: '/bio',
   getParentRoute: () => rootRouteImport,
 } as any)
-const ProyectosIndexRoute = ProyectosIndexRouteImport.update({
-  id: '/',
-  path: '/',
-  getParentRoute: () => ProyectosRoute,
+const BlogRoute = BlogRouteImport.update({
+  id: '/blog',
+  path: '/blog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CatalogoWhatsappRoute = CatalogoWhatsappRouteImport.update({
+  id: '/catalogo-whatsapp',
+  path: '/catalogo-whatsapp',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactoRoute = ContactoRouteImport.update({
+  id: '/contacto',
+  path: '/contacto',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiagnosticoRoute = DiagnosticoRouteImport.update({
+  id: '/diagnostico',
+  path: '/diagnostico',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisenoWebAyacuchoRoute = DisenoWebAyacuchoRouteImport.update({
+  id: '/diseno-web-ayacucho',
+  path: '/diseno-web-ayacucho',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FloreriasRoute = FloreriasRouteImport.update({
+  id: '/florerias',
+  path: '/florerias',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FundadorRoute = FundadorRouteImport.update({
+  id: '/fundador',
+  path: '/fundador',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PoliticaDePrivacidadRoute = PoliticaDePrivacidadRouteImport.update({
+  id: '/politica-de-privacidad',
+  path: '/politica-de-privacidad',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortafolioRoute = PortafolioRouteImport.update({
+  id: '/portafolio',
+  path: '/portafolio',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProyectosRoute = ProyectosRouteImport.update({
+  id: '/proyectos',
+  path: '/proyectos',
+  getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => BlogRoute,
-} as any)
-const ProyectosIdRoute = ProyectosIdRouteImport.update({
-  id: '/$id',
-  path: '/$id',
-  getParentRoute: () => ProyectosRoute,
 } as any)
 const BlogPorQueMiPaginaWebNoVendeRoute =
   BlogPorQueMiPaginaWebNoVendeRouteImport.update({
@@ -107,12 +103,23 @@ const BlogPorQueMiPaginaWebNoVendeRoute =
     path: '/por-que-mi-pagina-web-no-vende',
     getParentRoute: () => BlogRoute,
   } as any)
+const ProyectosIndexRoute = ProyectosIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => ProyectosRoute,
+} as any)
+const ProyectosIdRoute = ProyectosIdRouteImport.update({
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => ProyectosRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/ayacucho': typeof AyacuchoRoute
   '/bio': typeof BioRoute
   '/blog': typeof BlogRouteWithChildren
+  '/catalogo-whatsapp': typeof CatalogoWhatsappRoute
   '/contacto': typeof ContactoRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/diseno-web-ayacucho': typeof DisenoWebAyacuchoRoute
@@ -130,6 +137,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/ayacucho': typeof AyacuchoRoute
   '/bio': typeof BioRoute
+  '/catalogo-whatsapp': typeof CatalogoWhatsappRoute
   '/contacto': typeof ContactoRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/diseno-web-ayacucho': typeof DisenoWebAyacuchoRoute
@@ -148,6 +156,7 @@ export interface FileRoutesById {
   '/ayacucho': typeof AyacuchoRoute
   '/bio': typeof BioRoute
   '/blog': typeof BlogRouteWithChildren
+  '/catalogo-whatsapp': typeof CatalogoWhatsappRoute
   '/contacto': typeof ContactoRoute
   '/diagnostico': typeof DiagnosticoRoute
   '/diseno-web-ayacucho': typeof DisenoWebAyacuchoRoute
@@ -168,6 +177,7 @@ export interface FileRouteTypes {
     | '/ayacucho'
     | '/bio'
     | '/blog'
+    | '/catalogo-whatsapp'
     | '/contacto'
     | '/diagnostico'
     | '/diseno-web-ayacucho'
@@ -185,6 +195,7 @@ export interface FileRouteTypes {
     | '/'
     | '/ayacucho'
     | '/bio'
+    | '/catalogo-whatsapp'
     | '/contacto'
     | '/diagnostico'
     | '/diseno-web-ayacucho'
@@ -202,6 +213,7 @@ export interface FileRouteTypes {
     | '/ayacucho'
     | '/bio'
     | '/blog'
+    | '/catalogo-whatsapp'
     | '/contacto'
     | '/diagnostico'
     | '/diseno-web-ayacucho'
@@ -221,6 +233,7 @@ export interface RootRouteChildren {
   AyacuchoRoute: typeof AyacuchoRoute
   BioRoute: typeof BioRoute
   BlogRoute: typeof BlogRouteWithChildren
+  CatalogoWhatsappRoute: typeof CatalogoWhatsappRoute
   ContactoRoute: typeof ContactoRoute
   DiagnosticoRoute: typeof DiagnosticoRoute
   DisenoWebAyacuchoRoute: typeof DisenoWebAyacuchoRoute
@@ -233,74 +246,11 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/proyectos': {
-      id: '/proyectos'
-      path: '/proyectos'
-      fullPath: '/proyectos'
-      preLoaderRoute: typeof ProyectosRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/portafolio': {
-      id: '/portafolio'
-      path: '/portafolio'
-      fullPath: '/portafolio'
-      preLoaderRoute: typeof PortafolioRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/politica-de-privacidad': {
-      id: '/politica-de-privacidad'
-      path: '/politica-de-privacidad'
-      fullPath: '/politica-de-privacidad'
-      preLoaderRoute: typeof PoliticaDePrivacidadRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/fundador': {
-      id: '/fundador'
-      path: '/fundador'
-      fullPath: '/fundador'
-      preLoaderRoute: typeof FundadorRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/florerias': {
-      id: '/florerias'
-      path: '/florerias'
-      fullPath: '/florerias'
-      preLoaderRoute: typeof FloreriasRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/diseno-web-ayacucho': {
-      id: '/diseno-web-ayacucho'
-      path: '/diseno-web-ayacucho'
-      fullPath: '/diseno-web-ayacucho'
-      preLoaderRoute: typeof DisenoWebAyacuchoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/diagnostico': {
-      id: '/diagnostico'
-      path: '/diagnostico'
-      fullPath: '/diagnostico'
-      preLoaderRoute: typeof DiagnosticoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/contacto': {
-      id: '/contacto'
-      path: '/contacto'
-      fullPath: '/contacto'
-      preLoaderRoute: typeof ContactoRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/blog': {
-      id: '/blog'
-      path: '/blog'
-      fullPath: '/blog'
-      preLoaderRoute: typeof BlogRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/bio': {
-      id: '/bio'
-      path: '/bio'
-      fullPath: '/bio'
-      preLoaderRoute: typeof BioRouteImport
+    '/': {
+      id: '/'
+      path: '/'
+      fullPath: '/'
+      preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/ayacucho': {
@@ -310,19 +260,82 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AyacuchoRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
+    '/bio': {
+      id: '/bio'
+      path: '/bio'
+      fullPath: '/bio'
+      preLoaderRoute: typeof BioRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/proyectos/': {
-      id: '/proyectos/'
-      path: '/'
-      fullPath: '/proyectos/'
-      preLoaderRoute: typeof ProyectosIndexRouteImport
-      parentRoute: typeof ProyectosRoute
+    '/blog': {
+      id: '/blog'
+      path: '/blog'
+      fullPath: '/blog'
+      preLoaderRoute: typeof BlogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/catalogo-whatsapp': {
+      id: '/catalogo-whatsapp'
+      path: '/catalogo-whatsapp'
+      fullPath: '/catalogo-whatsapp'
+      preLoaderRoute: typeof CatalogoWhatsappRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contacto': {
+      id: '/contacto'
+      path: '/contacto'
+      fullPath: '/contacto'
+      preLoaderRoute: typeof ContactoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diagnostico': {
+      id: '/diagnostico'
+      path: '/diagnostico'
+      fullPath: '/diagnostico'
+      preLoaderRoute: typeof DiagnosticoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/diseno-web-ayacucho': {
+      id: '/diseno-web-ayacucho'
+      path: '/diseno-web-ayacucho'
+      fullPath: '/diseno-web-ayacucho'
+      preLoaderRoute: typeof DisenoWebAyacuchoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/florerias': {
+      id: '/florerias'
+      path: '/florerias'
+      fullPath: '/florerias'
+      preLoaderRoute: typeof FloreriasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fundador': {
+      id: '/fundador'
+      path: '/fundador'
+      fullPath: '/fundador'
+      preLoaderRoute: typeof FundadorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/politica-de-privacidad': {
+      id: '/politica-de-privacidad'
+      path: '/politica-de-privacidad'
+      fullPath: '/politica-de-privacidad'
+      preLoaderRoute: typeof PoliticaDePrivacidadRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portafolio': {
+      id: '/portafolio'
+      path: '/portafolio'
+      fullPath: '/portafolio'
+      preLoaderRoute: typeof PortafolioRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/proyectos': {
+      id: '/proyectos'
+      path: '/proyectos'
+      fullPath: '/proyectos'
+      preLoaderRoute: typeof ProyectosRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/blog/': {
       id: '/blog/'
@@ -331,19 +344,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BlogIndexRouteImport
       parentRoute: typeof BlogRoute
     }
-    '/proyectos/$id': {
-      id: '/proyectos/$id'
-      path: '/$id'
-      fullPath: '/proyectos/$id'
-      preLoaderRoute: typeof ProyectosIdRouteImport
-      parentRoute: typeof ProyectosRoute
-    }
     '/blog/por-que-mi-pagina-web-no-vende': {
       id: '/blog/por-que-mi-pagina-web-no-vende'
       path: '/por-que-mi-pagina-web-no-vende'
       fullPath: '/blog/por-que-mi-pagina-web-no-vende'
       preLoaderRoute: typeof BlogPorQueMiPaginaWebNoVendeRouteImport
       parentRoute: typeof BlogRoute
+    }
+    '/proyectos/': {
+      id: '/proyectos/'
+      path: '/'
+      fullPath: '/proyectos/'
+      preLoaderRoute: typeof ProyectosIndexRouteImport
+      parentRoute: typeof ProyectosRoute
+    }
+    '/proyectos/$id': {
+      id: '/proyectos/$id'
+      path: '/$id'
+      fullPath: '/proyectos/$id'
+      preLoaderRoute: typeof ProyectosIdRouteImport
+      parentRoute: typeof ProyectosRoute
     }
   }
 }
@@ -379,6 +399,7 @@ const rootRouteChildren: RootRouteChildren = {
   AyacuchoRoute: AyacuchoRoute,
   BioRoute: BioRoute,
   BlogRoute: BlogRouteWithChildren,
+  CatalogoWhatsappRoute: CatalogoWhatsappRoute,
   ContactoRoute: ContactoRoute,
   DiagnosticoRoute: DiagnosticoRoute,
   DisenoWebAyacuchoRoute: DisenoWebAyacuchoRoute,

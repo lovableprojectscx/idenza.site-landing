@@ -4,6 +4,7 @@ export const Route = createFileRoute("/ayacucho")({
   beforeLoad: () => {
     throw redirect({
       to: "/diseno-web-ayacucho",
+      search: true,
     });
   },
 });

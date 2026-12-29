@@ -1,7 +1,9 @@
+import { publicLink } from "@/lib/publicLink";
 import { Link } from "@tanstack/react-router";
 import { Logo } from "./Logo";
 
-const WHATSAPP = "https://wa.me/51921585977?text=Hola,%20solicito%20diagnostico%20gratis%20para%20mi%20negocio";
+const WHATSAPP =
+  "https://wa.me/51921585977?text=Hola,%20solicito%20diagnostico%20gratis%20para%20mi%20negocio";
 
 export function Footer() {
   return (
@@ -16,19 +18,19 @@ export function Footer() {
         <div className="flex flex-col gap-3">
           <div className="eyebrow mb-1 text-[color:var(--bone)]/50">Contacto</div>
           <a
-            href={WHATSAPP}
+            href={publicLink(WHATSAPP)}
             className="text-[color:var(--bone)]/75 hover:text-white transition-colors"
           >
             WhatsApp · +51 921 585 977
           </a>
           <a
-            href="mailto:jack@idenza.site"
+            href={publicLink("mailto:jack@idenza.site")}
             className="text-[color:var(--bone)]/75 hover:text-white transition-colors"
           >
             jack@idenza.site
           </a>
           <a
-            href="https://www.facebook.com/idenza.site"
+            href={publicLink("https://www.facebook.com/idenza.site")}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[color:var(--bone)]/75 hover:text-white transition-colors"
@@ -36,7 +38,7 @@ export function Footer() {
             Facebook
           </a>
           <a
-            href="https://www.tiktok.com/@idenza.site"
+            href={publicLink("https://www.tiktok.com/@idenza.site")}
             target="_blank"
             rel="noopener noreferrer"
             className="text-[color:var(--bone)]/75 hover:text-white transition-colors"
@@ -62,8 +64,9 @@ export function Footer() {
             href="/#planes"
             className="text-[color:var(--bone)]/75 hover:text-white transition-colors"
           >
-            Planes
+            Planes anuales
           </a>
+          <Link to="/catalogo-whatsapp">Catálogo a medida</Link>
           <Link
             to="/fundador"
             className="text-[color:var(--bone)]/75 hover:text-white transition-colors"

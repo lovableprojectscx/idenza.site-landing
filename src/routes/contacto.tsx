@@ -1,38 +1,55 @@
+import { publicLink } from "@/lib/publicLink";
+import { pageHead, origin } from "@/lib/seo";
+import { MobileMenu } from "@/components/MobileMenu";
+import { useLeadSubmit } from "@/hooks/useLeadSubmit";
+import { LeadSubmit } from "@/components/LeadSubmit";
+import { contact, phone } from "@/lib/lead";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState, useEffect } from "react";
 import { Logo } from "@/components/Logo";
 import { Footer } from "@/components/Footer";
-import { Reveal } from "./index"; // reuse Reveal animation wrapper
+import { Reveal } from "@/components/Reveal";
 
 import { sendContactEmail } from "@/lib/mail";
 
 export const Route = createFileRoute("/contacto")({
-  head: () => ({
-    links: [
-      { rel: "canonical", href: "https://idenza.site/contacto" }
-    ],
+  head: pageHead({
+    links: [{ rel: "canonical", href: `${origin}/contacto` }],
     meta: [
       { title: "Contacto · Diseño Web en Perú | IDENZA" },
-      { name: "description", content: "Hablemos por WhatsApp o correo. Diseño web, catálogos y sistemas de pedidos para negocios en Perú. Te respondemos directo, sin bots." },
+      {
+        name: "description",
+        content:
+          "Hablemos por WhatsApp o correo. Diseño web, catálogos y sistemas de pedidos para negocios en Perú. Te respondemos directo, sin bots.",
+      },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "IDENZA" },
       { property: "og:locale", content: "es_PE" },
-      { property: "og:url", content: "https://idenza.site/contacto" },
+      { property: "og:url", content: `${origin}/contacto` },
       { property: "og:title", content: "Contacto · Diseño Web en Perú | IDENZA" },
-      { property: "og:description", content: "Hablemos por WhatsApp o correo. Diseño web, catálogos y sistemas de pedidos para negocios en Perú. Te respondemos directo, sin bots." },
-      { property: "og:image", content: "https://idenza.site/og-home.jpg" },
+      {
+        property: "og:description",
+        content:
+          "Hablemos por WhatsApp o correo. Diseño web, catálogos y sistemas de pedidos para negocios en Perú. Te respondemos directo, sin bots.",
+      },
+      { property: "og:image", content: `${origin}/og-home.jpg` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Contacto · Diseño Web en Perú | IDENZA" },
-      { name: "twitter:description", content: "Hablemos por WhatsApp o correo. Diseño web, catálogos y sistemas de pedidos para negocios en Perú. Te respondemos directo, sin bots." },
-      { name: "twitter:image", content: "https://idenza.site/og-home.jpg" },
+      {
+        name: "twitter:description",
+        content:
+          "Hablemos por WhatsApp o correo. Diseño web, catálogos y sistemas de pedidos para negocios en Perú. Te respondemos directo, sin bots.",
+      },
+      { name: "twitter:image", content: `${origin}/og-home.jpg` },
     ],
   }),
   component: ContactPage,
 });
 
-const WHATSAPP = "https://wa.me/51921585977?text=Hola,%20tengo%20una%20consulta%20para%20mi%20negocio";
+const WHATSAPP =
+  "https://wa.me/51921585977?text=Hola,%20tengo%20una%20consulta%20para%20mi%20negocio";
 
 function ContactPage() {
   const [formData, setFormData] = useState({
@@ -41,50 +58,27 @@ function ContactPage() {
     mensaje: "",
   });
 
-  const [submitted, setSubmitted] = useState(false);
-
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formData.nombre || !formData.whatsapp) return;
-
-    setSubmitted(true);
-
-    // Call server function to send Zoho Mail notification
-    try {
-      await sendContactEmail({ data: formData });
-    } catch (error) {
-      console.error("Failed to send contact email:", error);
-    }
-
-    // Build prefilled WhatsApp message
-    const message = `Hola IDENZA, te contacto desde la web de IDENZA. Mis datos son:
-- Nombre: ${formData.nombre}
-- WhatsApp: ${formData.whatsapp}
-- Mensaje: ${formData.mensaje || "Sin mensaje adicional"}`;
-
-    const encodedText = encodeURIComponent(message);
-    const waUrl = `https://wa.me/51921585977?text=${encodedText}`;
-
-    // Redirect to WhatsApp
-    window.location.href = waUrl;
-  };
+  const { status, handleSubmit, disabled, reset } = useLeadSubmit(
+    contact.safeParse(formData).success,
+    () => sendContactEmail({ data: formData }),
+  );
 
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">
       <Nav />
 
-      <main className="pt-32 pb-24">
+      <main id="contenido" tabIndex={-1} className="pt-32 pb-24">
         <section className="mx-auto max-w-5xl px-6 md:px-10">
-          <div className="grid md:grid-cols-12 gap-12 md:gap-16 items-start">
+          <div className="grid lg:grid-cols-12 gap-12 md:gap-16 items-start">
             {/* Column 1: Info */}
-            <div className="md:col-span-6 space-y-10">
+            <div className="lg:col-span-6 space-y-10">
               <Reveal>
                 <p className="eyebrow mb-4">Contacto</p>
                 <h1 className="text-4xl md:text-5xl font-display font-medium text-foreground tracking-tight mb-6">
                   Hablemos.
                 </h1>
                 <p className="text-muted-foreground leading-relaxed">
-                  Escríbeme directo. Respondemos en menos de 24 horas.
+                  Escríbeme directo. Revisaremos tu consulta para responderte.
                 </p>
               </Reveal>
 
@@ -93,18 +87,20 @@ function ContactPage() {
                   <div className="text-[10px] eyebrow text-muted-foreground/60">WhatsApp</div>
                   <div>
                     <a
-                      href={WHATSAPP}
+                      href={publicLink(WHATSAPP)}
                       className="btn-amber inline-flex items-center gap-2"
                     >
-                      Escribir al +51 921 585 977
+                      WhatsApp · +51 921 585 977
                     </a>
                   </div>
                 </div>
 
                 <div className="space-y-1">
-                  <div className="text-[10px] eyebrow text-muted-foreground/60">Correo electrónico</div>
+                  <div className="text-[10px] eyebrow text-muted-foreground/60">
+                    Correo electrónico
+                  </div>
                   <a
-                    href="mailto:jack@idenza.site"
+                    href={publicLink("mailto:jack@idenza.site")}
                     className="text-lg font-medium text-foreground hover:text-amber transition-colors duration-300"
                   >
                     jack@idenza.site
@@ -113,9 +109,7 @@ function ContactPage() {
 
                 <div className="space-y-1">
                   <div className="text-[10px] eyebrow text-muted-foreground/60">Ubicación</div>
-                  <p className="text-lg text-foreground">
-                    Ayacucho, Perú.
-                  </p>
+                  <p className="text-lg text-foreground">Ayacucho, Perú.</p>
                   <p className="text-sm text-muted-foreground">
                     Atención a todo el país, 100% online.
                   </p>
@@ -125,7 +119,7 @@ function ContactPage() {
                   <div className="text-[10px] eyebrow text-muted-foreground/60">Redes sociales</div>
                   <div className="flex gap-4">
                     <a
-                      href="https://www.facebook.com/idenza.site"
+                      href={publicLink("https://www.facebook.com/idenza.site")}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-base font-medium text-foreground hover:text-amber transition-colors duration-300"
@@ -133,7 +127,7 @@ function ContactPage() {
                       Facebook
                     </a>
                     <a
-                      href="https://www.tiktok.com/@idenza.site"
+                      href={publicLink("https://www.tiktok.com/@idenza.site")}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-base font-medium text-foreground hover:text-amber transition-colors duration-300"
@@ -146,65 +140,88 @@ function ContactPage() {
             </div>
 
             {/* Column 2: Form */}
-            <div className="md:col-span-6">
+            <div className="lg:col-span-6">
               <Reveal delay={0.1}>
-                <div className="bg-card border border-border/40 p-8 rounded-3xl shadow-xl">
-                  <h2 className="font-display font-bold text-xl text-foreground mb-6">Envíame un mensaje</h2>
-                  
-                  <form onSubmit={handleSubmit} className="space-y-6">
+                <div className="bg-card border border-border/40 p-5 sm:p-8 rounded-3xl shadow-xl">
+                  <h2 className="font-display font-bold text-xl text-foreground mb-6">
+                    Envíame un mensaje
+                  </h2>
+
+                  <form
+                    method={__RELEASE_BUILD__ ? "post" : "dialog"}
+                    onChange={reset}
+                    onSubmit={handleSubmit}
+                    className="space-y-6"
+                  >
                     <div>
-                      <label htmlFor="nombre" className="block text-[10px] eyebrow text-muted-foreground/80 mb-2">
-                        Tu nombre
+                      <label
+                        htmlFor="nombre"
+                        className="block text-sm font-semibold text-foreground mb-2"
+                      >
+                        Tu nombre (obligatorio)
                       </label>
                       <input
                         type="text"
                         id="nombre"
+                        autoComplete="name"
                         required
+                        disabled={disabled}
+                        maxLength={100}
                         value={formData.nombre}
                         onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
-                        className="w-full bg-background border border-border/60 focus:border-amber/50 rounded-xl px-4 py-3 text-sm focus:outline-none transition-colors duration-300"
+                        className="w-full bg-background border border-border/60 focus:border-amber/50 rounded-xl px-4 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber transition-colors duration-300"
                         placeholder="Ej. Carlos Mendoza"
                       />
                     </div>
 
                     <div>
-                      <label htmlFor="whatsapp" className="block text-[10px] eyebrow text-muted-foreground/80 mb-2">
-                        WhatsApp
+                      <label
+                        htmlFor="whatsapp"
+                        className="block text-sm font-semibold text-foreground mb-2"
+                      >
+                        WhatsApp (obligatorio)
                       </label>
                       <input
                         type="tel"
                         id="whatsapp"
+                        autoComplete="tel"
+                        aria-describedby="ayuda-telefono"
+                        aria-invalid={
+                          status === "invalid" && !phone.safeParse(formData.whatsapp).success
+                        }
                         required
+                        disabled={disabled}
+                        maxLength={24}
                         value={formData.whatsapp}
                         onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
-                        className="w-full bg-background border border-border/60 focus:border-amber/50 rounded-xl px-4 py-3 text-sm focus:outline-none transition-colors duration-300"
+                        className="w-full bg-background border border-border/60 focus:border-amber/50 rounded-xl px-4 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber transition-colors duration-300"
                         placeholder="Ej. +51 912 345 678"
                       />
+                      <p id="ayuda-telefono" className="mt-2 text-xs text-muted-foreground">
+                        Celular peruano de 9 dígitos. El prefijo +51 es opcional.
+                      </p>
                     </div>
 
                     <div>
-                      <label htmlFor="mensaje" className="block text-[10px] eyebrow text-muted-foreground/80 mb-2">
-                        Mensaje
+                      <label
+                        htmlFor="mensaje"
+                        className="block text-sm font-semibold text-foreground mb-2"
+                      >
+                        Mensaje (opcional)
                       </label>
                       <textarea
                         id="mensaje"
                         rows={4}
+                        disabled={disabled}
+                        maxLength={1500}
                         value={formData.mensaje}
                         onChange={(e) => setFormData({ ...formData, mensaje: e.target.value })}
-                        className="w-full bg-background border border-border/60 focus:border-amber/50 rounded-xl px-4 py-3 text-sm focus:outline-none transition-colors duration-300 resize-none"
+                        className="w-full bg-background border border-border/60 focus:border-amber/50 rounded-xl px-4 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber transition-colors duration-300 resize-none"
                         placeholder="Cuéntame sobre tu negocio o consulta..."
                       />
                     </div>
 
-                    <div className="pt-2">
-                      <button
-                        type="submit"
-                        disabled={submitted}
-                        className="btn-amber w-full py-3.5 text-center text-sm font-semibold rounded-xl flex items-center justify-center gap-2"
-                      >
-                        {submitted ? "Redireccionando..." : "Enviar a WhatsApp"}
-                      </button>
-                    </div>
+                    <LeadSubmit status={status} disabled={disabled} topic="contacto" />
                   </form>
                 </div>
               </Reveal>
@@ -232,7 +249,7 @@ function Nav() {
 
   const links = [
     { href: "/#metodo", label: "Método" },
-    { href: "/#proyectos", label: "Proyectos" },
+    { href: "/proyectos", label: "Proyectos" },
     { href: "/#planes", label: "Planes" },
     { href: "/fundador", label: "El fundador" },
     { href: "/blog", label: "Blog" },
@@ -249,11 +266,11 @@ function Nav() {
         <Link to="/" aria-label="IDENZA — Inicio">
           <Logo light={false} />
         </Link>
-        <nav className="hidden md:flex items-center gap-9 text-sm">
+        <nav aria-label="Principal" className="hidden lg:flex items-center gap-9 text-sm">
           {links.map((l) => (
             <a
               key={l.href}
-              href={l.href}
+              href={publicLink(l.href)}
               className="text-foreground/75 hover:text-foreground transition-colors duration-300 font-medium"
             >
               {l.label}
@@ -262,39 +279,12 @@ function Nav() {
         </nav>
         <Link
           to="/diagnostico"
-          className="hidden md:inline-flex text-sm border-b pb-0.5 text-foreground/80 hover:text-foreground border-foreground/30 hover:border-foreground transition-colors duration-300 font-medium"
+          className="hidden lg:inline-flex text-sm border-b pb-0.5 text-foreground/80 hover:text-foreground border-foreground/30 hover:border-foreground transition-colors duration-300 font-medium"
         >
-          Solicitar diagnóstico
+          Formulario de diagnóstico
         </Link>
-        <button
-          onClick={() => setOpen(!open)}
-          className="md:hidden p-2 -mr-2"
-          aria-label="Menú"
-        >
-          <div className="w-6 h-px mb-1.5 bg-foreground" />
-          <div className="w-6 h-px mb-1.5 bg-foreground" />
-          <div className="w-6 h-px bg-foreground" />
-        </button>
+        <MobileMenu open={open} setOpen={setOpen} links={links} light={false} />
       </div>
-      {open && (
-        <div className="md:hidden px-6 py-6 flex flex-col gap-5 bg-background border-t border-border/40 shadow-xl">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="text-foreground/80 hover:text-foreground font-medium text-lg"
-            >
-              {l.label}
-            </a>
-          ))}
-          <Link to="/diagnostico" className="btn-amber mt-2 w-full text-center">
-            Solicitar diagnóstico
-          </Link>
-        </div>
-      )}
     </header>
   );
 }
-
-

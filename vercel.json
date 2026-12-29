@@ -30,21 +30,6 @@
   ],
   "redirects": [
     {
-      "source": "/r/grupogerenci-t742",
-      "destination": "https://grupogerencia-cert.lovable.app/",
-      "permanent": false
-    },
-    {
-      "source": "/r/:slug*",
-      "destination": "https://grupogerencia-cert.lovable.app/",
-      "permanent": false
-    },
-    {
-      "source": "/tracker.js",
-      "destination": "https://hub.idenza.site/tracker.js",
-      "permanent": true
-    },
-    {
       "source": "/portafolio",
       "destination": "/proyectos",
       "permanent": false
