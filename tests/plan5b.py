@@ -42,7 +42,7 @@ with sync_playwright() as pw:
                 plans = p.locator('#planes')
                 expect(plans.locator('a[href="/diagnostico"]')).to_be_visible()
                 if path=='/':
-                    p.locator('a[href="#planes"]').click()
+                    p.locator('footer a[href="/#planes"]').click()
                     p.wait_for_url(base+'/#planes')
                 if width==1280 or (width==390 and path=='/'):
                     p.evaluate("document.querySelector('#planes').scrollIntoView({behavior:'instant'})")

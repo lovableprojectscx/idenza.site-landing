@@ -48,29 +48,42 @@ const examples = {
   }
 >;
 const headings = {
-  home: "¿Qué necesita tu negocio?",
+  home: "¿Qué tipo de web necesitas?",
   flowers: "¿Cómo atiendes los encargos de tu florería?",
   local: "Diseño web para negocios de Ayacucho",
 };
 export function AnnualPlans({ context }: { context: keyof typeof headings }) {
+  const home = context === "home";
   const local = context === "local";
   return (
     <section
       id="planes"
       className={
         "scroll-mt-16 border-y border-border/50 " +
-        (local ? "bg-ink text-bone" : "bg-background text-foreground")
+        (local || home ? "bg-ink text-bone" : "bg-background text-foreground")
       }
     >
       <div className="mx-auto max-w-7xl px-5 md:px-10 py-10 max-sm:py-6 md:py-14">
-        <p className={`eyebrow mb-4 max-sm:mb-2 ${local ? "text-amber!" : "text-[#505763]!"}`}>
+        <p
+          className={`eyebrow mb-4 max-sm:mb-2 ${local || home ? "text-amber!" : "text-[#505763]!"}`}
+        >
           {annual.title}
         </p>
-        <h2 className="max-w-4xl text-3xl md:text-5xl">{headings[context]}</h2>
-        <p className="my-4 max-sm:my-3 max-w-3xl leading-relaxed">{annual.detail}</p>
-        <Link className="btn-amber min-h-11" to={annual.form}>
-          {annual.diagnosis}
-        </Link>
+        <div className={home ? "grid gap-2 lg:grid-cols-2 lg:items-center lg:gap-10" : ""}>
+          <h2 className="max-w-4xl text-3xl md:text-5xl">{headings[context]}</h2>
+          <p
+            className={
+              home ? "leading-relaxed text-bone/85" : "my-4 max-sm:my-3 max-w-3xl leading-relaxed"
+            }
+          >
+            {annual.detail}
+          </p>
+        </div>
+        {!home && (
+          <Link className="btn-amber min-h-11" to={annual.form}>
+            {annual.diagnosis}
+          </Link>
+        )}
         <div className="mt-7 max-sm:mt-4 grid gap-4 max-sm:gap-3 lg:grid-cols-3">
           {(Object.keys(solutions) as (keyof typeof solutions)[]).map((key, i) => {
             const s = solutions[key];
@@ -81,7 +94,11 @@ export function AnnualPlans({ context }: { context: keyof typeof headings }) {
                 key={s.name}
                 className={
                   "flex flex-col rounded-2xl border p-4 max-sm:py-3.5 sm:p-5 sm:max-lg:grid sm:max-lg:grid-cols-2 sm:max-lg:gap-x-5 sm:max-lg:items-center " +
-                  (s === solutions.catalog ? "border-amber bg-ink text-bone" : "border-current/25")
+                  (s === solutions.catalog
+                    ? "border-amber bg-ink text-bone"
+                    : home
+                      ? "bg-bone text-ink border-transparent"
+                      : "border-current/25")
                 }
               >
                 <p
@@ -122,7 +139,11 @@ export function AnnualPlans({ context }: { context: keyof typeof headings }) {
                     />
                   </picture>
                 </figure>
-                <p className="mb-2 leading-snug opacity-90">{s.description}</p>
+                <p className="mb-2 leading-snug opacity-90">
+                  {home && key === "catalog"
+                    ? "Tu cliente elige productos y decide si envía el resumen por WhatsApp."
+                    : s.description}
+                </p>
                 {s === solutions.catalog && (
                   <Link
                     className="underline underline-offset-4 min-h-11 inline-flex items-center text-amber"
@@ -144,10 +165,17 @@ export function AnnualPlans({ context }: { context: keyof typeof headings }) {
           })}
         </div>
         {context === "home" && (
-          <details className="mt-5 max-sm:mt-3 max-w-2xl">
-            <summary className="cursor-pointer font-medium max-sm:min-h-11">{annual.faq.q}</summary>
-            <p className="mt-3">{annual.faq.a}</p>
-          </details>
+          <div className="mt-4 flex flex-wrap items-center gap-x-6">
+            <Link to={annual.form} className="btn-amber min-h-11 rounded-lg">
+              Ayúdame a elegir mi web
+            </Link>
+            <details className="mt-5 max-sm:mt-3 max-w-2xl">
+              <summary className="cursor-pointer font-medium max-sm:min-h-11">
+                {annual.faq.q}
+              </summary>
+              <p className="mt-3">{annual.faq.a}</p>
+            </details>
+          </div>
         )}
       </div>
     </section>

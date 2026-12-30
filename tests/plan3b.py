@@ -128,7 +128,7 @@ with sync_playwright() as pw:
     inspect(page, invalid[2])
     assert page.evaluate("window.spaMarker")
     page.get_by_text("Volver al inicio").click()
-    expect(page.locator("h1")).to_contain_text("Demanda real")
+    expect(page.locator("h1")).to_contain_text("Diseñamos webs para tu negocio")
     inspect(page, "/")
     print("Internal navigation OK")
     browser.close()

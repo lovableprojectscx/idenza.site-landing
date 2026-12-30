@@ -106,8 +106,8 @@ export function LeadCapturePopup() {
             <Dialog.Trigger className="flex items-center gap-3 min-h-11 text-left text-sm font-semibold">
               <TrendingUp className="size-5 shrink-0 text-amber-deep" aria-hidden="true" />
               {sent
-                ? "Ver confirmación del reporte"
-                : "Solicitar reporte gratis · Abrir formulario"}
+                ? "Ver confirmación de la solicitud"
+                : "Pedir orientación gratis · Abrir formulario"}
             </Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Overlay className="fixed inset-0 z-[998] bg-black/70" />
@@ -127,7 +127,7 @@ export function LeadCapturePopup() {
                 <div className="relative bg-[#0E1420] text-white px-5 py-6 pr-14">
                   <p className="eyebrow mb-2 text-amber">Diagnóstico gratuito</p>
                   <Dialog.Title className="font-display text-xl font-semibold">
-                    {sent ? "Solicitud enviada" : "¿Cuántos buscan tu servicio este mes?"}
+                    {sent ? "Solicitud enviada" : "¿Qué web necesita tu negocio?"}
                   </Dialog.Title>
                   <Dialog.Close
                     ref={dismissRef}
@@ -141,7 +141,7 @@ export function LeadCapturePopup() {
                   <Dialog.Description className="text-sm leading-relaxed">
                     {sent
                       ? "El proveedor aceptó tu solicitud. Te contactaremos por WhatsApp."
-                      : "Consulta la demanda de tu servicio en tu ciudad. Te enviamos el reporte a tu WhatsApp, gratis y sin compromiso."}
+                      : "Déjanos tu número para conversar por WhatsApp sobre tu negocio y orientarte sobre el tipo de web que necesitas."}
                   </Dialog.Description>
                   {sent ? (
                     <Dialog.Close ref={closeRef} className="btn-amber w-full">
@@ -267,7 +267,7 @@ export function LeadCapturePopup() {
                         )}
                       </button>
 
-                      <LeadNotice status={status} topic="reporte de demanda" />
+                      <LeadNotice status={status} topic="diagnóstico gratuito" />
 
                       {/* Microcopy */}
                       <p className="text-xs text-[#0E1420]/60 text-center pt-0.5 font-sans font-medium">

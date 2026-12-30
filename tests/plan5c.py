@@ -58,10 +58,10 @@ with sync_playwright() as pw:
             if not path:
                 p.screenshot(path=out/f'hero-{width}.png')
                 if not baseline:
-                    switch=p.locator('.example-board button').last
-                    switch.press('Enter')
-                    expect(switch).to_have_attribute('aria-pressed','true')
-                    expect(p.locator('.example-board')).to_contain_text('Consulta de producto')
+                    project=p.locator('#top a[href="/proyectos/miraflores"]')
+                    project.focus()
+                    expect(project).to_be_focused()
+                    expect(project).to_contain_text("Tienda online")
             if catalog:
                 p.screenshot(path=out/f'catalogo-{width}.png',full_page=True)
                 demo=p.locator('main aside')

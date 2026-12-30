@@ -67,7 +67,7 @@ def menu():
 
 def popup():
     dialog = page.get_by_role("dialog")
-    trigger = page.get_by_role("button", name="Solicitar reporte gratis")
+    trigger = page.get_by_role("button", name="Pedir orientación gratis")
     page.mouse.move(100, 1)
     page.evaluate("window.scrollTo({top:document.body.scrollHeight/2,behavior:'instant'})")
     page.wait_for_timeout(4200)
@@ -128,16 +128,18 @@ with sync_playwright() as pw:
             expect(page.locator("main#contenido")).to_have_count(1)
             expect(page.locator("a[href='#contenido']")).to_have_count(1)
             if not path:
-                expect(page.locator("h1")).to_contain_text("Demanda real")
-                desc = page.get_by_text("Diseñamos webs y sistemas a medida", exact=False)
+                expect(page.locator("h1")).to_contain_text("Diseñamos webs para tu negocio")
+                desc = page.get_by_text("Muestra tus servicios", exact=False)
                 assert desc.bounding_box()["y"]+desc.bounding_box()["height"]<=844
                 if width in [390,1280]:
                     shot("01-inicio-movil" if width==390 else "02-inicio-escritorio")
                 page.locator("a[href='#contenido']").press("Enter")
                 expect(page.locator("main")).to_be_focused()
             menu()
-            if path in ("","florerias"):
+            if path == "florerias":
                 video_controls()
+            elif not path:
+                expect(page.locator("#top video")).to_have_count(0)
             if not path:
                 popup()
                 for link in page.locator("#planes a[data-solution]").all():
@@ -167,7 +169,7 @@ with sync_playwright() as pw:
             page.locator("header a[href='/']").first.click()
             page.wait_for_url(origin)
             defer = True
-            page.get_by_role("button", name="Solicitar reporte gratis").click()
+            page.get_by_role("button", name="Pedir orientación gratis").click()
             page.locator("#popup-whatsapp").fill("9"*9)
             page.get_by_role("checkbox").check()
             with page.expect_request(lambda r: r.method=="POST"):
@@ -188,12 +190,15 @@ with sync_playwright() as pw:
         for path in ("", "florerias"):
             page.emulate_media(reduced_motion="no-preference")
             page.goto(origin+path,wait_until="networkidle",timeout=60000)
-            video = page.locator("#top video")
-            assert video.evaluate("v=>v.paused && !v.currentSrc && !!v.poster")
-            page.get_by_role("button",name="Reproducir video").click()
-            page.wait_for_function("document.querySelector('#top video').currentTime>0")
-            page.emulate_media(reduced_motion="reduce")
-            page.wait_for_function("document.querySelector('#top video').paused")
+            if path:
+                video = page.locator("#top video")
+                assert video.evaluate("v=>v.paused && !v.currentSrc && !!v.poster")
+                page.get_by_role("button",name="Reproducir video").click()
+                page.wait_for_function("document.querySelector('#top video').currentTime>0")
+                page.emulate_media(reduced_motion="reduce")
+                page.wait_for_function("document.querySelector('#top video').paused")
+            else:
+                expect(page.locator("#top figure img")).to_have_count(2)
             page.locator("[aria-controls=menu-movil]").click()
             page.locator("#menu-movil a[href='/diagnostico']").click()
             page.wait_for_url(origin+"diagnostico")

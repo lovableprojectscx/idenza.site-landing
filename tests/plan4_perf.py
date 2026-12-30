@@ -65,7 +65,9 @@ with sync_playwright() as pw:
             snapshot(stage)
             if stage == 'cold':
                 page.goto('about:blank')
-        if path in paths[:2]:
+        if path == "/":
+            assert page.locator("#top video").count() == 0
+        elif path in paths[:2]:
             v = page.locator('#top video')
             if v.evaluate('v=>v.paused'):
                 page.get_by_role('button',name='Reproducir video').click()
@@ -73,10 +75,9 @@ with sync_playwright() as pw:
             page.get_by_role('button',name='Pausar video').click()
             assert v.evaluate('v=>v.paused')
             snapshot('play-pause')
-            if path=='/':
-                page.screenshot(path=out/'video.png')
+            page.screenshot(path=out/'video.png')
         if path in paths[:3]:
-            page.get_by_role('button',name='Solicitar reporte gratis').click()
+            page.get_by_role('button',name='Pedir orientación gratis').click()
             expect(page.get_by_role('dialog')).to_be_visible()
             page.keyboard.press('Escape')
             snapshot('dialog')

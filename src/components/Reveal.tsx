@@ -20,18 +20,12 @@ export function Reveal({
       if (!entry.isIntersecting) return;
       observer.disconnect();
       if (motion.matches || el.contains(document.activeElement)) return;
-      animation = el.animate(
-        [
-          { opacity: 0, transform: "translateY(20px)" },
-          { opacity: 1, transform: "translateY(0)" },
-        ],
-        {
-          duration: 700,
-          delay: delay * 1000,
-          easing: "cubic-bezier(.22,1,.36,1)",
-          fill: "backwards",
-        },
-      );
+      animation = el.animate([{ transform: "translateY(5px)" }, { transform: "translateY(0)" }], {
+        duration: 180,
+        delay: Math.min(delay * 1000, 60),
+        easing: "cubic-bezier(.22,1,.36,1)",
+        fill: "backwards",
+      });
     });
     if (el.getBoundingClientRect().top < window.innerHeight) return;
     observer.observe(el);

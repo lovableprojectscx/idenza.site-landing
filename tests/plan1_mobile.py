@@ -11,7 +11,7 @@ from pathlib import Path
 import os
 
 shots = os.getenv("IDENZA_SHOTS")
-topics = {"": "reporte de demanda", "contacto": "contacto", "diagnostico": "diagnóstico gratuito"}
+topics = {"": "diagnóstico gratuito", "contacto": "contacto", "diagnostico": "diagnóstico gratuito"}
 
 
 def intercept(route):
@@ -44,7 +44,7 @@ def check_form():
     global outcome
     if not path:
         page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
-        page.get_by_role("button", name="Solicitar reporte gratis", exact=False).click()
+        page.get_by_role("button", name="Pedir orientación gratis", exact=False).click()
         form = page.locator("form:has(#popup-whatsapp)")
         form.locator("input[type=checkbox]").check()
     else:
@@ -116,13 +116,13 @@ with sync_playwright() as pw:
                     assert url.netloc == "wa.me" and url.path == "/51921585977"
                     assert label in parse_qs(url.query)["text"][0]
                 if not local:
-                    demo = page.get_by_text("Vista de ejemplo · datos ilustrativos")
+                    demo = page.get_by_text("Vista de ejemplo · datos ilustrativos") if path else page.locator("#top figcaption")
                     expect(demo).to_be_visible()
                     page.wait_for_function("el => el.checkVisibility({opacityProperty:true})", arg=demo.element_handle())
                 if shots and not path and width == 1280:
                     capture("01-planes",page.locator("#planes"))
                 if shots and not path and width == 390:
-                    capture("02-tracker",demo.locator("xpath=ancestor::section"))
+                    capture("02-ejemplo",demo.locator("xpath=ancestor::section"))
             if path in topics:
                 for final in ["accepted","offline" if width == 320 else "unknown"]:
                     if final != "accepted":

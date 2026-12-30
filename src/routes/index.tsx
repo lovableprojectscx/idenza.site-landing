@@ -1,9 +1,10 @@
 import { Portfolio } from "@/components/Portfolio";
-import { useState } from "react";
+import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { AnnualPlans } from "@/components/AnnualPlans";
 import { pageHead, origin, jsonLd } from "@/lib/seo";
-import { HeroVideo } from "@/components/HeroVideo";
-import heroPoster from "@/assets/consultas.svg";
+import collection from "@/assets/portfolio/vitrina-1200.webp";
+import smallCollection from "@/assets/portfolio/vitrina-640.webp";
+import phone from "@/assets/portfolio/miraflores.webp";
 import { LeadCapturePopup } from "@/components/LeadCapturePopup";
 import { Nav } from "@/components/Nav";
 import { createFileRoute, Link } from "@tanstack/react-router";
@@ -11,7 +12,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Reveal } from "@/components/Reveal";
 
 import { Footer } from "@/components/Footer";
-import { Ban, TrendingDown, Search } from "lucide-react";
+
 import jackPhoto from "@/assets/jack.webp";
 
 export const Route = createFileRoute("/")({
@@ -60,16 +61,13 @@ export const Route = createFileRoute("/")({
 function Landing() {
   return (
     <div className="min-h-screen bg-background text-foreground">
-      <Nav />
+      <Nav onPaper />
       <main id="contenido" tabIndex={-1}>
         <Hero />
-        <LeadCapturePopup />
-        <WhyWebsDie />
-        <Method />
-        <Projects />
-        <Tracker />
-        <StatsStrip />
         <AnnualPlans context="home" />
+        <Projects />
+        <Method />
+        <LeadCapturePopup />
         <About />
         <FinalCta />
       </main>
@@ -78,124 +76,95 @@ function Landing() {
   );
 }
 
-/* ---------- WHY WEBS DIE ---------- */
-function WhyWebsDie() {
-  const points = [
-    { label: "Sin gestión", icon: Ban },
-    { label: "Sin tráfico", icon: TrendingDown },
-    { label: "Sin demanda verificada", icon: Search },
-  ];
-
-  return (
-    <section className="border-t border-border/40 bg-background">
-      <div className="mx-auto max-w-5xl px-6 md:px-10 py-24 md:py-32 text-center">
-        <Reveal>
-          <p className="eyebrow mb-4">El problema</p>
-          <h2 className="text-3xl md:text-5xl font-display font-medium text-foreground tracking-tight mb-16">
-            Por qué las webs mueren.
-          </h2>
-        </Reveal>
-
-        <div className="grid grid-cols-3 gap-4 max-w-3xl mx-auto items-start">
-          {points.map((p, i) => {
-            const Icon = p.icon;
-            return (
-              <Reveal key={p.label} delay={i * 0.1}>
-                <div className="flex flex-col items-center space-y-4">
-                  <div className="w-12 h-12 rounded-2xl bg-foreground/5 flex items-center justify-center text-foreground/75 border border-foreground/10">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <h3 className="text-xs sm:text-sm md:text-base font-display font-semibold tracking-tight text-foreground/90 leading-tight">
-                    {p.label}
-                  </h3>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
-
-        <Reveal delay={0.3}>
-          <div className="mt-20">
-            <span className="text-2xl md:text-4xl font-display font-medium text-foreground tracking-tight leading-tight italic block max-w-2xl mx-auto">
-              "Una web sola es un barco de lujo sin mar."
-            </span>
-          </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function StatsStrip() {
-  const stats = [
-    { title: "Demanda", phrase: "Qué buscan tus clientes" },
-    { title: "Visitas", phrase: "Cuántas veces visitan tu web" },
-    { title: "Clics", phrase: "Cuántas veces abren WhatsApp" },
-    { title: "Tasa de clics", phrase: "Clics por cada cien visitas" },
-  ];
-
-  return (
-    <section className="border-t border-border/40 bg-[color:var(--secondary)]/35">
-      <div className="mx-auto max-w-5xl px-6 md:px-10 py-16 md:py-20">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-10 md:gap-6 text-center">
-          {stats.map((s, i) => (
-            <Reveal key={s.phrase} delay={i * 0.05}>
-              <div className="flex flex-col items-center space-y-3">
-                <div className="font-display text-2xl font-semibold">{s.title}</div>
-                <div className="text-[10px] md:text-xs font-sans font-medium uppercase tracking-wider text-muted-foreground leading-snug max-w-[150px]">
-                  {s.phrase}
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* ---------- HERO ---------- */
 function Hero() {
   return (
-    <section
-      id="top"
-      className="relative flex min-h-[min(92svh,790px)] w-full overflow-hidden bg-[#0E1420]"
-    >
-      <HeroVideo src="/landing.mp4" poster={heroPoster} />
-      <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/65 to-ink/20" />
-      <div className="absolute inset-0 bg-gradient-to-t from-[#0E1420] via-transparent to-transparent" />
-
-      <div className="relative z-10 w-full pt-28 mx-auto max-w-7xl px-6 md:px-10 grid lg:grid-cols-[1.2fr_1fr] gap-8 lg:gap-12 items-center pb-20 lg:pb-24">
-        <div className="min-w-0">
-          <p className="eyebrow mb-4 text-bone!">Diseño web a medida · Perú</p>
-          <h1 className="font-display font-medium text-[clamp(2.1rem,10vw,2.75rem)] leading-[1.05] sm:text-6xl lg:text-[clamp(3rem,5.3vw,5rem)] text-white tracking-tight">
-            Demanda real
-            <br />
-            antes que diseño.
-          </h1>
-          <p className="mt-6 text-lg md:text-xl text-white/80 max-w-2xl">
-            Diseñamos webs y sistemas a medida para negocios peruanos que ya reciben consultas,
-            cotizaciones y pedidos por WhatsApp.
+    <section id="top" className="bg-bone text-ink">
+      <div className="mx-auto grid max-w-7xl items-center gap-4 sm:gap-6 px-5 pt-22 sm:pt-28 pb-6 sm:px-10 lg:grid-cols-[.88fr_1.12fr] lg:gap-10 lg:pt-30 lg:pb-12">
+        <div>
+          <p className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[.14em]">
+            <span aria-hidden="true" className="h-[3px] w-8 bg-amber" />
+            Diseño web en Perú
           </p>
-          <div className="mt-7 flex flex-wrap gap-2">
-            <Link to="/diagnostico" className="btn-amber">
-              Formulario de diagnóstico
+          <h1 className="mt-4 text-[clamp(2.35rem,10.8vw,4.5rem)] font-medium leading-[.99] tracking-[-.055em] lg:text-[clamp(3.75rem,5.65vw,4.9rem)]">
+            Diseñamos webs para <span className="whitespace-nowrap">tu negocio</span>
+            <span className="text-[#ac6d07]">.</span>
+          </h1>
+          <p className="mt-4 max-w-lg text-base leading-normal text-[#37404d] sm:text-xl lg:mt-6">
+            Muestra tus servicios, recibe consultas por WhatsApp con un catálogo o vende en tu
+            tienda online.
+          </p>
+          <div className="mt-4 flex flex-wrap items-center gap-x-3 min-[360px]:gap-x-5 gap-y-1 lg:mt-8">
+            <Link
+              to="/diagnostico"
+              className="btn-amber min-h-12 rounded-lg px-2! min-[360px]:px-4! max-sm:text-sm!"
+            >
+              Diagnóstico gratis <ArrowRight aria-hidden="true" size={17} />
             </Link>
             <Link
               to="/proyectos"
-              className="btn-ghost px-3! text-sm! !border-white/30 !text-white hover:!border-white hover:!bg-white/10"
+              className="inline-flex min-h-11 items-center text-sm font-medium underline underline-offset-4"
             >
               Ver proyectos
             </Link>
-            <a
-              href="#planes"
-              className="btn-ghost px-3! text-sm! !border-white/30 !text-white hover:!border-white hover:!bg-white/10"
-            >
-              Ver planes
-            </a>
           </div>
+          <p className="mt-2 text-sm text-[#465161]">Te orientamos sobre qué web elegir.</p>
         </div>
-        <ServiceExample />
+        <Link
+          to="/proyectos/$id"
+          params={{ id: "miraflores" }}
+          className="group block min-w-0 w-full max-w-[680px] justify-self-center rounded-xl focus-visible:outline-offset-4"
+          aria-label="Miraflores · Tienda online · Ver caso"
+        >
+          <figure>
+            <div className="relative isolate aspect-[1.68] overflow-hidden rounded-2xl bg-[#172434] sm:aspect-[1.55]">
+              <div
+                aria-hidden="true"
+                className="absolute left-[35%] top-[-36%] -z-10 aspect-square w-[92%] rounded-full bg-[#26384b] ring-1 ring-white/15"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute left-[49%] top-[14%] -z-10 aspect-square w-[65%] rounded-full border border-amber/50"
+              />
+              <div className="absolute left-[5%] top-[14%] w-[79%] overflow-hidden rounded-lg border border-white/50 bg-white shadow-2xl sm:top-[16%]">
+                <div
+                  aria-hidden="true"
+                  className="flex aspect-[15] items-center gap-[1%] bg-[#ebe9e6] px-[3%]"
+                >
+                  {[1, 2, 3].map((i) => (
+                    <span key={i} className="aspect-square w-[1.6%] rounded-full bg-[#85888a]" />
+                  ))}
+                </div>
+                <img
+                  src={collection}
+                  srcSet={smallCollection + " 640w, " + collection + " 1200w"}
+                  sizes="(min-width:1280px) 512px,(min-width:1024px) calc(44.24vw - 53px), (min-width:760px) 538px, (min-width:640px) calc(79vw - 63px), calc(79vw - 32px)"
+                  width={1200}
+                  height={529}
+                  fetchPriority="high"
+                  alt="Colección de arreglos florales en la web de Miraflores"
+                />
+              </div>
+              <div className="absolute bottom-[5%] right-[5%] aspect-[194/398] w-[22%] overflow-hidden rounded-[17%/8%] shadow-2xl">
+                <img
+                  src={phone}
+                  width={376}
+                  height={446}
+                  className="absolute top-[-6.6%] left-[-54.5%] w-[193.8%] max-w-none"
+                  alt="Presentación móvil de la tienda"
+                />
+              </div>
+            </div>
+            <figcaption className="flex min-h-11 items-center justify-between gap-2 text-sm sm:text-base">
+              <span>
+                <strong className="font-semibold">Miraflores</strong> · Tienda online
+              </span>
+              <span className="inline-flex items-center gap-1 text-xs font-medium group-hover:underline sm:text-sm">
+                Ver caso <ArrowUpRight size={16} aria-hidden="true" />
+              </span>
+            </figcaption>
+          </figure>
+        </Link>
       </div>
     </section>
   );
@@ -222,15 +191,14 @@ function Method() {
   ];
   return (
     <section id="metodo" className="border-t border-border/40">
-      <div className="mx-auto max-w-7xl px-6 md:px-10 py-24 md:py-32">
-        <Reveal className="mb-16">
+      <div className="mx-auto max-w-7xl px-6 md:px-10 py-12 md:py-16">
+        <Reveal className="mb-8">
           <p className="eyebrow mb-4">Método</p>
           <h2 className="text-4xl md:text-6xl font-display font-medium text-foreground tracking-tight max-w-4xl">
-            Investigación, sistema, evidencia.
+            Cómo diseñamos tu web
           </h2>
           <p className="mt-6 text-lg text-muted-foreground max-w-2xl leading-relaxed">
-            Diseñamos y desarrollamos tu página web, tienda virtual y tu catálogo online sobre
-            demanda comprobada.
+            Antes de diseñar, revisamos qué buscan tus clientes y cómo les respondes.
           </p>
         </Reveal>
         <div className="grid md:grid-cols-3 gap-8">
@@ -256,13 +224,13 @@ function Method() {
 function Projects() {
   return (
     <section id="proyectos" className="border-y border-border/60 bg-background">
-      <div className="mx-auto max-w-7xl px-6 md:px-10 py-20 md:py-28">
+      <div className="mx-auto max-w-7xl px-6 md:px-10 py-10 md:py-14">
         <p className="eyebrow mb-4">Proyectos</p>
         <h2 className="text-4xl md:text-6xl font-medium tracking-tight max-w-3xl mb-10">
           Sistemas web, identidad y presencia digital.
         </h2>
         <Portfolio />
-        <div className="mt-16 text-center">
+        <div className="mt-8 text-center">
           <Reveal delay={0.2}>
             <Link
               to="/proyectos"
@@ -277,112 +245,11 @@ function Projects() {
   );
 }
 
-/* ---------- TRACKER ---------- */
-function Tracker() {
-  return (
-    <section className="border-t border-border/40">
-      <div className="mx-auto max-w-7xl px-6 md:px-10 py-24 md:py-32 grid md:grid-cols-2 gap-16 items-center">
-        <Reveal>
-          <p className="eyebrow mb-4">Tracker</p>
-          <h2 className="text-4xl md:text-6xl font-display font-medium text-foreground tracking-tight">
-            El dato, no la promesa.
-          </h2>
-          <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-            Un clic a WhatsApp indica interés. La venta se confirma por separado.
-          </p>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <TrackerMock />
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-function TrackerMock() {
-  return (
-    <div className="rounded-2xl bg-card border border-border/40 p-6 shadow-2xl relative overflow-hidden">
-      {/* Background radial glow */}
-      <div className="absolute -top-24 -right-24 w-48 h-48 rounded-full bg-amber/5 blur-[80px] pointer-events-none" />
-
-      {/* Header */}
-      <div className="flex items-center justify-between mb-6">
-        <div>
-          <div className="text-[10px] eyebrow text-muted-foreground tracking-wider">
-            Métricas del negocio
-          </div>
-          <div className="text-xl font-display font-semibold text-foreground mt-0.5">
-            IDENZA Tracker
-          </div>
-        </div>
-        <span className="text-xs font-semibold text-foreground text-right max-w-36">
-          Vista de ejemplo · datos ilustrativos
-        </span>
-      </div>
-
-      {/* Stats Grid */}
-      <div className="grid grid-cols-3 gap-2 sm:gap-3 mb-6">
-        {[
-          { k: "Visitas", v: "1,284", trend: "+12.4%" },
-          { k: "Clics a WhatsApp", v: "97", trend: "+8.3%" },
-          { k: "Tasa de clics", v: "7.6%", trend: "+1.2%" },
-        ].map((s) => (
-          <div
-            key={s.k}
-            className="p-2.5 sm:p-3 rounded-xl bg-background border border-border/40 hover:border-amber/30 transition-all duration-300 group flex flex-col justify-between"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-[9px] sm:text-[10px] font-sans font-medium uppercase tracking-wider text-muted-foreground/80 leading-none">
-                {s.k}
-              </span>
-            </div>
-            <div className="mt-2.5">
-              <div className="text-xl font-sans font-medium tabular-nums text-foreground tracking-tight leading-none">
-                {s.v}
-              </div>
-              <div className="text-[9px] font-sans font-medium tabular-nums text-emerald-600 mt-1 select-none flex items-center gap-0.5">
-                <span>▲</span>
-                <span>{s.trend}</span>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-
-      {/* Chart */}
-      <div className="space-y-2.5">
-        <div className="flex justify-between items-center text-[10px] eyebrow text-muted-foreground">
-          <span>Pedidos esta semana</span>
-          <span>Lun - Dom</span>
-        </div>
-        <div className="flex items-end gap-1.5 h-28 pt-2 px-1">
-          {[30, 55, 40, 70, 45, 90, 65, 80, 50, 95, 75, 100].map((h, i) => (
-            <div
-              key={i}
-              className="flex-1 flex flex-col items-center group relative h-full justify-end"
-            >
-              {/* Tooltip */}
-              <div className="absolute bottom-[calc(100%+4px)] bg-amber text-ink text-[9px] font-bold py-0.5 px-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none select-none shadow-md z-10 font-display">
-                {Math.round(h * 1.5)}
-              </div>
-              {/* Bar */}
-              <div
-                className="w-full rounded-t-md bg-gradient-to-t from-amber-deep to-amber group-hover:from-amber group-hover:to-ink/30 transition-all duration-300 shadow-[0_0_12px_rgba(226,166,61,0.05)] group-hover:shadow-[0_0_16px_rgba(226,166,61,0.25)]"
-                style={{ height: `${h}%` }}
-              />
-            </div>
-          ))}
-        </div>
-      </div>
-    </div>
-  );
-}
-
 /* ---------- ABOUT ---------- */
 function About() {
   return (
     <section id="nosotros" className="border-t border-border/40">
-      <div className="mx-auto max-w-5xl px-6 md:px-10 py-24 md:py-32">
+      <div className="mx-auto max-w-5xl px-6 md:px-10 py-12 md:py-16">
         <div className="grid md:grid-cols-12 gap-12 md:gap-16 items-center">
           {/* Column 1: Text */}
           <div className="md:col-span-7">
@@ -393,21 +260,10 @@ function About() {
               </h2>
               <div className="space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
                 <p>
-                  De Ayacucho, apasionado por la tecnología. Dirijo IDENZA bajo una idea simple. La
-                  mayoría de negocios no necesita una página más bonita, necesita una que venda.
+                  Desde Ayacucho, reviso contigo qué buscan tus clientes y cómo atiendes sus
+                  consultas. Así podemos decidir qué debe hacer tu web.
                 </p>
-                <p>
-                  Hay tres fallas que se repiten siempre. Se construye sin saber si alguien está
-                  buscando. Se diseña para lucir bien y no para cerrar. Y nadie mide si funcionó.
-                </p>
-                <p>
-                  Reviso la demanda y cómo atiendes a tus clientes para proponer un recorrido a
-                  medida. Si tu negocio todavía no necesita una web, te lo digo.
-                </p>
-                <p>
-                  Código propio, sin plantillas. No una agencia impersonal, sino una consultora
-                  donde el fundador te atiende de frente.
-                </p>
+                <p>Si tu negocio todavía no necesita una web, te lo digo.</p>
               </div>
             </Reveal>
           </div>
@@ -450,11 +306,11 @@ function About() {
 function FinalCta() {
   return (
     <section id="contacto" className="border-t border-border/40">
-      <div className="mx-auto max-w-5xl px-6 md:px-10 py-28 md:py-36">
+      <div className="mx-auto max-w-5xl px-6 md:px-10 py-12 md:py-16">
         <Reveal>
           <p className="eyebrow mb-6">Diagnóstico gratuito</p>
           <h2 className="text-4xl md:text-7xl font-display font-medium text-foreground tracking-tight leading-[0.98] mb-6">
-            Antes de construir, verificamos.
+            ¿Qué web te conviene?
           </h2>
           <p className="text-lg text-muted-foreground max-w-2xl mb-12">
             Solicita tu diagnóstico gratis para revisar la demanda y cómo llegan las consultas a tu
@@ -462,73 +318,11 @@ function FinalCta() {
           </p>
           <div>
             <Link to="/diagnostico" className="btn-amber">
-              Formulario de diagnóstico
+              Solicitar diagnóstico gratis
             </Link>
           </div>
         </Reveal>
       </div>
     </section>
-  );
-}
-
-function ServiceExample() {
-  const [catalog, setCatalog] = useState(false);
-  return (
-    <aside
-      className="example-board min-w-0 bg-ink text-bone border border-white/25 rounded-3xl p-4 sm:p-7 shadow-2xl"
-      aria-label="Ejemplo ilustrativo de atención"
-    >
-      <div className="flex justify-between items-center mb-5">
-        <span className="text-sm font-medium text-amber">Ejemplo ilustrativo</span>
-        <span aria-hidden className="text-xl tracking-[.15em]">
-          ···
-        </span>
-      </div>
-      <div className="flex gap-1 p-1 rounded-xl bg-white/10 mb-6">
-        {["Servicios", "Catálogo"].map((s, i) => (
-          <button
-            key={s}
-            type="button"
-            onClick={() => setCatalog(!!i)}
-            aria-pressed={catalog === !!i}
-            className="flex-1 rounded-lg py-3 text-sm font-medium aria-pressed:bg-amber aria-pressed:text-ink focus-visible:outline-2 focus-visible:outline-white"
-          >
-            {s}
-          </button>
-        ))}
-      </div>
-      <div aria-live="polite">
-        <p className="text-2xl sm:text-3xl font-display mb-4">
-          {catalog ? "Consulta de producto" : "Solicitud de cotización"}
-        </p>
-        <dl className="text-sm divide-y divide-white/25">
-          {(catalog
-            ? [
-                ["Producto", "Caja de regalo"],
-                ["Tamaño", "Mediano"],
-                ["Adicional", "Globo"],
-              ]
-            : [
-                ["Servicio", "Mantenimiento"],
-                ["Equipo", "Compresor"],
-                ["Atención", "En planta"],
-              ]
-          ).map(([label, val]) => (
-            <div key={label} className="flex justify-between gap-3 py-3">
-              <dt className="text-bone/75">{label}</dt>
-              <dd className="font-medium">{val}</dd>
-            </div>
-          ))}
-        </dl>
-        <div className="mt-3 bg-bone text-ink rounded-xl p-4">
-          <p className="text-sm font-semibold mb-1">Consulta por WhatsApp</p>
-          <p>
-            {catalog
-              ? "¿Tienen una caja mediana con globo para mañana?"
-              : "¿Pueden cotizar el mantenimiento de un compresor en planta?"}
-          </p>
-        </div>
-      </div>
-    </aside>
   );
 }

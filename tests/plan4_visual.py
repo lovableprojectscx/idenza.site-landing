@@ -31,7 +31,7 @@ with sync_playwright() as pw:
             visit(path)
             capture((path.split('/')[-1] or 'inicio')+'-'+str(width))
             if not path:
-                p.get_by_text('Ver planes',exact=True).first.click()
+                p.locator('footer a[href="/#planes"]').click()
                 p.wait_for_url(base+'#planes')
                 expect(p.locator('#planes a[data-solution]')).to_have_count(3)
         print(width,'OK',flush=True)
@@ -52,6 +52,9 @@ with sync_playwright() as pw:
                 button.click()
                 expect(p.locator('#menu-movil')).to_be_hidden()
             assert not media
+            if not path:
+                expect(p.locator('video')).to_have_count(0)
+                continue
             p.get_by_role('button',name='Reproducir video').click()
             p.wait_for_function("document.querySelector('video').currentTime>0")
             assert media and all(x.endswith('.mp4') for x in media)
