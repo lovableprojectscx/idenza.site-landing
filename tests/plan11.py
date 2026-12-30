@@ -36,12 +36,17 @@ with sync_playwright() as pw:
         if phase == 'after':
             panel = p.locator('#top figure, .example-board')
             assert m['#top a'] + 54 < h and m['#planes'] < 2 * h
-            assert p.locator('#planes img').first.bounding_box()['y'] < 3 * h
+            if w < 640:
+                assert p.locator('#planes figure:visible').count() == 0
+                assert p.locator('#planes article:visible').count() == 3
+                assert panel.locator('img:visible').count() == 1
+            else:
+                assert p.locator('#planes img').first.bounding_box()['y'] < 3 * h
             assert p.locator("#proyectos a[href^='/proyectos/']").count() >= 5
             assert p.locator('#top a').count() == 3
             assert 'Compresor' not in p.locator('body').inner_text()
             assert m["#top figure, .example-board"] < h-100
-            assert panel.locator("img").evaluate_all("els => els.length===2 && els.every(e=>e.complete && e.naturalWidth>0)")
+            assert panel.locator("img").evaluate_all("els => els.length===2 && els.filter(e=>e.offsetWidth).every(e=>e.complete && e.naturalWidth>0)")
             assert p.locator('#top video').count() == 0
             for a in p.locator('#top a').all():
                 assert a.bounding_box()['height'] >= 44

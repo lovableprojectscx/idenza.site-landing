@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { publicLink } from "@/lib/publicLink";
 import fabio from "@/assets/planes/p8-fabio.webp";
 import fabioMobile from "@/assets/planes/p8-fabio-m.webp";
@@ -84,7 +85,7 @@ export function AnnualPlans({ context }: { context: keyof typeof headings }) {
             {annual.diagnosis}
           </Link>
         )}
-        <div className="mt-7 max-sm:mt-4 grid gap-4 max-sm:gap-3 lg:grid-cols-3">
+        <div className="solutions-list mt-7 max-sm:mt-4 grid gap-4 max-sm:gap-3 lg:grid-cols-3">
           {(Object.keys(solutions) as (keyof typeof solutions)[]).map((key, i) => {
             const s = solutions[key];
             const example = examples[key];
@@ -102,7 +103,7 @@ export function AnnualPlans({ context }: { context: keyof typeof headings }) {
                 }
               >
                 <p
-                  className={`eyebrow mb-1 ${local || s === solutions.catalog ? "text-amber!" : "text-[#505763]!"}`}
+                  className={`eyebrow mb-1 ${local || s === solutions.catalog ? "text-amber!" : home ? "text-amber! sm:text-[#505763]!" : "text-[#505763]!"}`}
                 >
                   0{i + 1}
                 </p>
@@ -139,7 +140,7 @@ export function AnnualPlans({ context }: { context: keyof typeof headings }) {
                     />
                   </picture>
                 </figure>
-                <p className="mb-2 leading-snug opacity-90">
+                <p className="solution-text mb-2 leading-snug opacity-90">
                   {home && key === "catalog"
                     ? "Tu cliente elige productos y decide si envía el resumen por WhatsApp."
                     : s.description}
@@ -159,6 +160,9 @@ export function AnnualPlans({ context }: { context: keyof typeof headings }) {
                   href={publicLink(inquiry(s.name, context))}
                 >
                   {annual.contact}
+                  {home && (
+                    <ArrowUpRight className="case-arrow hidden" size={16} aria-hidden="true" />
+                  )}
                 </a>
               </article>
             );

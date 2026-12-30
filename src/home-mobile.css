@@ -1,0 +1,327 @@
+/* The homepage uses the same breakpoint as its existing sm layout. */
+@media (width < 40rem) {
+  .home-page {
+    --gutter: clamp(1rem, 5vw, 1.5rem);
+    & > header {
+      height: 3.75rem;
+      background: var(--bone);
+      border-bottom: 1px solid #0e14201a;
+    }
+    & > header > div {
+      padding-inline: var(--gutter);
+    }
+    & header img {
+      height: 1.5rem;
+    }
+    & #menu-movil {
+      padding: 0.75rem var(--gutter) 1.25rem;
+    }
+    & #menu-movil a:not(:last-child) {
+      border-bottom: 1px solid #0e14201a;
+      min-height: 3.25rem;
+    }
+    & #menu-movil a:last-child {
+      border-radius: 0.6rem;
+    }
+    & main section {
+      scroll-margin-top: 3.75rem;
+    }
+    & main section > div {
+      padding: 2rem var(--gutter);
+    }
+    & main h2 {
+      font-size: clamp(1.65rem, 7.4vw, 2.25rem);
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+    }
+    & main .eyebrow {
+      color: #625844;
+      font-size: 0.6875rem;
+      line-height: 1.45;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.5rem;
+    }
+    & #top > div {
+      padding: 5.45rem var(--gutter) 0.625rem;
+      gap: 1.1rem;
+    }
+    & #top h1 {
+      font-size: clamp(2.05rem, 10.7vw, 3.45rem);
+      margin-block: 0.7rem;
+      line-height: 1.02;
+    }
+    & #top h1 + p {
+      margin: 0;
+      line-height: 1.4;
+      text-wrap: pretty;
+    }
+    & #top h1 + p + div {
+      gap: 0.25rem 1rem;
+      margin-top: 1rem;
+    }
+    & #top h1 + p + div + p {
+      font-size: 0.8125rem;
+      line-height: 1.4;
+    }
+    & #top .btn-amber {
+      padding: 0.8rem 0.85rem !important;
+      min-height: 3rem;
+    }
+    & #top .btn-amber svg {
+      width: 0.875rem;
+    }
+    & #top figcaption {
+      min-height: 3rem;
+    }
+    & #top figure > div {
+      aspect-ratio: 1.03;
+      border-radius: 0.625rem;
+      background: transparent;
+    }
+    & #top figure > div > div[aria-hidden],
+    & .shop-phone,
+    & .shop-window > div {
+      display: none;
+    }
+    & .shop-window {
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      padding: 0;
+      background: transparent;
+    }
+    & .shop-window picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    & .shop-window img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+    & #planes > div > div:first-of-type p {
+      font-size: 0.9375rem;
+      line-height: 1.45;
+    }
+    & .solutions-list {
+      gap: 0;
+      border-bottom: 1px solid #ffffff40;
+    }
+    & .solutions-list article {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 0.75rem;
+      background: none;
+      color: var(--bone);
+      padding: 1rem 0 0.25rem;
+      border: 0;
+      border-top: 1px solid #ffffff40;
+      border-radius: 0;
+    }
+    & .solutions-list article > .eyebrow {
+      color: var(--amber);
+      margin-top: 0.25rem;
+      grid-column: 1;
+    }
+    & .solutions-list article > :not(.eyebrow) {
+      grid-column: 2;
+    }
+    & .solutions-list article h3 {
+      font-size: 1.3rem;
+      line-height: 1.15;
+    }
+    & .solutions-list article figure {
+      display: none;
+    }
+    & .solution-text {
+      margin: 0.25rem 0 0;
+      line-height: 1.45;
+      font-size: 0.9375rem;
+    }
+    & .solutions-list article a {
+      display: flex;
+      align-items: center;
+      padding: 0;
+      border: 0;
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.3;
+      width: fit-content;
+    }
+    & .solutions-list article [data-solution] {
+      color: var(--amber);
+      text-decoration: none;
+    }
+    & #planes > div > div:last-child {
+      gap: 0;
+    }
+    & #planes .btn-amber {
+      width: 100%;
+      border-radius: 0.6rem;
+    }
+    & #planes details {
+      margin-top: 0.4rem;
+      font-size: 0.9rem;
+    }
+    & #planes summary {
+      padding-block: 0.75rem;
+    }
+    & #proyectos h2 {
+      margin-bottom: 1.15rem;
+    }
+    & .work-list {
+      gap: 0;
+    }
+    & :is(.work-list, .solutions-list) .case-arrow {
+      display: block;
+      flex-shrink: 0;
+    }
+    & .solutions-list .case-arrow {
+      margin-left: 0.4rem;
+    }
+    & .work-list > a {
+      border-radius: 0;
+      display: grid;
+      grid-template-columns: 24% minmax(0, 1fr) auto;
+      overflow-wrap: anywhere;
+      align-items: center;
+      gap: 0.75rem;
+      border-top: 1px solid #0e142026;
+      padding-block: 0.875rem;
+    }
+    & .work-list > a figure > div {
+      aspect-ratio: 1.18;
+      border-radius: 0.5rem;
+    }
+    & .work-list > a img {
+      object-fit: cover;
+    }
+    & .work-list .module-logo {
+      width: 94%;
+      object-fit: contain;
+    }
+    & .work-list figure :is(figcaption, ul, svg),
+    & .work-list > a figure + div > :is(p:last-of-type, span) {
+      display: none;
+    }
+    & .work-list figure + div {
+      display: flex;
+      flex-direction: column;
+      margin-top: 0;
+    }
+    & .work-list figure + div h3 {
+      order: -1;
+      font-size: 1.1rem;
+      line-height: 1.15;
+      margin-block: 0 0.25rem;
+    }
+    & .work-list figure + div p:first-child {
+      font-size: 0.8125rem;
+      letter-spacing: 0;
+      text-transform: none;
+      color: #49505c;
+      font-weight: 400;
+    }
+    & .work-list + div {
+      margin-top: 0.65rem;
+    }
+    & #metodo .mb-8 {
+      margin-bottom: 1rem;
+    }
+    & #metodo h2 + p {
+      display: none;
+    }
+    & #metodo .grid {
+      gap: 0;
+    }
+    & .method-item {
+      background: transparent;
+      border: 0;
+      border-top: 1px solid #0e142026;
+      padding: 0.85rem 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+    & .method-item .eyebrow {
+      color: #76500d;
+      margin-bottom: 0.3rem;
+    }
+    & .method-item p {
+      color: #343d4b;
+      font-size: 0.9375rem;
+    }
+    & #metodo > div {
+      padding-bottom: 0.75rem;
+    }
+    & #nosotros .grid {
+      position: relative;
+      display: block;
+    }
+    & #nosotros .grid > div:last-child {
+      position: absolute;
+      right: 0;
+      top: 0;
+      width: 22%;
+      max-width: 5rem;
+    }
+    & #nosotros .grid > div:last-child .rounded-\[2rem\] {
+      border-radius: 1rem;
+    }
+    & #nosotros h2 {
+      font-size: 1.4rem;
+      max-width: 73%;
+      margin: 0 0 0.6rem;
+    }
+    & .bio-copy {
+      margin-top: 1.5rem;
+      font-size: 0.9375rem;
+      color: #343d4b;
+    }
+    & .bio-copy p {
+      margin-bottom: 0.25rem;
+    }
+    & #nosotros .founder-badge {
+      display: none;
+    }
+    & #contacto h2 {
+      margin-bottom: 0.7rem;
+    }
+    & #contacto h2 + p {
+      color: #343d4b;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+    }
+    & footer > div:first-child {
+      padding: 1.75rem var(--gutter);
+      gap: 1rem;
+    }
+    & footer > div:first-child > div:first-child p {
+      margin-top: 0.75rem;
+    }
+    & footer > div:first-child > div:not(:first-child) {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 0.6rem;
+    }
+    & footer .eyebrow {
+      grid-column: 1/-1;
+      color: var(--bone);
+    }
+    & footer a {
+      min-height: 2.75rem;
+      display: flex;
+      align-items: center;
+      overflow-wrap: anywhere;
+    }
+    & footer a[href^="mailto"],
+    & footer a[href*="wa.me"] {
+      grid-column: 1/-1;
+    }
+  }
+}

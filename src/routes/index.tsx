@@ -1,3 +1,4 @@
+import mobileShop from "@/assets/portfolio/mobile-shop.webp";
 import { Portfolio } from "@/components/Portfolio";
 import { ArrowUpRight, ArrowRight } from "lucide-react";
 import { AnnualPlans } from "@/components/AnnualPlans";
@@ -60,7 +61,7 @@ export const Route = createFileRoute("/")({
 
 function Landing() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="home-page min-h-screen bg-background text-foreground">
       <Nav onPaper />
       <main id="contenido" tabIndex={-1}>
         <Hero />
@@ -91,8 +92,13 @@ function Hero() {
             <span className="text-[#ac6d07]">.</span>
           </h1>
           <p className="mt-4 max-w-lg text-base leading-normal text-[#37404d] sm:text-xl lg:mt-6">
-            Muestra tus servicios, recibe consultas por WhatsApp con un catálogo o vende en tu
-            tienda online.
+            <span className="sm:hidden">
+              Presenta tus servicios, recibe consultas por WhatsApp o vende en línea.
+            </span>
+            <span className="hidden sm:inline">
+              Muestra tus servicios, recibe consultas por WhatsApp con un catálogo o vende en tu
+              tienda online.
+            </span>
           </p>
           <div className="mt-4 flex flex-wrap items-center gap-x-3 min-[360px]:gap-x-5 gap-y-1 lg:mt-8">
             <Link
@@ -108,7 +114,10 @@ function Hero() {
               Ver proyectos
             </Link>
           </div>
-          <p className="mt-2 text-sm text-[#465161]">Te orientamos sobre qué web elegir.</p>
+          <p className="mt-2 text-sm text-[#465161]">
+            <span className="sm:hidden">Completa el formulario y te orientamos.</span>
+            <span className="hidden sm:inline">Te orientamos sobre qué web elegir.</span>
+          </p>
         </div>
         <Link
           to="/proyectos/$id"
@@ -126,7 +135,7 @@ function Hero() {
                 aria-hidden="true"
                 className="absolute left-[49%] top-[14%] -z-10 aspect-square w-[65%] rounded-full border border-amber/50"
               />
-              <div className="absolute left-[5%] top-[14%] w-[79%] overflow-hidden rounded-lg border border-white/50 bg-white shadow-2xl sm:top-[16%]">
+              <div className="shop-window absolute left-[5%] top-[14%] w-[79%] overflow-hidden rounded-lg border border-white/50 bg-white shadow-2xl sm:top-[16%]">
                 <div
                   aria-hidden="true"
                   className="flex aspect-[15] items-center gap-[1%] bg-[#ebe9e6] px-[3%]"
@@ -135,18 +144,22 @@ function Hero() {
                     <span key={i} className="aspect-square w-[1.6%] rounded-full bg-[#85888a]" />
                   ))}
                 </div>
-                <img
-                  src={collection}
-                  srcSet={smallCollection + " 640w, " + collection + " 1200w"}
-                  sizes="(min-width:1280px) 512px,(min-width:1024px) calc(44.24vw - 53px), (min-width:760px) 538px, (min-width:640px) calc(79vw - 63px), calc(79vw - 32px)"
-                  width={1200}
-                  height={529}
-                  fetchPriority="high"
-                  alt="Colección de arreglos florales en la web de Miraflores"
-                />
+                <picture>
+                  <source media="(width < 40rem)" srcSet={mobileShop} width="650" height="729" />
+                  <img
+                    src={collection}
+                    srcSet={smallCollection + " 640w, " + collection + " 1200w"}
+                    sizes="(min-width:1280px) 512px,(min-width:1024px) calc(44.24vw - 53px), (min-width:760px) 538px, (min-width:640px) calc(79vw - 63px), calc(79vw - 32px)"
+                    width={1200}
+                    height={529}
+                    fetchPriority="high"
+                    alt="Colección de arreglos florales en la web de Miraflores"
+                  />
+                </picture>
               </div>
-              <div className="absolute bottom-[5%] right-[5%] aspect-[194/398] w-[22%] overflow-hidden rounded-[17%/8%] shadow-2xl">
+              <div className="shop-phone absolute bottom-[5%] right-[5%] aspect-[194/398] w-[22%] overflow-hidden rounded-[17%/8%] shadow-2xl">
                 <img
+                  loading="lazy"
                   src={phone}
                   width={376}
                   height={446}
@@ -204,7 +217,7 @@ function Method() {
         <div className="grid md:grid-cols-3 gap-8">
           {steps.map((s, i) => (
             <Reveal key={s.n} delay={i * 0.08}>
-              <div className="p-8 bg-card border border-border/40 hover:border-amber/30 transition-all duration-300 shadow-xl rounded-2xl h-full flex flex-col justify-between">
+              <div className="method-item p-8 bg-card border border-border/40 hover:border-amber/30 transition-all duration-300 shadow-xl rounded-2xl h-full flex flex-col justify-between">
                 <div>
                   <div className="eyebrow mb-8 text-foreground/50">
                     {s.n} · {s.t}
@@ -227,7 +240,8 @@ function Projects() {
       <div className="mx-auto max-w-7xl px-6 md:px-10 py-10 md:py-14">
         <p className="eyebrow mb-4">Proyectos</p>
         <h2 className="text-4xl md:text-6xl font-medium tracking-tight max-w-3xl mb-10">
-          Sistemas web, identidad y presencia digital.
+          <span className="sm:hidden">Trabajos de Idenza</span>
+          <span className="hidden sm:inline">Sistemas web, identidad y presencia digital.</span>
         </h2>
         <Portfolio />
         <div className="mt-8 text-center">
@@ -258,7 +272,7 @@ function About() {
               <h2 className="text-4xl md:text-5xl font-display font-medium text-foreground tracking-tight max-w-xl mb-8">
                 Jack Lujan, fundador de IDENZA.
               </h2>
-              <div className="space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
+              <div className="bio-copy space-y-6 text-base md:text-lg text-muted-foreground leading-relaxed">
                 <p>
                   Desde Ayacucho, reviso contigo qué buscan tus clientes y cómo atiendes sus
                   consultas. Así podemos decidir qué debe hacer tu web.
@@ -289,7 +303,7 @@ function About() {
                   <div className="absolute inset-0 ring-1 ring-inset ring-black/10 rounded-[2rem] pointer-events-none" />
 
                   {/* Floating Badge (Founder) */}
-                  <div className="absolute bottom-4 left-4 bg-[#0E1420] text-[#F4F2ED] text-[10px] eyebrow px-3 py-1.5 rounded-full border border-white/10 shadow-lg select-none">
+                  <div className="founder-badge absolute bottom-4 left-4 bg-[#0E1420] text-[#F4F2ED] text-[10px] eyebrow px-3 py-1.5 rounded-full border border-white/10 shadow-lg select-none">
                     Founder
                   </div>
                 </div>

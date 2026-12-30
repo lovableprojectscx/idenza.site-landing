@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { projectIds, type ProjectId } from "@/lib/seo";
 import { projects } from "@/lib/projects";
@@ -88,7 +89,7 @@ export function ProjectArt({
           }
           className={
             diagram
-              ? "w-[56%] bg-white rounded-[2cqw] p-[3cqw] h-auto shadow-sm"
+              ? "module-logo w-[56%] bg-white rounded-[2cqw] p-[3cqw] h-auto shadow-sm"
               : "w-full h-full object-contain"
           }
         />
@@ -124,7 +125,7 @@ export function ProjectArt({
 export function Portfolio({ only }: { only?: ProjectId }) {
   const ids = only ? [only] : projectIds;
   return (
-    <div className="grid grid-cols-1 md:grid-cols-6 gap-x-7 gap-y-12">
+    <div className="work-list grid grid-cols-1 md:grid-cols-6 gap-x-7 gap-y-12">
       {ids.map((id, i) => {
         const p = projects[id];
         return (
@@ -157,6 +158,7 @@ export function Portfolio({ only }: { only?: ProjectId }) {
                 </span>
               </span>
             </div>
+            {!only && <ArrowUpRight className="case-arrow hidden" size={18} aria-hidden="true" />}
           </Link>
         );
       })}

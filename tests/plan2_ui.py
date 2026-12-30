@@ -129,7 +129,7 @@ with sync_playwright() as pw:
             expect(page.locator("a[href='#contenido']")).to_have_count(1)
             if not path:
                 expect(page.locator("h1")).to_contain_text("Diseñamos webs para tu negocio")
-                desc = page.get_by_text("Muestra tus servicios", exact=False)
+                desc = page.locator("#top h1 + p")
                 assert desc.bounding_box()["y"]+desc.bounding_box()["height"]<=844
                 if width in [390,1280]:
                     shot("01-inicio-movil" if width==390 else "02-inicio-escritorio")
