@@ -23,7 +23,7 @@ export function WhatsAppLink() {
   );
 }
 
-export function LeadCapturePopup() {
+export function LeadCapturePopup({ compact = false }: { compact?: boolean } = {}) {
   const [open, setOpen] = useState(false);
   const [previouslySent, setPreviouslySent] = useState(false);
   const dismissRef = useRef<HTMLButtonElement>(null);
@@ -107,7 +107,9 @@ export function LeadCapturePopup() {
               <TrendingUp className="size-5 shrink-0 text-amber-deep" aria-hidden="true" />
               {sent
                 ? "Ver confirmación de la solicitud"
-                : "Pedir orientación gratis · Abrir formulario"}
+                : compact
+                  ? "Déjanos tu WhatsApp"
+                  : "Pedir orientación gratis · Abrir formulario"}
             </Dialog.Trigger>
             <Dialog.Portal>
               <Dialog.Overlay className="fixed inset-0 z-[998] bg-black/70" />

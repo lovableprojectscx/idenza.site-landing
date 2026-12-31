@@ -4,6 +4,7 @@
 @source not "./components/ui";
 @import "tw-animate-css";
 @import "./home-mobile.css";
+@import "./home-plan12.css";
 
 @font-face {
   font-family: 'Space Grotesk';
