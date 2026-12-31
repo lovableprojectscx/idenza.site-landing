@@ -70,6 +70,7 @@ export function Footer({ hideSocialLinks = false }: { hideSocialLinks?: boolean 
           >
             Planes anuales
           </a>
+          <Link to="/servicios">Todos los servicios</Link>
           <Link to="/catalogo-whatsapp">Catálogo a medida</Link>
           <Link
             to="/fundador"

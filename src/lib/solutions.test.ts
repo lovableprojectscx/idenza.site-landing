@@ -19,8 +19,8 @@ describe("Annual proposals", () => {
     expect(text).toContain(origin + annual.catalog);
   });
   it("registers a service without an offer", () => {
-    expect(sitemapPaths).toHaveLength(15);
-    expect(Object.keys(structured)).toHaveLength(6);
+    expect(sitemapPaths).toHaveLength(21);
+    expect(Object.keys(structured)).toHaveLength(10);
     expect(structured.catalog.url).toBe(origin + annual.catalog);
     expect(sitemapPaths).not.toContain("/precios-diseno-web");
   });

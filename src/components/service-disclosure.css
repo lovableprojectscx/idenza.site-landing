@@ -1,0 +1,64 @@
+/* Plan 13.2: native disclosures, independent rows, no content fetch or motion required. */
+.s132-disclosure {
+  border-top: 1px solid #cecac1;
+  color: inherit;
+}
+.s132-disclosure:last-child {
+  border-bottom: 1px solid #cecac1;
+}
+.s132-disclosure > summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  cursor: pointer;
+  list-style: none;
+  min-height: 56px;
+  padding: 0.85rem 0;
+  font-size: 1rem;
+  font-weight: 650;
+  line-height: 1.4;
+}
+.s132-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.s132-disclosure > summary:focus-visible {
+  outline: 3px solid #9b650a;
+  outline-offset: 4px;
+}
+.s132-plus {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  display: inline-grid;
+  place-items: center;
+  border: 1px solid #aaa69d;
+  border-radius: 50%;
+  font-size: 1.45rem;
+  line-height: 1;
+  font-weight: 500;
+}
+/* Swap glyph rather than rotating the circular container (which overflows at 320px). */
+.s132-plus {
+  font-size: 0;
+}
+.s132-plus::before {
+  content: "+";
+  font-size: 1.45rem;
+}
+.s132-disclosure[open] > summary > .s132-plus::before {
+  content: "×";
+}
+.s132-panel {
+  padding: 0.25rem 0 1.25rem;
+}
+.s132-panel p {
+  max-width: 65ch;
+  color: #46505d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s132-plus {
+    transition: none;
+  }
+}

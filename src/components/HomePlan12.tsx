@@ -210,6 +210,9 @@ function Offers() {
         </div>
         <div className="p12-offer-end">
           <Diagnosis>Ayúdame a elegir mi web</Diagnosis>
+          <a href="/servicios" className="p12-text-link">
+            Todos los servicios <ArrowUpRight size={16} aria-hidden="true" />
+          </a>
           <Disclosure label={annual.faq.q} close="Cerrar respuesta" className="p12-annual-question">
             <p>
               {annual.faq.a} La propuesta detalla el primer año y las condiciones de renovación.

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { goals, isCompleteAnswers, readiness } from "./diagnostic-flow";
 
 // Avoid the dynamic-code capability probe under the preview CSP.
 z.config({ jitless: true });
@@ -18,10 +19,26 @@ const line = (length: number) =>
     .regex(/^[^\p{Cc}\p{Zl}\p{Zp}]*$/u)
     .trim();
 const base = z.object({ nombre: line(100).min(1), whatsapp: phone }).strict();
-export const diagnostic = base.extend({
-  negocio: line(160).optional(),
-  ciudad: line(100).optional(),
-});
+export const diagnostic = base
+  .extend({
+    negocio: line(160).optional(),
+    ciudad: line(100).optional(),
+    objetivo: z.enum(goals).optional(),
+    necesidad: z
+      .string()
+      .max(32)
+      .regex(/^[a-z]+$/)
+      .optional(),
+    material: z.enum(readiness.map((item) => item.value)).optional(),
+  })
+  .refine(
+    (data) =>
+      (data.objetivo === undefined &&
+        data.necesidad === undefined &&
+        data.material === undefined) ||
+      isCompleteAnswers(data),
+    { message: "Orientación incompleta o inválida" },
+  );
 export const contact = base.extend({
   mensaje: z
     .string()

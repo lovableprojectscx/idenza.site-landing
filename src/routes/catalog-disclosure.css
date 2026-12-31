@@ -1,0 +1,55 @@
+.s132-catalog-case img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 25rem;
+  object-fit: contain;
+  background: #e8e4da;
+  border-radius: 0.5rem;
+}
+.s132-catalog-list {
+  display: grid;
+  gap: 0.6rem;
+  list-style: disc;
+  padding-left: 1.2rem;
+}
+.s132-catalog-steps {
+  display: grid;
+  gap: 1rem;
+}
+.s132-catalog-steps li {
+  display: flex;
+  gap: 1rem;
+}
+.s132-catalog-steps li > span {
+  font-weight: 700;
+  flex: none;
+}
+.s132-catalog-steps h3 {
+  font-size: 1.15rem;
+  font-weight: 650;
+}
+.s132-catalog-steps p {
+  margin-top: 0.3rem;
+}
+.s132-catalog > footer > div:first-child {
+  padding-block: 2rem;
+  gap: 1.5rem;
+}
+.s132-catalog > footer a {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  overflow-wrap: anywhere;
+  font-size: 1rem;
+}
+@media (max-width: 639px) {
+  .s132-catalog > footer > div:first-child > div:nth-child(3) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 0.65rem;
+  }
+  .s132-catalog > footer > div:first-child > div:nth-child(3) > .eyebrow {
+    grid-column: 1/-1;
+  }
+}

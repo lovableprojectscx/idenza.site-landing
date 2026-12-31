@@ -202,3 +202,23 @@ it("rejects unexpected SMTP ports", async () => {
   expect(await deliver("contact", lead)).toEqual(fail);
   expect(sendMail).not.toHaveBeenCalled();
 });
+
+it("deduplicates identical diagnostic answers while retaining distinct context", async () => {
+  smtp();
+  const base = {
+    ...lead,
+    nombre: "Test",
+    objetivo: "video",
+    necesidad: "clips",
+    material: "listo",
+  };
+  await expect(deliver("diagnostic", base)).resolves.toEqual(ok);
+  await expect(deliver("diagnostic", base)).resolves.toEqual(ok);
+  expect(sendMail).toHaveBeenCalledTimes(1);
+  expect(sendMail.mock.calls[0][0].text).toContain("objetivo: video");
+  expect(sendMail.mock.calls[0][0].text).toContain("necesidad: clips");
+  expect(sendMail.mock.calls[0][0].text).toContain("material: listo");
+  await expect(deliver("diagnostic", { ...base, material: "parcial" })).resolves.toEqual(ok);
+  expect(sendMail).toHaveBeenCalledTimes(2);
+  expect(request).not.toHaveBeenCalled();
+});

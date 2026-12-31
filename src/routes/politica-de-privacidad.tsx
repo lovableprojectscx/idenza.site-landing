@@ -91,8 +91,8 @@ function PrivacyPolicyPage() {
                   2. Datos Personales que Recopilamos
                 </h2>
                 <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
-                  Recopilamos únicamente los datos necesarios para brindarte diagnósticos de demanda
-                  digital y ponernos en contacto contigo:
+                  Recopilamos los datos necesarios para orientar sobre servicios web, marca y
+                  contenido y ponernos en contacto contigo:
                 </p>
                 <ul className="space-y-2.5 pl-2 text-sm md:text-base text-muted-foreground">
                   <li className="flex items-start gap-2.5">
@@ -111,7 +111,10 @@ function PrivacyPolicyPage() {
                         Información Comercial del Negocio:
                       </strong>{" "}
                       Nombre de tu empresa o marca, rubro o sector económico, ciudad o región de
-                      operaciones y detalles sobre tus metas de venta.
+                      operaciones y detalles sobre tus metas de venta. En el diagnóstico guiado, las
+                      respuestas de objetivo, necesidad y material disponible se procesan en tu
+                      navegador para mostrar una orientación inicial. Solo se transmiten junto con
+                      tus datos de contacto cuando decides enviar la solicitud.
                     </span>
                   </li>
                   <li className="flex items-start gap-2.5">
@@ -142,8 +145,9 @@ function PrivacyPolicyPage() {
                       Elaboración de Diagnósticos
                     </h3>
                     <p className="text-xs text-muted-foreground">
-                      Investigar el volumen real de búsquedas y demanda digital de tu rubro en tu
-                      ciudad para entregarte tu reporte personalizado.
+                      Revisar las respuestas de la orientación inicial y valorar contigo las
+                      necesidades del proyecto. La recomendación inicial no es una investigación
+                      automática de demanda.
                     </p>
                   </div>
                   <div className="p-4 rounded-xl bg-card border border-border/50 space-y-2">
@@ -158,8 +162,8 @@ function PrivacyPolicyPage() {
                   <div className="p-4 rounded-xl bg-card border border-border/50 space-y-2">
                     <h3 className="text-sm font-bold text-foreground">Cotización de Proyectos</h3>
                     <p className="text-xs text-muted-foreground">
-                      Elaborar propuestas de desarrollo web, catálogos interactivos y planes
-                      adaptados a las necesidades de tu negocio.
+                      Elaborar propuestas de desarrollo web, catálogos, tiendas online, identidad
+                      visual, diseño gráfico y edición de video según las necesidades de tu negocio.
                     </p>
                   </div>
                   <div className="p-4 rounded-xl bg-card border border-border/50 space-y-2">
@@ -290,7 +294,7 @@ function Nav() {
   const links = [
     { href: "/#metodo", label: "Método" },
     { href: "/proyectos", label: "Proyectos" },
-    { href: "/#planes", label: "Planes" },
+    { href: "/servicios", label: "Servicios" },
     { href: "/fundador", label: "El fundador" },
     { href: "/blog", label: "Blog" },
   ];

@@ -153,6 +153,14 @@ export function AnnualPlans({ context }: { context: keyof typeof headings }) {
                     Ver cómo funciona el catálogo
                   </Link>
                 )}
+                {key !== "catalog" && (
+                  <a
+                    className="underline underline-offset-4 min-h-11 inline-flex items-center"
+                    href={key === "web" ? "/web-de-servicios" : "/tiendas-online"}
+                  >
+                    {key === "web" ? "Conoce la web de servicios" : "Conoce la tienda online"}
+                  </a>
+                )}
                 <a
                   data-solution={s.name}
                   aria-label={annual.contact + " · " + s.name}

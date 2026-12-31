@@ -1,47 +1,112 @@
 import { publicLink } from "@/lib/publicLink";
 import { pageHead, origin } from "@/lib/seo";
-import { MobileMenu } from "@/components/MobileMenu";
-import { useLeadSubmit } from "@/hooks/useLeadSubmit";
-import { LeadSubmit } from "@/components/LeadSubmit";
-import { diagnostic, phone } from "@/lib/lead";
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useEffect } from "react";
-import { Logo } from "@/components/Logo";
+import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
-import { Reveal } from "@/components/Reveal";
-
+import { LeadSubmit } from "@/components/LeadSubmit";
+import { useLeadSubmit } from "@/hooks/useLeadSubmit";
+import { diagnostic, phone } from "@/lib/lead";
 import { sendDiagnosticEmail } from "@/lib/mail";
+import { serviceInfo } from "@/content/service-info";
+import {
+  Globe,
+  MessageCircle,
+  ShoppingBag,
+  Palette,
+  Image as ImageIcon,
+  Film,
+  Compass,
+} from "lucide-react";
+import webSample from "@/assets/planes/p8-fabio-m.webp";
+import catalogSample from "@/assets/planes/p8-demo.webp";
+import shopSample from "@/assets/portfolio/mobile-shop.webp";
+import identitySample from "@/assets/plan13/rtj-identidad-lamina-480.webp";
+import graphicSample from "@/assets/plan13/rtj-flyer-extract-480.webp";
+import videoSample from "@/assets/plan13/idenza-demo-edicion-poster.webp";
+
+const goalIcons = {
+  web: Globe,
+  catalogo: MessageCircle,
+  tienda: ShoppingBag,
+  identidad: Palette,
+  grafico: ImageIcon,
+  video: Film,
+  orientacion: Compass,
+} as const;
+const samples = {
+  web: {
+    src: webSample,
+    caption: "Ejemplo real · Vadillo Broker",
+    alt: "Interfaz de servicios de seguros, sin retratos",
+  },
+  catalogo: {
+    src: catalogSample,
+    caption: "Demostración propia · Catálogo web",
+    alt: "Ejemplo ilustrativo de catálogo de productos",
+  },
+  tienda: {
+    src: shopSample,
+    caption: "Ejemplo real · Miraflores",
+    alt: "Catálogo y productos de la tienda floral",
+  },
+  identidad: {
+    src: identitySample,
+    caption: "Ejemplo real · RTJ Maquinarias",
+    alt: "Logotipo horizontal del manual de identidad de RTJ Maquinarias",
+  },
+  grafico: {
+    src: graphicSample,
+    caption: "Ejemplo real · Flyer RTJ Maquinarias",
+    alt: "Extracto de diseño gráfico de RTJ para asociaciones",
+  },
+  video: {
+    src: videoSample,
+    caption: "Demostración propia · Sin cliente",
+    alt: "Escaparate ilustrado de una demostración original de edición, sin reproducción",
+  },
+} as const;
+
+import {
+  branches,
+  getOrientation,
+  goalLabels,
+  goals,
+  isCompleteAnswers,
+  isGoal,
+  isReadiness,
+  readiness,
+  type Goal,
+  type Readiness,
+} from "@/lib/diagnostic-flow";
+import { createFileRoute } from "@tanstack/react-router";
+import { useEffect, useRef, useState } from "react";
+import "@/components/service-pages.css";
+import "@/components/diagnostic-flow.css";
+
+const title = "Diagnóstico Digital Gratis para tu Negocio | IDENZA";
+const description =
+  "Descubre qué web, identidad visual, diseño gráfico o edición de video puede convenir a tu negocio. Recibe orientación inicial gratis y solicita una revisión si la necesitas.";
 
 export const Route = createFileRoute("/diagnostico")({
+  validateSearch: (search: Record<string, unknown>): { servicio?: Goal } => ({
+    servicio: isGoal(search.servicio) ? search.servicio : undefined,
+  }),
   head: pageHead({
     links: [{ rel: "canonical", href: `${origin}/diagnostico` }],
     meta: [
-      { title: "Diagnóstico Web Gratis para tu Negocio | IDENZA" },
-      {
-        name: "description",
-        content:
-          "Solicita tu diagnóstico web gratis: te mostramos si tus clientes te buscan y dónde pierdes ventas. Sin compromiso. IDENZA, diseño web en Perú.",
-      },
+      { title },
+      { name: "description", content: description },
       { property: "og:type", content: "website" },
       { property: "og:site_name", content: "IDENZA" },
       { property: "og:locale", content: "es_PE" },
       { property: "og:url", content: `${origin}/diagnostico` },
-      { property: "og:title", content: "Diagnóstico Web Gratis para tu Negocio | IDENZA" },
-      {
-        property: "og:description",
-        content:
-          "Solicita tu diagnóstico web gratis: te mostramos si tus clientes te buscan y dónde pierdes ventas. Sin compromiso. IDENZA, diseño web en Perú.",
-      },
+      { property: "og:title", content: title },
+      { property: "og:description", content: description },
       { property: "og:image", content: `${origin}/og-home.jpg` },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Diagnóstico Web Gratis para tu Negocio | IDENZA" },
-      {
-        name: "twitter:description",
-        content:
-          "Solicita tu diagnóstico web gratis: te mostramos si tus clientes te buscan y dónde pierdes ventas. Sin compromiso. IDENZA, diseño web en Perú.",
-      },
+      { name: "twitter:title", content: title },
+      { name: "twitter:description", content: description },
       { name: "twitter:image", content: `${origin}/og-home.jpg` },
     ],
   }),
@@ -49,238 +114,383 @@ export const Route = createFileRoute("/diagnostico")({
 });
 
 function DiagnosticPage() {
-  const [formData, setFormData] = useState({
-    nombre: "",
-    negocio: "",
-    ciudad: "",
-    whatsapp: "",
-  });
+  const { servicio } = Route.useSearch();
+  const initial = isGoal(servicio) ? servicio : undefined;
+  return <DiagnosticWizard key={initial ?? "sin-servicio"} initial={initial} />;
+}
 
-  const { status, handleSubmit, disabled, reset } = useLeadSubmit(
-    diagnostic.safeParse(formData).success,
-    () => sendDiagnosticEmail({ data: formData }),
-  );
-
+type Choice = { value: string; label: string };
+function Choices({
+  items,
+  name,
+  selected,
+  select,
+}: {
+  items: readonly Choice[];
+  name: string;
+  selected: string;
+  select: (value: string) => void;
+}) {
   return (
-    <div className="min-h-screen bg-background text-foreground font-sans">
-      <Nav />
-
-      <main id="contenido" tabIndex={-1} className="pt-32 pb-24">
-        <section className="mx-auto max-w-xl px-6">
-          <Reveal>
-            <p className="eyebrow mb-4">Diagnóstico gratuito</p>
-            <h1 className="text-4xl md:text-5xl font-display font-medium text-foreground tracking-tight mb-6">
-              Antes de construir, verificamos.
-            </h1>
-            <p className="text-muted-foreground leading-relaxed mb-10">
-              Te hago un diagnóstico gratis de tu negocio. Reviso si tus clientes ya te buscan,
-              dónde se te están escapando las ventas, y qué te conviene. Sin compromiso y sin
-              tecnicismos.
-            </p>
-          </Reveal>
-
-          <Reveal delay={0.05}>
-            <div className="bg-card border border-border/40 p-5 sm:p-8 rounded-3xl shadow-xl">
-              <h2 className="font-display font-bold text-xl text-foreground mb-6">
-                Completa tus datos
-              </h2>
-
-              <form
-                method={__RELEASE_BUILD__ ? "post" : "dialog"}
-                onChange={reset}
-                onSubmit={handleSubmit}
-                className="space-y-6"
-              >
-                <div>
-                  <label
-                    htmlFor="nombre"
-                    className="block text-sm font-semibold text-foreground mb-2"
-                  >
-                    Tu nombre (obligatorio)
-                  </label>
-                  <input
-                    type="text"
-                    id="nombre"
-                    autoComplete="name"
-                    required
-                    disabled={disabled}
-                    maxLength={100}
-                    value={formData.nombre}
-                    onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
-                    className="w-full bg-background border border-border/60 focus:border-amber/50 rounded-xl px-4 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber transition-colors duration-300"
-                    placeholder="Ej. Carlos Mendoza"
-                  />
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="negocio"
-                    className="block text-sm font-semibold text-foreground mb-2"
-                  >
-                    Negocio y rubro (opcional)
-                  </label>
-                  <input
-                    type="text"
-                    id="negocio"
-                    disabled={disabled}
-                    maxLength={160}
-                    value={formData.negocio}
-                    onChange={(e) => setFormData({ ...formData, negocio: e.target.value })}
-                    className="w-full bg-background border border-border/60 focus:border-amber/50 rounded-xl px-4 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber transition-colors duration-300"
-                    placeholder="Ej. Marca de ropa"
-                  />
-                </div>
-
-                <div className="grid gap-6">
-                  <div>
-                    <label
-                      htmlFor="ciudad"
-                      className="block text-sm font-semibold text-foreground mb-2"
-                    >
-                      Ciudad (opcional)
-                    </label>
-                    <input
-                      type="text"
-                      id="ciudad"
-                      disabled={disabled}
-                      maxLength={100}
-                      value={formData.ciudad}
-                      onChange={(e) => setFormData({ ...formData, ciudad: e.target.value })}
-                      className="w-full bg-background border border-border/60 focus:border-amber/50 rounded-xl px-4 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber transition-colors duration-300"
-                      placeholder="Ej. Ayacucho"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="whatsapp"
-                      className="block text-sm font-semibold text-foreground mb-2"
-                    >
-                      WhatsApp (obligatorio)
-                    </label>
-                    <input
-                      type="tel"
-                      id="whatsapp"
-                      autoComplete="tel"
-                      aria-describedby="ayuda-telefono"
-                      aria-invalid={
-                        status === "invalid" && !phone.safeParse(formData.whatsapp).success
-                      }
-                      required
-                      disabled={disabled}
-                      maxLength={24}
-                      value={formData.whatsapp}
-                      onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
-                      className="w-full bg-background border border-border/60 focus:border-amber/50 rounded-xl px-4 py-3 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber transition-colors duration-300"
-                      placeholder="Ej. +51 912 345 678"
-                    />
-                    <p id="ayuda-telefono" className="mt-2 text-xs text-muted-foreground">
-                      Celular peruano de 9 dígitos. El prefijo +51 es opcional.
-                    </p>
-                  </div>
-                </div>
-
-                <LeadSubmit status={status} disabled={disabled} topic="diagnóstico gratuito" />
-              </form>
-
-              <div className="mt-6 text-center">
-                <span className="text-xs text-muted-foreground italic">
-                  Revisaremos tu consulta para responderte.
-                </span>
-              </div>
-            </div>
-          </Reveal>
-
-          {/* Benefits Grid */}
-          <div className="mt-16 border-t border-border/30 pt-16">
-            <Reveal>
-              <h2 className="font-display font-bold text-xl text-foreground mb-8 text-center">
-                Qué recibes en tu diagnóstico:
-              </h2>
-              <div className="grid sm:grid-cols-3 gap-6 text-sm text-muted-foreground/90">
-                <div className="p-6 rounded-2xl bg-card border border-border/30 space-y-3">
-                  <div className="text-lg font-bold text-amber font-display">01</div>
-                  <h3 className="font-semibold text-foreground">Demanda real</h3>
-                  <p className="leading-relaxed">
-                    Verificamos si hay demanda real y búsquedas activas de tu rubro en tu ciudad.
-                  </p>
-                </div>
-                <div className="p-6 rounded-2xl bg-card border border-border/30 space-y-3">
-                  <div className="text-lg font-bold text-amber font-display">02</div>
-                  <h3 className="font-semibold text-foreground">Fugas de ventas</h3>
-                  <p className="leading-relaxed">
-                    Analizamos dónde se te están escapando los contactos y clientes potenciales
-                    actualmente.
-                  </p>
-                </div>
-                <div className="p-6 rounded-2xl bg-card border border-border/30 space-y-3">
-                  <div className="text-lg font-bold text-amber font-display">03</div>
-                  <h3 className="font-semibold text-foreground">Sistema recomendado</h3>
-                  <p className="leading-relaxed">
-                    Determinamos qué tipo de canal y sistema web te conviene construir, y cuál no.
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          </div>
-        </section>
-      </main>
-
-      <Footer />
+    <div className="d13-choices">
+      {items.map((item) => {
+        const Icon = name === "d13-goal" && isGoal(item.value) ? goalIcons[item.value] : null;
+        return (
+          <label className="d13-choice" key={item.value}>
+            {Icon && (
+              <Icon aria-hidden="true" className="d13-choice-icon" size={21} strokeWidth={1.7} />
+            )}
+            <input
+              type="radio"
+              name={name}
+              value={item.value}
+              checked={selected === item.value}
+              onChange={() => select(item.value)}
+            />
+            <span>{item.label}</span>
+          </label>
+        );
+      })}
     </div>
   );
 }
 
-/* ---------- NAV ---------- */
-function Nav() {
-  const [open, setOpen] = useState(false);
-  const [solid, setSolid] = useState(false);
+function DiagnosticWizard({ initial }: { initial?: Goal }) {
+  const [step, setStep] = useState(1);
+  const [goal, setGoal] = useState<Goal | undefined>(initial);
+  const [need, setNeed] = useState("");
+  const [material, setMaterial] = useState<Readiness | undefined>();
+  const [showContact, setShowContact] = useState(false);
+  const [formData, setFormData] = useState({ nombre: "", negocio: "", ciudad: "", whatsapp: "" });
+  const transition = useRef(false);
+  const heading = useRef<HTMLHeadingElement>(null);
 
+  const answers = { objetivo: goal, necesidad: need, material };
+  const complete = isCompleteAnswers(answers);
+  const result = complete ? getOrientation(answers) : null;
+  const data = { ...formData, ...answers };
+
+  const { status, handleSubmit, disabled, reset } = useLeadSubmit(
+    complete && diagnostic.safeParse(data).success,
+    () => sendDiagnosticEmail({ data }),
+  );
+
+  // Move focus only after an explicit action. No motion / focus jump on initial load.
   useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 50);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+    if (!transition.current) return;
+    transition.current = false;
+    heading.current?.focus();
+    heading.current?.scrollIntoView({ block: "start", behavior: "instant" });
+  }, [step, showContact]);
 
-  const links = [
-    { href: "/#metodo", label: "Método" },
-    { href: "/proyectos", label: "Proyectos" },
-    { href: "/#planes", label: "Planes" },
-    { href: "/fundador", label: "El fundador" },
-    { href: "/blog", label: "Blog" },
-  ];
+  function move(next: number) {
+    if (disabled) return;
+    if (next === step && !showContact) return;
+    transition.current = true;
+    setShowContact(false);
+    setStep(next);
+  }
+  const canContinue = step === 1 ? isGoal(goal) : step === 2 ? Boolean(need) : Boolean(material);
+  const currentQuestion =
+    step === 1
+      ? "¿Qué quieres conseguir?"
+      : step === 2 && goal
+        ? branches[goal].question
+        : "¿Con qué cuentas hoy?";
+  const sample = result?.service ? samples[result.service] : null;
+  const topic = result?.service
+    ? serviceInfo[result.service].name.toLowerCase()
+    : "orientación digital";
+  const whatsappText = result
+    ? `Hola IDENZA, quisiera consultar sobre ${topic}. ¿Podemos revisar mi caso?`
+    : "";
+
   return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        solid || open
-          ? "bg-background/80 backdrop-blur-md border-b border-border/40 h-16"
-          : "bg-transparent h-20"
-      }`}
-    >
-      <div className="mx-auto max-w-7xl px-6 md:px-10 h-full flex items-center justify-between">
-        <Link to="/" aria-label="IDENZA — Inicio">
-          <Logo light={false} />
-        </Link>
-        <nav aria-label="Principal" className="hidden lg:flex items-center gap-9 text-sm">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={publicLink(l.href)}
-              className="text-foreground/75 hover:text-foreground transition-colors duration-300 font-medium"
-            >
-              {l.label}
-            </a>
-          ))}
-        </nav>
-        <Link
-          to="/diagnostico"
-          className="hidden lg:inline-flex text-sm border-b pb-0.5 text-foreground/80 hover:text-foreground border-foreground/30 hover:border-foreground transition-colors duration-300 font-medium"
-        >
-          Formulario de diagnóstico
-        </Link>
-        <MobileMenu open={open} setOpen={setOpen} links={links} light={false} />
-      </div>
-    </header>
+    <div className="s13-page d13-page">
+      <Nav onPaper />
+      <main id="contenido" tabIndex={-1}>
+        <section className="d13-shell">
+          {step <= 3 ? (
+            <div className="d13-intro">
+              <p className="s13-kicker">Diagnóstico gratuito</p>
+              <h1>Encuentra tu solución digital.</h1>
+              <p>Responde tres preguntas y obtén una orientación inicial sin dejar tus datos.</p>
+            </div>
+          ) : (
+            <h1 className="sr-only">Diagnóstico gratuito</h1>
+          )}
+
+          {step <= 3 ? (
+            <section className="d13-card" aria-label="Guía de diagnóstico">
+              <div className="d13-progress" aria-label={`Paso ${step} de 3`}>
+                <p aria-live="polite">Paso {step} de 3</p>
+                <ol aria-hidden="true">
+                  {[1, 2, 3].map((index) => (
+                    <li key={index} data-complete={index <= step} />
+                  ))}
+                </ol>
+              </div>
+              <h2 ref={heading} tabIndex={-1} id="d13-question">
+                {currentQuestion}
+              </h2>
+              <fieldset aria-labelledby="d13-question">
+                {step === 1 ? (
+                  <Choices
+                    name="d13-goal"
+                    selected={goal ?? ""}
+                    items={goals.map((value) => ({ value, label: goalLabels[value] }))}
+                    select={(value) => {
+                      if (!isGoal(value) || value === goal) return;
+                      setGoal(value);
+                      setNeed("");
+                    }}
+                  />
+                ) : step === 2 && goal ? (
+                  <Choices
+                    name="d13-need"
+                    selected={need}
+                    items={branches[goal].options}
+                    select={setNeed}
+                  />
+                ) : (
+                  <Choices
+                    name="d13-material"
+                    selected={material ?? ""}
+                    items={readiness}
+                    select={(value) => {
+                      if (isReadiness(value)) setMaterial(value);
+                    }}
+                  />
+                )}
+              </fieldset>
+              <div className="d13-actions">
+                {step > 1 && (
+                  <button type="button" className="d13-back" onClick={() => move(step - 1)}>
+                    Atrás
+                  </button>
+                )}
+                <button
+                  type="button"
+                  className="d13-primary"
+                  disabled={!canContinue}
+                  onClick={() => {
+                    if (!canContinue || (step === 3 && !complete)) return;
+                    move(step + 1);
+                  }}
+                >
+                  {step === 3 ? "Ver mi orientación" : "Continuar"}{" "}
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+            </section>
+          ) : result ? (
+            <section className="d13-card d13-result" aria-label="Resultado orientativo">
+              <p className="s13-kicker">Tu orientación inicial</p>
+              <h2 ref={!showContact ? heading : undefined} tabIndex={-1}>
+                {result.title}
+              </h2>
+              <figure className="d13-sample" data-service={result.service ?? "orientacion"}>
+                {sample ? (
+                  <>
+                    <img src={sample.src} alt={sample.alt} decoding="async" />
+                    {result.service === "video" && (
+                      <span className="d13-video-label">
+                        <Film size={18} aria-hidden="true" /> Muestra de video · 11,5 s
+                      </span>
+                    )}
+                    {result.service === "identidad" && (
+                      <div
+                        className="d13-palette"
+                        aria-label="Paleta del manual: verde, grafito, naranja y arena"
+                        role="img"
+                      >
+                        <span />
+                        <span />
+                        <span />
+                        <span />
+                      </div>
+                    )}
+                  </>
+                ) : (
+                  <div className="d13-compare" aria-hidden="true">
+                    <span>
+                      <MessageCircle size={38} strokeWidth={1.6} />
+                      Catálogo
+                    </span>
+                    <span>
+                      <ShoppingBag size={38} strokeWidth={1.6} />
+                      Tienda
+                    </span>
+                  </div>
+                )}
+                <figcaption>{sample?.caption ?? "Ilustración · Dos formas de vender"}</figcaption>
+              </figure>
+              <p className="d13-reason">{result.reason}</p>
+              <p className="d13-note">
+                Orientación inicial. Confirmamos alcance y cotización al revisar tu caso.
+              </p>
+              {!showContact && (
+                <div className="d13-contact-option">
+                  <button
+                    type="button"
+                    className="d13-primary"
+                    onClick={() => {
+                      transition.current = true;
+                      setShowContact(true);
+                    }}
+                  >
+                    Solicitar orientación gratuita
+                  </button>
+                  <a
+                    href={publicLink(
+                      `https://wa.me/51921585977?text=${encodeURIComponent(whatsappText)}`,
+                    )}
+                    className="d13-text-button"
+                  >
+                    Consultar por WhatsApp
+                  </a>
+                  <p className="d13-note">
+                    Formulario opcional. Tus respuestas solo se envían si tú decides.
+                  </p>
+                </div>
+              )}
+              <h3>Dos próximos pasos</h3>
+              <ol className="d13-next">
+                {result.next.map((item, index) => (
+                  <li key={index}>{item}</li>
+                ))}
+              </ol>
+              {showContact && (
+                <div className="d13-contact-option">
+                  <h2 tabIndex={-1} ref={heading}>
+                    Cuéntanos cómo contactarte
+                  </h2>
+                  <p>
+                    Solo si deseas una revisión humana. Adjuntaremos al correo la selección de
+                    servicio, necesidad y estado del material, además de estos datos.
+                  </p>
+                  <form
+                    method={__RELEASE_BUILD__ ? "post" : "dialog"}
+                    onChange={reset}
+                    onSubmit={handleSubmit}
+                    className="d13-form"
+                    aria-busy={status === "sending"}
+                  >
+                    <div>
+                      <label htmlFor="nombre">Tu nombre (obligatorio)</label>
+                      <input
+                        type="text"
+                        id="nombre"
+                        autoComplete="name"
+                        required
+                        disabled={disabled}
+                        maxLength={100}
+                        value={formData.nombre}
+                        aria-invalid={status === "invalid" && !formData.nombre.trim()}
+                        onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="whatsapp">WhatsApp peruano (obligatorio)</label>
+                      <input
+                        type="tel"
+                        id="whatsapp"
+                        autoComplete="tel"
+                        required
+                        disabled={disabled}
+                        maxLength={24}
+                        value={formData.whatsapp}
+                        aria-describedby="ayuda-telefono"
+                        aria-invalid={
+                          status === "invalid" && !phone.safeParse(formData.whatsapp).success
+                        }
+                        onChange={(e) => setFormData({ ...formData, whatsapp: e.target.value })}
+                      />
+                      <p id="ayuda-telefono" className="d13-note">
+                        9 dígitos, comienza con 9. Prefijo +51 opcional.
+                      </p>
+                    </div>
+                    <div>
+                      <label htmlFor="negocio">Negocio y rubro (opcional)</label>
+                      <input
+                        type="text"
+                        id="negocio"
+                        disabled={disabled}
+                        maxLength={160}
+                        value={formData.negocio}
+                        onChange={(e) => setFormData({ ...formData, negocio: e.target.value })}
+                      />
+                    </div>
+                    <div>
+                      <label htmlFor="ciudad">Ciudad (opcional)</label>
+                      <input
+                        type="text"
+                        id="ciudad"
+                        disabled={disabled}
+                        maxLength={100}
+                        value={formData.ciudad}
+                        onChange={(e) => setFormData({ ...formData, ciudad: e.target.value })}
+                      />
+                    </div>
+                    <LeadSubmit status={status} disabled={disabled} topic={topic} />
+                  </form>
+                </div>
+              )}
+              <details className="d13-detail">
+                <summary>
+                  Tus respuestas <span aria-hidden="true" />
+                </summary>
+                <dl className="d13-summary">
+                  <div>
+                    <dt>Objetivo</dt>
+                    <dd>{result.answer}</dd>
+                  </div>
+                  <div>
+                    <dt>Situación</dt>
+                    <dd>{result.material}</dd>
+                  </div>
+                </dl>
+              </details>
+              <details className="d13-detail">
+                <summary>
+                  Alcance y cotización <span aria-hidden="true" />
+                </summary>
+                <p>{result.detail}</p>
+              </details>
+              <div className="d13-links">
+                {result.service ? (
+                  <a href={serviceInfo[result.service].path}>
+                    Conocer {serviceInfo[result.service].name.toLowerCase()}
+                  </a>
+                ) : (
+                  <>
+                    <a href={serviceInfo.catalogo.path}>Catálogo web</a>
+                    <a href={serviceInfo.tienda.path}>Tienda online</a>
+                  </>
+                )}
+                {!disabled && (
+                  <button type="button" className="d13-text-button" onClick={() => move(1)}>
+                    Cambiar respuestas
+                  </button>
+                )}
+              </div>
+            </section>
+          ) : null}
+
+          {step <= 3 && (
+            <div className="d13-other">
+              <h2>¿Qué puedes obtener?</h2>
+              <p>
+                Una orientación inicial sin compromiso, no un presupuesto ni una investigación de
+                mercado. Si lo solicitas, una revisión de tu caso para definir alcance y próximos
+                pasos.
+              </p>
+              <a href="/servicios">Explorar todos los servicios →</a>
+            </div>
+          )}
+        </section>
+      </main>
+      <Footer />
+    </div>
   );
 }

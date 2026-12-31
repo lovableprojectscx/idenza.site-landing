@@ -115,7 +115,7 @@ function Nav() {
   const links = [
     { href: "/#metodo", label: "Método" },
     { href: "/proyectos", label: "Proyectos" },
-    { href: "/#planes", label: "Planes" },
+    { href: "/servicios", label: "Servicios" },
     { href: "/diseno-web-ayacucho", label: "Ayacucho" },
     { href: "/contacto", label: "Contacto" },
   ];

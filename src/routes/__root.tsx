@@ -14,7 +14,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 
-import { LeadCapturePopup, WhatsAppLink } from "../components/LeadCapturePopup";
+import { LeadCapturePopup } from "../components/LeadCapturePopup";
 
 function ErrorComponent({ reset }: ErrorComponentProps) {
   const router = useRouter();
@@ -157,7 +157,18 @@ function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const routerState = useRouterState();
   const path = routerState.location.pathname.replace(/\/$/, "") || "/";
-  const landing = ["/", "/florerias", "/diseno-web-ayacucho", "/catalogo-whatsapp"].includes(path);
+  const landing = [
+    "/",
+    "/florerias",
+    "/diseno-web-ayacucho",
+    "/catalogo-whatsapp",
+    "/servicios",
+    "/web-de-servicios",
+    "/tiendas-online",
+    "/identidad-visual",
+    "/diseno-grafico",
+    "/edicion-de-video",
+  ].includes(path);
   const form = ["/contacto", "/diagnostico"].includes(path);
 
   return (
@@ -172,11 +183,6 @@ function RootComponent() {
       )}
       <Outlet />
       {!landing && !form && path !== "/bio" && <LeadCapturePopup key={path} />}
-      {path === "/diagnostico" && (
-        <div className="text-center py-4">
-          <WhatsAppLink />
-        </div>
-      )}
     </QueryClientProvider>
   );
 }

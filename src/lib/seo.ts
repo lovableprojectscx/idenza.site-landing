@@ -12,6 +12,12 @@ const articlePath = "/blog/por-que-mi-pagina-web-no-vende";
 // Bio and privacy retain their existing canonical links and sitemap exclusion.
 export const sitemapPaths = [
   "/",
+  "/servicios",
+  "/web-de-servicios",
+  "/tiendas-online",
+  "/identidad-visual",
+  "/diseno-grafico",
+  "/edicion-de-video",
   "/florerias",
   "/catalogo-whatsapp",
   "/diseno-web-ayacucho",
@@ -54,6 +60,10 @@ const service = (name: string, path: string) => ({
 });
 export const structured = {
   home: organization,
+  web: service("Diseño de páginas web para empresas de servicios", "/web-de-servicios"),
+  tienda: service("Diseño de tiendas online", "/tiendas-online"),
+  identidad: service("Diseño de identidad visual y logotipos", "/identidad-visual"),
+  grafico: service("Diseño gráfico de flyers y banners", "/diseno-grafico"),
   local: service("Diseño web en Ayacucho", "/diseno-web-ayacucho"),
   catalog: service("Catálogo web a medida con consultas por WhatsApp", "/catalogo-whatsapp"),
   flowers: service("Diseño web para florerías", "/florerias"),

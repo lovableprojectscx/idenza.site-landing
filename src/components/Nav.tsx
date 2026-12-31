@@ -18,7 +18,7 @@ export function Nav({ onPaper = false }: { onPaper?: boolean }) {
   const links = [
     { href: "/#metodo", label: "Método" },
     { href: "/proyectos", label: "Proyectos" },
-    { href: "/#planes", label: "Planes" },
+    { href: "/servicios", label: "Servicios" },
     { href: "/fundador", label: "El fundador" },
     { href: "/blog", label: "Blog" },
   ];

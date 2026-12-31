@@ -16,12 +16,18 @@ import { Route as BlogRouteImport } from './routes/blog'
 import { Route as CatalogoWhatsappRouteImport } from './routes/catalogo-whatsapp'
 import { Route as ContactoRouteImport } from './routes/contacto'
 import { Route as DiagnosticoRouteImport } from './routes/diagnostico'
+import { Route as DisenoGraficoRouteImport } from './routes/diseno-grafico'
 import { Route as DisenoWebAyacuchoRouteImport } from './routes/diseno-web-ayacucho'
+import { Route as EdicionDeVideoRouteImport } from './routes/edicion-de-video'
 import { Route as FloreriasRouteImport } from './routes/florerias'
 import { Route as FundadorRouteImport } from './routes/fundador'
+import { Route as IdentidadVisualRouteImport } from './routes/identidad-visual'
 import { Route as PoliticaDePrivacidadRouteImport } from './routes/politica-de-privacidad'
 import { Route as PortafolioRouteImport } from './routes/portafolio'
 import { Route as ProyectosRouteImport } from './routes/proyectos'
+import { Route as ServiciosRouteImport } from './routes/servicios'
+import { Route as TiendasOnlineRouteImport } from './routes/tiendas-online'
+import { Route as WebDeServiciosRouteImport } from './routes/web-de-servicios'
 import { Route as BlogIndexRouteImport } from './routes/blog.index'
 import { Route as BlogPorQueMiPaginaWebNoVendeRouteImport } from './routes/blog.por-que-mi-pagina-web-no-vende'
 import { Route as ProyectosIndexRouteImport } from './routes/proyectos.index'
@@ -62,9 +68,19 @@ const DiagnosticoRoute = DiagnosticoRouteImport.update({
   path: '/diagnostico',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DisenoGraficoRoute = DisenoGraficoRouteImport.update({
+  id: '/diseno-grafico',
+  path: '/diseno-grafico',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DisenoWebAyacuchoRoute = DisenoWebAyacuchoRouteImport.update({
   id: '/diseno-web-ayacucho',
   path: '/diseno-web-ayacucho',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EdicionDeVideoRoute = EdicionDeVideoRouteImport.update({
+  id: '/edicion-de-video',
+  path: '/edicion-de-video',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FloreriasRoute = FloreriasRouteImport.update({
@@ -75,6 +91,11 @@ const FloreriasRoute = FloreriasRouteImport.update({
 const FundadorRoute = FundadorRouteImport.update({
   id: '/fundador',
   path: '/fundador',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const IdentidadVisualRoute = IdentidadVisualRouteImport.update({
+  id: '/identidad-visual',
+  path: '/identidad-visual',
   getParentRoute: () => rootRouteImport,
 } as any)
 const PoliticaDePrivacidadRoute = PoliticaDePrivacidadRouteImport.update({
@@ -90,6 +111,21 @@ const PortafolioRoute = PortafolioRouteImport.update({
 const ProyectosRoute = ProyectosRouteImport.update({
   id: '/proyectos',
   path: '/proyectos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ServiciosRoute = ServiciosRouteImport.update({
+  id: '/servicios',
+  path: '/servicios',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TiendasOnlineRoute = TiendasOnlineRouteImport.update({
+  id: '/tiendas-online',
+  path: '/tiendas-online',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WebDeServiciosRoute = WebDeServiciosRouteImport.update({
+  id: '/web-de-servicios',
+  path: '/web-de-servicios',
   getParentRoute: () => rootRouteImport,
 } as any)
 const BlogIndexRoute = BlogIndexRouteImport.update({
@@ -122,12 +158,18 @@ export interface FileRoutesByFullPath {
   '/catalogo-whatsapp': typeof CatalogoWhatsappRoute
   '/contacto': typeof ContactoRoute
   '/diagnostico': typeof DiagnosticoRoute
+  '/diseno-grafico': typeof DisenoGraficoRoute
   '/diseno-web-ayacucho': typeof DisenoWebAyacuchoRoute
+  '/edicion-de-video': typeof EdicionDeVideoRoute
   '/florerias': typeof FloreriasRoute
   '/fundador': typeof FundadorRoute
+  '/identidad-visual': typeof IdentidadVisualRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/portafolio': typeof PortafolioRoute
   '/proyectos': typeof ProyectosRouteWithChildren
+  '/servicios': typeof ServiciosRoute
+  '/tiendas-online': typeof TiendasOnlineRoute
+  '/web-de-servicios': typeof WebDeServiciosRoute
   '/blog/por-que-mi-pagina-web-no-vende': typeof BlogPorQueMiPaginaWebNoVendeRoute
   '/proyectos/$id': typeof ProyectosIdRoute
   '/blog/': typeof BlogIndexRoute
@@ -140,11 +182,17 @@ export interface FileRoutesByTo {
   '/catalogo-whatsapp': typeof CatalogoWhatsappRoute
   '/contacto': typeof ContactoRoute
   '/diagnostico': typeof DiagnosticoRoute
+  '/diseno-grafico': typeof DisenoGraficoRoute
   '/diseno-web-ayacucho': typeof DisenoWebAyacuchoRoute
+  '/edicion-de-video': typeof EdicionDeVideoRoute
   '/florerias': typeof FloreriasRoute
   '/fundador': typeof FundadorRoute
+  '/identidad-visual': typeof IdentidadVisualRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/portafolio': typeof PortafolioRoute
+  '/servicios': typeof ServiciosRoute
+  '/tiendas-online': typeof TiendasOnlineRoute
+  '/web-de-servicios': typeof WebDeServiciosRoute
   '/blog/por-que-mi-pagina-web-no-vende': typeof BlogPorQueMiPaginaWebNoVendeRoute
   '/proyectos/$id': typeof ProyectosIdRoute
   '/blog': typeof BlogIndexRoute
@@ -159,12 +207,18 @@ export interface FileRoutesById {
   '/catalogo-whatsapp': typeof CatalogoWhatsappRoute
   '/contacto': typeof ContactoRoute
   '/diagnostico': typeof DiagnosticoRoute
+  '/diseno-grafico': typeof DisenoGraficoRoute
   '/diseno-web-ayacucho': typeof DisenoWebAyacuchoRoute
+  '/edicion-de-video': typeof EdicionDeVideoRoute
   '/florerias': typeof FloreriasRoute
   '/fundador': typeof FundadorRoute
+  '/identidad-visual': typeof IdentidadVisualRoute
   '/politica-de-privacidad': typeof PoliticaDePrivacidadRoute
   '/portafolio': typeof PortafolioRoute
   '/proyectos': typeof ProyectosRouteWithChildren
+  '/servicios': typeof ServiciosRoute
+  '/tiendas-online': typeof TiendasOnlineRoute
+  '/web-de-servicios': typeof WebDeServiciosRoute
   '/blog/por-que-mi-pagina-web-no-vende': typeof BlogPorQueMiPaginaWebNoVendeRoute
   '/proyectos/$id': typeof ProyectosIdRoute
   '/blog/': typeof BlogIndexRoute
@@ -180,12 +234,18 @@ export interface FileRouteTypes {
     | '/catalogo-whatsapp'
     | '/contacto'
     | '/diagnostico'
+    | '/diseno-grafico'
     | '/diseno-web-ayacucho'
+    | '/edicion-de-video'
     | '/florerias'
     | '/fundador'
+    | '/identidad-visual'
     | '/politica-de-privacidad'
     | '/portafolio'
     | '/proyectos'
+    | '/servicios'
+    | '/tiendas-online'
+    | '/web-de-servicios'
     | '/blog/por-que-mi-pagina-web-no-vende'
     | '/proyectos/$id'
     | '/blog/'
@@ -198,11 +258,17 @@ export interface FileRouteTypes {
     | '/catalogo-whatsapp'
     | '/contacto'
     | '/diagnostico'
+    | '/diseno-grafico'
     | '/diseno-web-ayacucho'
+    | '/edicion-de-video'
     | '/florerias'
     | '/fundador'
+    | '/identidad-visual'
     | '/politica-de-privacidad'
     | '/portafolio'
+    | '/servicios'
+    | '/tiendas-online'
+    | '/web-de-servicios'
     | '/blog/por-que-mi-pagina-web-no-vende'
     | '/proyectos/$id'
     | '/blog'
@@ -216,12 +282,18 @@ export interface FileRouteTypes {
     | '/catalogo-whatsapp'
     | '/contacto'
     | '/diagnostico'
+    | '/diseno-grafico'
     | '/diseno-web-ayacucho'
+    | '/edicion-de-video'
     | '/florerias'
     | '/fundador'
+    | '/identidad-visual'
     | '/politica-de-privacidad'
     | '/portafolio'
     | '/proyectos'
+    | '/servicios'
+    | '/tiendas-online'
+    | '/web-de-servicios'
     | '/blog/por-que-mi-pagina-web-no-vende'
     | '/proyectos/$id'
     | '/blog/'
@@ -236,12 +308,18 @@ export interface RootRouteChildren {
   CatalogoWhatsappRoute: typeof CatalogoWhatsappRoute
   ContactoRoute: typeof ContactoRoute
   DiagnosticoRoute: typeof DiagnosticoRoute
+  DisenoGraficoRoute: typeof DisenoGraficoRoute
   DisenoWebAyacuchoRoute: typeof DisenoWebAyacuchoRoute
+  EdicionDeVideoRoute: typeof EdicionDeVideoRoute
   FloreriasRoute: typeof FloreriasRoute
   FundadorRoute: typeof FundadorRoute
+  IdentidadVisualRoute: typeof IdentidadVisualRoute
   PoliticaDePrivacidadRoute: typeof PoliticaDePrivacidadRoute
   PortafolioRoute: typeof PortafolioRoute
   ProyectosRoute: typeof ProyectosRouteWithChildren
+  ServiciosRoute: typeof ServiciosRoute
+  TiendasOnlineRoute: typeof TiendasOnlineRoute
+  WebDeServiciosRoute: typeof WebDeServiciosRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -295,11 +373,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DiagnosticoRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/diseno-grafico': {
+      id: '/diseno-grafico'
+      path: '/diseno-grafico'
+      fullPath: '/diseno-grafico'
+      preLoaderRoute: typeof DisenoGraficoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/diseno-web-ayacucho': {
       id: '/diseno-web-ayacucho'
       path: '/diseno-web-ayacucho'
       fullPath: '/diseno-web-ayacucho'
       preLoaderRoute: typeof DisenoWebAyacuchoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/edicion-de-video': {
+      id: '/edicion-de-video'
+      path: '/edicion-de-video'
+      fullPath: '/edicion-de-video'
+      preLoaderRoute: typeof EdicionDeVideoRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/florerias': {
@@ -314,6 +406,13 @@ declare module '@tanstack/react-router' {
       path: '/fundador'
       fullPath: '/fundador'
       preLoaderRoute: typeof FundadorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/identidad-visual': {
+      id: '/identidad-visual'
+      path: '/identidad-visual'
+      fullPath: '/identidad-visual'
+      preLoaderRoute: typeof IdentidadVisualRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/politica-de-privacidad': {
@@ -335,6 +434,27 @@ declare module '@tanstack/react-router' {
       path: '/proyectos'
       fullPath: '/proyectos'
       preLoaderRoute: typeof ProyectosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/servicios': {
+      id: '/servicios'
+      path: '/servicios'
+      fullPath: '/servicios'
+      preLoaderRoute: typeof ServiciosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tiendas-online': {
+      id: '/tiendas-online'
+      path: '/tiendas-online'
+      fullPath: '/tiendas-online'
+      preLoaderRoute: typeof TiendasOnlineRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/web-de-servicios': {
+      id: '/web-de-servicios'
+      path: '/web-de-servicios'
+      fullPath: '/web-de-servicios'
+      preLoaderRoute: typeof WebDeServiciosRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/blog/': {
@@ -402,12 +522,18 @@ const rootRouteChildren: RootRouteChildren = {
   CatalogoWhatsappRoute: CatalogoWhatsappRoute,
   ContactoRoute: ContactoRoute,
   DiagnosticoRoute: DiagnosticoRoute,
+  DisenoGraficoRoute: DisenoGraficoRoute,
   DisenoWebAyacuchoRoute: DisenoWebAyacuchoRoute,
+  EdicionDeVideoRoute: EdicionDeVideoRoute,
   FloreriasRoute: FloreriasRoute,
   FundadorRoute: FundadorRoute,
+  IdentidadVisualRoute: IdentidadVisualRoute,
   PoliticaDePrivacidadRoute: PoliticaDePrivacidadRoute,
   PortafolioRoute: PortafolioRoute,
   ProyectosRoute: ProyectosRouteWithChildren,
+  ServiciosRoute: ServiciosRoute,
+  TiendasOnlineRoute: TiendasOnlineRoute,
+  WebDeServiciosRoute: WebDeServiciosRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

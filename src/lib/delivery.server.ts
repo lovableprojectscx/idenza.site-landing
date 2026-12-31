@@ -25,7 +25,17 @@ function remember<T>(map: Map<string, T>, key: string, value: T) {
 
 export async function deliver(kind: Kind, data: Lead): Promise<Delivery> {
   const now = Date.now();
-  const key = hash([kind, data.whatsapp, data.nombre, data.negocio, data.ciudad, data.mensaje]);
+  const key = hash([
+    kind,
+    data.whatsapp,
+    data.nombre,
+    data.negocio,
+    data.ciudad,
+    data.mensaje,
+    data.objetivo,
+    data.necesidad,
+    data.material,
+  ]);
   const previous = recent.get(key);
   if (previous && previous.until > now) {
     if (previous.rejected) return { status: "cooldown", retryAfterMs: previous.until - now };

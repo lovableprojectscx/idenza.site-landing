@@ -150,7 +150,7 @@ function Nav() {
   const links = [
     { href: "/#metodo", label: "Método" },
     { href: "/proyectos", label: "Proyectos" },
-    { href: "/#planes", label: "Planes" },
+    { href: "/servicios", label: "Servicios" },
     { href: "/fundador", label: "El fundador" },
     { href: "/blog", label: "Blog" },
   ];

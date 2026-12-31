@@ -4,6 +4,9 @@ import { MessageCircle } from "lucide-react";
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Footer } from "@/components/Footer";
 import { Nav } from "@/components/Nav";
+import { ServiceDisclosure } from "@/components/ServiceDisclosure";
+import flores from "@/assets/portfolio/mobile-shop.webp";
+import "./catalog-disclosure.css";
 import { annual, solutions, inquiry } from "@/lib/solutions";
 import { origin, pageHead, jsonLd } from "@/lib/seo";
 import box from "@/assets/gift-example.svg";
@@ -43,7 +46,7 @@ const steps = [
 ];
 function Catalog() {
   return (
-    <div className="bg-background text-foreground">
+    <div className="bg-background text-foreground s132-catalog">
       <Nav />
       <main id="contenido" tabIndex={-1}>
         <section className="bg-ink text-bone">
@@ -57,10 +60,14 @@ function Catalog() {
                 Tus clientes eligen productos, variantes y extras. Tu equipo recibe los detalles que
                 necesita para responder por WhatsApp.
               </p>
+              <p className="mt-3 text-bone/85">
+                El cliente decide si envía el mensaje. Abrir el chat no reserva productos ni
+                confirma ventas.
+              </p>
               <div className="mt-6 flex flex-wrap items-center gap-4">
-                <Link to={annual.form} className="btn-amber min-h-11">
+                <a href="/diagnostico?servicio=catalogo" className="btn-amber min-h-11">
                   {annual.diagnosis}
-                </Link>
+                </a>
                 <a
                   data-solution={solutions.catalog.name}
                   href={publicLink(inquiry(solutions.catalog.name, "catalog"))}
@@ -73,76 +80,102 @@ function Catalog() {
             <Example />
           </div>
         </section>
-        <section className="mx-auto max-w-7xl px-5 sm:px-10 py-12 lg:py-16">
-          <h2 className="text-3xl md:text-5xl max-w-3xl">De elegir a consultar</h2>
-          <div className="grid md:grid-cols-3 gap-6 mt-7">
-            {steps.map(([heading, body], i) => (
-              <div className="border-t border-foreground/30 pt-4" key={heading}>
-                <h3 className="text-2xl mb-2">
-                  <span className="text-[#885409]">0{i + 1} · </span>
-                  {heading}
-                </h3>
-                <p className="leading-relaxed">{body}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-10 rounded-2xl p-5 md:p-9 bg-secondary grid lg:grid-cols-2 gap-7 items-center">
-            <div>
-              <p className="eyebrow mb-4 text-[#505763]!">Caso · Lima</p>
-              <h2 className="text-3xl">Miraflores Boutique Floral</h2>
-              <p className="mt-3 mb-5 max-w-xl">
-                En la tienda de Miraflores Boutique Floral, los clientes pueden explorar arreglos y
-                preparar pedidos desde el celular.
-              </p>
-              <Link
-                className="inline-flex items-center min-h-11 underline underline-offset-4"
-                to="/proyectos/$id"
-                params={{ id: "miraflores" }}
-              >
-                Ver el caso Miraflores Boutique Floral
-              </Link>
-            </div>
-            <figure className="rounded-xl bg-ink text-bone p-5 sm:p-7">
-              <figcaption className="text-sm text-amber mb-4">Ejemplo de consulta</figcaption>
-              <p className="mb-3 text-sm text-white">
-                La caja de regalo es un ejemplo independiente. No representa el proceso de compra de
-                Miraflores.
-              </p>
-              <ol className="divide-y divide-white/25">
-                {["Seleccionar una caja", "Revisar los adicionales", "Preparar la consulta"].map(
-                  (line, i) => (
-                    <li key={line} className="flex gap-4 items-center py-3">
-                      <span className="text-amber font-mono text-sm">0{i + 1}</span>
-                      {line}
-                    </li>
-                  ),
-                )}
-              </ol>
-            </figure>
+        <section className="mx-auto max-w-7xl px-5 sm:px-10 py-9 lg:py-12 grid md:grid-cols-2 gap-7 items-center">
+          <figure className="s132-catalog-case">
+            <img
+              src={flores}
+              alt="Interfaz real de la tienda floral Miraflores"
+              width={650}
+              height={729}
+              loading="lazy"
+            />
+            <figcaption className="text-sm text-[#505763] mt-2">
+              Tienda real · Miraflores
+            </figcaption>
+          </figure>
+          <div>
+            <p className="eyebrow mb-2 text-[#505763]!">Caso · Lima</p>
+            <h2 className="text-3xl">Miraflores Boutique Floral</h2>
+            <p className="mt-3">
+              Exploración de arreglos y preparación de pedidos desde el celular.
+            </p>
+            <Link
+              className="inline-flex items-center min-h-11 underline underline-offset-4"
+              to="/proyectos/$id"
+              params={{ id: "miraflores" }}
+            >
+              Ver el caso Miraflores Boutique Floral
+            </Link>
+            <p className="text-sm text-[#505763] mt-2">
+              La caja de regalo de arriba es una demo independiente, no el proceso de compra de
+              Miraflores.
+            </p>
           </div>
         </section>
         <section className="bg-ink text-bone">
-          <div className="mx-auto max-w-7xl px-5 sm:px-10 py-16 grid md:grid-cols-2 gap-10">
+          <div className="mx-auto max-w-7xl px-5 sm:px-10 py-9 lg:py-12 grid md:grid-cols-2 gap-7">
             <div>
-              <h2 className="text-4xl mb-6">Un catálogo para tu manera de vender</h2>
+              <h2 className="text-3xl lg:text-4xl mb-4">Un catálogo para tu manera de vender</h2>
+              <ul className="s132-catalog-list">
+                <li>Productos, variantes y extras.</li>
+                <li>Consultas editables por WhatsApp.</li>
+                <li>Confirmación de pedidos por tu equipo.</li>
+              </ul>
+              <p className="mt-4">
+                El mensaje no acredita el pago. Si necesitas cobrar en la web, evaluamos una{" "}
+                <a
+                  href="/tiendas-online"
+                  className="inline-flex items-center min-h-11 underline underline-offset-4"
+                >
+                  tienda online
+                </a>{" "}
+                y la integración de pago correspondiente.
+              </p>
+            </div>
+            <div>
+              <h2 className="text-3xl lg:text-4xl mb-4">{annual.title}</h2>
+              <p className="mb-5">{annual.detail}</p>
+              <a className="btn-amber min-h-11" href="/diagnostico?servicio=catalogo">
+                {annual.diagnosis}
+              </a>
+            </div>
+          </div>
+        </section>
+        <section className="mx-auto max-w-7xl px-5 sm:px-10 py-10 grid md:grid-cols-[3fr_5fr] gap-5">
+          <div>
+            <p className="eyebrow mb-2 text-[#505763]!">Antes de decidir</p>
+            <h2 className="text-3xl lg:text-4xl">Conoce los detalles</h2>
+          </div>
+          <div>
+            <ServiceDisclosure label="De elegir a consultar · 3 pasos">
+              <ol className="s132-catalog-steps">
+                {steps.map(([heading, body], i) => (
+                  <li key={heading}>
+                    <span className="text-[#885409]">0{i + 1}</span>
+                    <div>
+                      <h3>{heading}</h3>
+                      <p>{body}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </ServiceDisclosure>
+            <ServiceDisclosure label="Qué necesitamos de ti">
               <p>
                 En el diagnóstico revisamos una consulta habitual de tu negocio. ¿Qué datos se
                 repiten? ¿Qué combinaciones debe revisar un asesor? Con esas respuestas diseñamos el
                 recorrido y el mensaje sin que tengas que configurar una plantilla por tu cuenta.
               </p>
-              <h3 className="mt-7 mb-3 text-2xl">¿El catálogo cobra por WhatsApp?</h3>
-              <p>
-                El mensaje no acredita el pago. Si necesitas cobrar en la web, evaluamos una tienda
-                online y la integración de pago correspondiente.
-              </p>
-            </div>
-            <div>
-              <h2 className="text-4xl mb-6">{annual.title}</h2>
-              <p className="mb-7">{annual.detail}</p>
-              <Link className="btn-amber min-h-11" to={annual.form}>
-                {annual.diagnosis}
-              </Link>
-            </div>
+            </ServiceDisclosure>
+            <ServiceDisclosure label={annual.faq.q}>
+              <p>{annual.faq.a}</p>
+            </ServiceDisclosure>
+            <a
+              href="/diagnostico?servicio=catalogo"
+              className="inline-flex items-center min-h-11 underline underline-offset-4 font-semibold mt-2"
+            >
+              {annual.diagnosis}
+            </a>
           </div>
         </section>
       </main>

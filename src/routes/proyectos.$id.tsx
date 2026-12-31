@@ -278,6 +278,28 @@ function CaseStudyPage() {
             </h1>
             <p className="font-display text-lg font-semibold">{caseItem.headline}</p>
             <p className="mt-2 text-ink/80 max-w-xl leading-relaxed">{caseItem.summary}</p>
+            {id !== "max-global" && (
+              <a
+                href={
+                  id === "rtj-maquinarias"
+                    ? "/identidad-visual"
+                    : id === "gerenciaglobal"
+                      ? "/diseno-grafico"
+                      : id === "miraflores"
+                        ? "/tiendas-online"
+                        : "/web-de-servicios"
+                }
+                className="inline-flex min-h-11 items-center underline underline-offset-4 mt-2"
+              >
+                {id === "rtj-maquinarias"
+                  ? "Conoce identidad visual"
+                  : id === "gerenciaglobal"
+                    ? "Conoce diseño gráfico"
+                    : id === "miraflores"
+                      ? "Conoce tiendas online"
+                      : "Conoce web de servicios"}
+              </a>
+            )}
             {caseItem.url && (
               <a
                 href={publicLink(caseItem.url)}
@@ -375,7 +397,7 @@ function Nav() {
   const links = [
     { href: "/#metodo", label: "Método" },
     { href: "/#proyectos", label: "Proyectos" },
-    { href: "/#planes", label: "Planes" },
+    { href: "/servicios", label: "Servicios" },
     { href: "/fundador", label: "El fundador" },
     { href: "/blog", label: "Blog" },
   ];
