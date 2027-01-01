@@ -262,16 +262,19 @@ function Nav() {
           : "bg-transparent h-20"
       }`}
     >
-      <div className="mx-auto max-w-7xl px-6 md:px-10 h-full flex items-center justify-between">
-        <Link to="/" aria-label="IDENZA — Inicio">
+      <div className="mx-auto max-w-7xl px-6 md:px-10 h-full flex items-center justify-between gap-4">
+        <Link to="/" aria-label="IDENZA — Inicio" className="flex shrink-0 min-h-11 items-center">
           <Logo light={false} />
         </Link>
-        <nav aria-label="Principal" className="hidden lg:flex items-center gap-9 text-sm">
+        <nav
+          aria-label="Principal"
+          className="hidden xl:flex shrink-0 whitespace-nowrap items-center gap-9 text-sm"
+        >
           {links.map((l) => (
             <a
               key={l.href}
               href={publicLink(l.href)}
-              className="text-foreground/75 hover:text-foreground transition-colors duration-300 font-medium"
+              className="inline-flex min-h-11 min-w-11 items-center justify-center text-foreground/75 hover:text-foreground transition-colors duration-300 font-medium"
             >
               {l.label}
             </a>
@@ -279,7 +282,7 @@ function Nav() {
         </nav>
         <Link
           to="/diagnostico"
-          className="hidden lg:inline-flex text-sm border-b pb-0.5 text-foreground/80 hover:text-foreground border-foreground/30 hover:border-foreground transition-colors duration-300 font-medium"
+          className="hidden xl:inline-flex shrink-0 whitespace-nowrap min-h-11 items-center text-sm border-b pb-0.5 text-foreground/80 hover:text-foreground border-foreground/30 hover:border-foreground transition-colors duration-300 font-medium"
         >
           Formulario de diagnóstico
         </Link>

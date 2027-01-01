@@ -1,8 +1,6 @@
-import { publicLink } from "@/lib/publicLink";
 import { pageHead, origin } from "@/lib/seo";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useEffect } from "react";
-import { Logo } from "@/components/Logo";
+import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { Reveal } from "@/components/Reveal";
 
@@ -58,7 +56,7 @@ const ARTICLES = [
 function BlogIndexPage() {
   return (
     <div className="min-h-screen bg-background text-foreground font-sans">
-      <Nav />
+      <Nav legacyPaper />
 
       <main className="pt-32 pb-24">
         <section className="mx-auto max-w-5xl px-6 md:px-10">
@@ -132,106 +130,5 @@ function BlogIndexPage() {
 
       <Footer />
     </div>
-  );
-}
-
-/* ---------- NAV ---------- */
-function Nav() {
-  const [open, setOpen] = useState(false);
-  const [solid, setSolid] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => setSolid(window.scrollY > 50);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
-  const links = [
-    { href: "/#metodo", label: "Método" },
-    { href: "/proyectos", label: "Proyectos" },
-    { href: "/servicios", label: "Servicios" },
-    { href: "/fundador", label: "El fundador" },
-    { href: "/blog", label: "Blog" },
-  ];
-
-  return (
-    <header
-      className={`fixed top-0 inset-x-0 z-50 transition-all duration-300 ${
-        solid || open
-          ? "bg-background/80 backdrop-blur-md border-b border-border/40 h-16"
-          : "bg-transparent h-20"
-      }`}
-    >
-      <div className="mx-auto max-w-7xl px-6 md:px-10 h-full flex items-center justify-between">
-        <Link to="/" aria-label="IDENZA — Inicio">
-          <Logo light={false} />
-        </Link>
-        <nav className="hidden md:flex items-center gap-9 text-sm">
-          {links.map((l) =>
-            l.href.startsWith("/#") ? (
-              <a
-                key={l.href}
-                href={publicLink(l.href)}
-                className="text-foreground/75 hover:text-foreground transition-colors duration-300 font-medium"
-              >
-                {l.label}
-              </a>
-            ) : (
-              <Link
-                key={l.href}
-                to={l.href}
-                className="text-foreground/75 hover:text-foreground transition-colors duration-300 font-medium"
-              >
-                {l.label}
-              </Link>
-            ),
-          )}
-        </nav>
-        <Link
-          to="/diagnostico"
-          className="hidden md:inline-flex text-sm border-b pb-0.5 text-foreground/80 hover:text-foreground border-foreground/30 hover:border-foreground transition-colors duration-300 font-medium"
-        >
-          Solicitar diagnóstico
-        </Link>
-        <button onClick={() => setOpen(!open)} className="md:hidden p-2 -mr-2" aria-label="Menú">
-          <div className="w-6 h-px mb-1.5 bg-foreground" />
-          <div className="w-6 h-px mb-1.5 bg-foreground" />
-          <div className="w-6 h-px bg-foreground" />
-        </button>
-      </div>
-      {open && (
-        <div className="md:hidden px-6 py-6 flex flex-col gap-5 bg-background border-t border-border/40 shadow-xl">
-          {links.map((l) =>
-            l.href.startsWith("/#") ? (
-              <a
-                key={l.href}
-                href={publicLink(l.href)}
-                onClick={() => setOpen(false)}
-                className="text-foreground/80 hover:text-foreground font-medium text-lg"
-              >
-                {l.label}
-              </a>
-            ) : (
-              <Link
-                key={l.href}
-                to={l.href}
-                onClick={() => setOpen(false)}
-                className="text-foreground/80 hover:text-foreground font-medium text-lg"
-              >
-                {l.label}
-              </Link>
-            ),
-          )}
-          <Link
-            to="/diagnostico"
-            onClick={() => setOpen(false)}
-            className="btn-amber mt-2 w-full text-center"
-          >
-            Solicitar diagnóstico
-          </Link>
-        </div>
-      )}
-    </header>
   );
 }

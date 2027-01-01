@@ -128,20 +128,20 @@ function Nav() {
           : "bg-transparent h-20"
       }`}
     >
-      <div className="mx-auto max-w-7xl px-6 md:px-10 h-full flex items-center justify-between">
-        <Link to="/" aria-label="IDENZA — Inicio">
+      <div className="mx-auto max-w-7xl px-6 md:px-10 h-full flex items-center justify-between gap-4">
+        <Link to="/" aria-label="IDENZA — Inicio" className="flex shrink-0 min-h-11 items-center">
           <Logo light />
         </Link>
         <nav
           aria-label="Principal"
-          className="hidden lg:flex items-center gap-8 text-sm font-medium"
+          className="hidden xl:flex shrink-0 whitespace-nowrap items-center gap-8 text-sm font-medium"
         >
           {links.map((l) =>
             l.href.startsWith("/#") ? (
               <a
                 key={l.href}
                 href={publicLink(l.href)}
-                className="text-white/80 hover:text-white transition-colors duration-200"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center text-white/80 hover:text-white transition-colors duration-200"
               >
                 {l.label}
               </a>
@@ -149,7 +149,7 @@ function Nav() {
               <Link
                 key={l.href}
                 to={l.href}
-                className="text-white/80 hover:text-white transition-colors duration-200"
+                className="inline-flex min-h-11 min-w-11 items-center justify-center text-white/80 hover:text-white transition-colors duration-200"
               >
                 {l.label}
               </Link>
@@ -158,7 +158,7 @@ function Nav() {
         </nav>
         <Link
           to="/diagnostico"
-          className="hidden lg:inline-flex text-xs font-display font-medium px-4 py-2 rounded-full border border-white/20 text-white/90 hover:border-amber hover:text-amber transition-all duration-300"
+          className="hidden xl:inline-flex shrink-0 whitespace-nowrap min-h-11 items-center text-xs font-display font-medium px-4 py-2 rounded-full border border-white/20 text-white/90 hover:border-amber hover:text-amber transition-all duration-300"
         >
           Formulario de diagnóstico
         </Link>

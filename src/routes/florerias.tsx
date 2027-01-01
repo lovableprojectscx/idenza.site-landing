@@ -118,17 +118,20 @@ function Nav() {
           : "bg-transparent h-20"
       }`}
     >
-      <div className="mx-auto max-w-7xl px-6 md:px-10 h-full flex items-center justify-between">
-        <Link to="/" aria-label="IDENZA — Inicio">
+      <div className="mx-auto max-w-7xl px-6 md:px-10 h-full flex items-center justify-between gap-4">
+        <Link to="/" aria-label="IDENZA — Inicio" className="flex shrink-0 min-h-11 items-center">
           <Logo light={!(solid || open)} />
         </Link>
-        <nav aria-label="Principal" className="hidden lg:flex items-center gap-8 text-sm">
+        <nav
+          aria-label="Principal"
+          className="hidden xl:flex shrink-0 whitespace-nowrap items-center gap-8 text-sm"
+        >
           {links.map((l) =>
             l.href.startsWith("/#") ? (
               <a
                 key={l.href}
                 href={publicLink(l.href)}
-                className={`transition-colors duration-300 ${
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center transition-colors duration-300 ${
                   solid || open
                     ? "text-foreground/80 hover:text-foreground"
                     : "text-white/80 hover:text-white"
@@ -140,7 +143,7 @@ function Nav() {
               <Link
                 key={l.href}
                 to={l.href}
-                className={`transition-colors duration-300 ${
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center transition-colors duration-300 ${
                   solid || open
                     ? "text-foreground/80 hover:text-foreground"
                     : "text-white/80 hover:text-white"
@@ -151,7 +154,10 @@ function Nav() {
             ),
           )}
         </nav>
-        <Link to="/diagnostico" className="hidden lg:inline-flex btn-amber text-sm py-2.5 px-5">
+        <Link
+          to="/diagnostico"
+          className="hidden xl:inline-flex shrink-0 whitespace-nowrap min-h-11 items-center btn-amber text-sm py-2.5 px-5"
+        >
           Formulario de diagnóstico
         </Link>
         <MobileMenu open={open} setOpen={setOpen} links={links} light={!(solid || open)} />
