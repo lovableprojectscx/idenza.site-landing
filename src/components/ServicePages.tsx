@@ -7,17 +7,24 @@ import {
   Search,
   MessageCircle,
   LayoutTemplate,
+  Monitor,
+  Sparkles,
+  ArrowDown,
 } from "lucide-react";
 import { Nav } from "./Nav";
 import { Footer } from "./Footer";
 import { details, type Case } from "@/content/service-pages";
 import { diagnosisHref, serviceIds, serviceInfo, type ServiceId } from "@/content/service-info";
 import { publicLink } from "@/lib/publicLink";
-import webImage from "@/assets/planes/p8-fabio-m.webp";
-import catalogImage from "@/assets/planes/p8-demo-m.webp";
-import storeImage from "@/assets/portfolio/mobile-shop.webp";
-import idImage from "@/assets/plan13/rtj-identidad-lamina-480.webp";
-import graphicImage from "@/assets/plan13/rtj-flyer-extract-480.webp";
+import webImage from "@/assets/planes/p8-fabio.webp";
+import catalogImage from "@/assets/planes/p8-demo.webp";
+import storeImage from "@/assets/planes/p8-flores.webp";
+import idImage from "@/assets/plan14/idenza-identidad-real-v2.webp";
+import idImageSmall from "@/assets/plan14/idenza-identidad-real-v2-480.webp";
+import graphicImage from "@/assets/plan14/idenza-grafico-real-v2.webp";
+import graphicImageSmall from "@/assets/plan14/idenza-grafico-real-v2-480.webp";
+import videoImage from "@/assets/plan14/idenza-video-real-v3.webp";
+import videoImageSmall from "@/assets/plan14/idenza-video-real-v3-480.webp";
 import videoPoster from "@/assets/plan13/idenza-demo-edicion-poster.webp";
 import videoDemo from "@/assets/plan13/idenza-demo-edicion.mp4";
 import videoTrack from "@/assets/plan13/idenza-demo-edicion.vtt?url";
@@ -25,22 +32,65 @@ import rtjVideo from "@/assets/plan13/rtj-fragmento.mp4";
 import rtjPoster from "@/assets/plan13/rtj-fragmento-poster.webp";
 import "./service-pages.css";
 type LandingId = Exclude<ServiceId, "catalogo">;
-const media = {
-  web: webImage,
-  catalogo: catalogImage,
-  tienda: storeImage,
-  identidad: idImage,
-  grafico: graphicImage,
-  video: videoPoster,
-};
-const captions = {
-  web: "Interfaz real · Vadillo",
-  catalogo: "Demo propia · IDENZA",
-  tienda: "Tienda real · Miraflores",
-  identidad: "Manual · RTJ",
-  grafico: "Extracto flyer · RTJ",
-  video: "Piloto · Demo propia",
-};
+const hubTiles = {
+  web: {
+    title: "Web de servicios",
+    description: "Presenta tus servicios y recibe consultas.",
+    image: webImage,
+    alt: "Detalle del sitio web de servicios de Vadillo",
+    width: 960,
+    height: 480,
+    caption: "Interfaz real · Vadillo",
+  },
+  catalogo: {
+    title: "Catálogo para WhatsApp",
+    description: "Prepara pedidos por WhatsApp.",
+    image: catalogImage,
+    alt: "Demostración de catálogo con opciones de producto y consulta por WhatsApp",
+    width: 960,
+    height: 540,
+    caption: "Demo propia · IDENZA",
+  },
+  tienda: {
+    title: "Tienda online",
+    description: "Compras y pedidos desde tu web.",
+    image: storeImage,
+    alt: "Arreglos florales en la tienda online de Miraflores",
+    width: 960,
+    height: 551,
+    caption: "Tienda real · Miraflores",
+  },
+  identidad: {
+    title: "Logos e identidad visual",
+    description: "Logo, colores y estilo.",
+    image: idImage,
+    small: idImageSmall,
+    alt: "Logotipo, isotipo y paleta de RTJ junto a una fotografía real de maquinaria",
+    width: 1200,
+    height: 750,
+    caption: "Identidad y foto real · RTJ",
+  },
+  grafico: {
+    title: "Flyers y banners",
+    description: "Diseño gráfico para promociones y redes.",
+    image: graphicImage,
+    small: graphicImageSmall,
+    alt: "Composición de flyers y banners reales de RTJ y Grupo Gerencia",
+    width: 1200,
+    height: 750,
+    caption: "Piezas reales · RTJ y Grupo Gerencia",
+  },
+  video: {
+    title: "Edición de video y reels",
+    description: "Editamos tu propio material.",
+    image: videoImage,
+    small: videoImageSmall,
+    alt: "Simulación editorial de edición y video vertical con fotos reales de arreglos de Miraflores",
+    width: 1200,
+    height: 750,
+    caption: "Muestra editorial · Miraflores · Piloto",
+  },
+} as const;
 function CTA({ id, children }: { id?: ServiceId; children: string }) {
   return (
     <a className="s13-cta" href={id ? diagnosisHref(id) : "/diagnostico"}>
@@ -68,44 +118,77 @@ function Crumb({ id }: { id?: ServiceId }) {
 }
 function Tile({ id }: { id: ServiceId }) {
   const info = serviceInfo[id];
+  const tile = hubTiles[id];
   return (
-    <a href={info.path} className="s13-tile" aria-label={"Ver " + info.name}>
-      <figure>
-        <img src={media[id]} alt="" width={480} height={320} loading="lazy" />
-        <figcaption>{captions[id]}</figcaption>
+    <a
+      href={info.path}
+      className={"s13-tile s14-tile s14-tile-" + id}
+      aria-label={"Ver " + tile.title}
+    >
+      <h3>
+        <span>{tile.title}</span>
+        <ArrowUpRight size={20} className="s14-tile-arrow" aria-hidden="true" />
+      </h3>
+      <figure className="s14-media">
+        <img
+          src={tile.image}
+          srcSet={"small" in tile ? tile.small + " 480w, " + tile.image + " 1200w" : undefined}
+          sizes={
+            "small" in tile
+              ? "(min-width: 75rem) 352px, (min-width: 48rem) 30vw, (min-width: 38rem) 45vw, 55vw"
+              : undefined
+          }
+          alt={tile.alt}
+          width={tile.width}
+          height={tile.height}
+          loading="lazy"
+        />
+        <figcaption>{tile.caption}</figcaption>
       </figure>
-      <div>
-        <div className="s13-tile-title">
-          <h3>{info.name}</h3>
-          <ArrowUpRight size={19} aria-hidden="true" />
-        </div>
-        <p>{info.brief}</p>
-      </div>
+      <p className="s14-tile-body">{tile.description}</p>
     </a>
   );
 }
 export function ServicesHub() {
   return (
-    <div className="s13-page">
+    <div className="s13-page s14-hub">
       <Nav onPaper />
       <main id="contenido" tabIndex={-1}>
         <section className="s13-shell s13-hub-hero">
           <Crumb />
-          <p className="s13-kicker">Servicios · IDENZA</p>
-          <h1>¿Qué necesita tu negocio?</h1>
-          <p className="s13-lead">
-            Webs, identidad y contenido para comunicar mejor y facilitar el contacto con tus
-            clientes.
-          </p>
-          <CTA>Ayúdame a elegir</CTA>
-        </section>
-        <section className="s13-family s13-shell" id="web">
-          <div className="s13-section-title">
+          <div className="s14-hero-grid">
             <div>
-              <p className="s13-kicker">01 · Webs a medida</p>
-              <h2>Tu negocio en internet</h2>
+              <h1>Servicios de diseño web, marca y contenido</h1>
             </div>
-            <p>Cotización anual personalizada. La propuesta distingue primer año y renovación.</p>
+            <div className="s14-start">
+              <nav className="s14-family-jumps" aria-label="Explorar servicios">
+                <a href="#web">
+                  <Monitor size={23} aria-hidden="true" />
+                  <span>Páginas web</span>
+                  <ArrowDown size={18} aria-hidden="true" />
+                </a>
+                <a href="#marca-contenido">
+                  <Sparkles size={23} aria-hidden="true" />
+                  <span>Logos, flyers y videos</span>
+                  <ArrowDown size={18} aria-hidden="true" />
+                </a>
+              </nav>
+              <a href="/diagnostico" className="s13-link s14-diagnosis">
+                ¿Necesitas orientación? Haz el diagnóstico.{" "}
+                <ArrowRight size={16} aria-hidden="true" />
+              </a>
+            </div>
+          </div>
+        </section>
+        <section
+          className="s13-family s13-shell"
+          id="web"
+          tabIndex={-1}
+          aria-labelledby="s14-web-title"
+        >
+          <div className="s13-section-title">
+            <h2 id="s14-web-title">Páginas web</h2>
+            <p>Cotización anual personalizada · Primer año y renovación.</p>
           </div>
           <div className="s13-grid">
             {serviceIds.slice(0, 3).map((id) => (
@@ -113,13 +196,15 @@ export function ServicesHub() {
             ))}
           </div>
         </section>
-        <section className="s13-family s13-shell" id="marca-contenido">
+        <section
+          className="s13-family s13-shell"
+          id="marca-contenido"
+          tabIndex={-1}
+          aria-labelledby="s14-creative-title"
+        >
           <div className="s13-section-title">
-            <div>
-              <p className="s13-kicker">02 · Marca y contenido</p>
-              <h2>Una imagen que comunica</h2>
-            </div>
-            <p>Cotización por proyecto, según material, formato, alcance y revisiones.</p>
+            <h2 id="s14-creative-title">Logos, flyers y videos</h2>
+            <p>Cotización por proyecto · Según alcance y revisiones.</p>
           </div>
           <div className="s13-grid">
             {serviceIds.slice(3).map((id) => (
